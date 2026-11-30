@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'src/data/test-post.json'
+      - 'src/data/posts/**'
       - 'docs/schema/post.schema.json'
       - '.github/workflows/validate-posts.yml'
   workflow_dispatch:
