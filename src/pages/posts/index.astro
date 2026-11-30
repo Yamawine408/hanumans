@@ -1,1 +1,168 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import post1 from '../../data/posts/1.json';
+import categoryData from '../../data/device-categories.json';
 
+const posts = [post1].filter(post => post.status === 'published');
+
+const categories = categoryData.categories;
+const getCategoryName = (id) =>
+  categories.find(category => category.id === id)?.name ?? id;
+---
+
+<BaseLayout title="Post一覧 | HAnumans" description="Home Assistantの活用アイデア一覧">
+  <section class="posts-page">
+    <p class="eyebrow">POSTS</p>
+    <h1>活用アイデア一覧</h1>
+    <p class="intro">Home Assistantで実現できることを探してみよう。</p>
+
+    <p class="count">{posts.length} 件のアイデア</p>
+
+    <div class="post-list">
+      {posts.map((post) => (
+        <article class="post-card">
+          <h2>{post.title}</h2>
+
+          <div class="flow">
+            <div class="flow-item">
+              <span class="label">TRIGGER</span>
+              <p>{post.trigger.description}</p>
+              <div class="categories">
+                {post.trigger.categories.map((id) => (
+                  <span class="category">{getCategoryName(id)}</span>
+                ))}
+              </div>
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="flow-item">
+              <span class="label">ACTION</span>
+              <p>{post.action.description}</p>
+              <div class="categories">
+                {post.action.categories.map((id) => (
+                  <span class="category">{getCategoryName(id)}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {post.tags.length > 0 && (
+            <div class="tags">
+              {post.tags.map((tag) => (
+                <span class="tag">#{tag}</span>
+              ))}
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .posts-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  .eyebrow {
+    color: #6b7280;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+  }
+
+  h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .intro {
+    color: #6b7280;
+  }
+
+  .count {
+    margin: 2rem 0 1rem;
+    font-size: 0.9rem;
+    color: #6b7280;
+  }
+
+  .post-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    background: #fff;
+  }
+
+  .post-card h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.35rem;
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .flow-item {
+    padding: 1rem;
+    border-radius: 8px;
+    background: #f8fafc;
+  }
+
+  .label {
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    color: #64748b;
+  }
+
+  .flow-item p {
+    margin: 0.5rem 0 1rem;
+    font-weight: 600;
+  }
+
+  .arrow {
+    font-size: 1.5rem;
+    color: #9ca3af;
+  }
+
+  .categories,
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .category {
+    background: #e0f2fe;
+    color: #0369a1;
+    border-radius: 999px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .tags {
+    margin-top: 1rem;
+  }
+
+  .tag {
+    color: #6b7280;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 600px) {
+    .flow {
+      grid-template-columns: 1fr;
+    }
+
+    .arrow {
+      text-align: center;
+      transform: rotate(90deg);
+    }
+  }
+</style>
