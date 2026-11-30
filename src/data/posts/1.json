@@ -1,0 +1,16 @@
+{
+  "id": 1,
+  "title": "人を検知したらライトを点灯する",
+  "status": "published",
+  "trigger": {
+    "description": "人を検知したとき",
+    "categories": ["motion"]
+  },
+  "action": {
+    "description": "ライトを点灯する",
+    "categories": ["light"]
+  },
+  "requirements": [],
+  "tags": ["照明", "人感"],
+  "examples": []
+}
