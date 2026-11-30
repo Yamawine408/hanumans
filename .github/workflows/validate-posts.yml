@@ -23,4 +23,4 @@ jobs:
           node-version: 22
 
       - name: Validate test post against schema
-        run: npx --yes ajv-cli@5 validate --spec=draft2020 -s docs/schema/post.schema.json -d src/data/test-post.json
+        rnpx --yes -p ajv-cli@5 -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats -s docs/schema/post.schema.json -d src/data/test-post.json
