@@ -29,3 +29,33 @@ jobs:
             npx --yes -p ajv-cli@5 -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats -s docs/schema/post.schema.json -d "$file"
           done
           
+      - name: Validate category IDs
+        run: |
+          python - <<'PY'
+          import json
+          import glob
+          import sys
+
+          with open("src/data/device-categories.json", encoding="utf-8") as f:
+              categories = json.load(f)
+
+          valid_ids = {category["id"] for category in categories["categories"]}
+          errors = []
+
+          for file in glob.glob("src/data/posts/*.json"):
+              with open(file, encoding="utf-8") as f:
+                  post = json.load(f)
+
+              for section in ["trigger", "action"]:
+                  for category_id in post[section]["categories"]:
+                      if category_id not in valid_ids:
+                          errors.append(
+                              f"{file}: {section} has unknown category ID '{category_id}'"
+                          )
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+
+          print("All category IDs are valid.")
+          PY
