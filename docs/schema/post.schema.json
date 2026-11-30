@@ -1,0 +1,165 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HAnumans Post",
+  "description": "Schema for a HAnumans use-case post",
+  "type": "object",
+  "additionalProperties": false,
+
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Automatically assigned immutable post ID"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+
+    "status": {
+      "type": "string",
+      "enum": ["published", "archived", "deleted"],
+      "default": "published"
+    },
+    "status_reason": {
+      "type": ["string", "null"],
+      "description": "Reason for status change, for administrative use",
+      "default": null
+    },
+    "status_changed_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "default": null
+    },
+    "status_changed_by": {
+      "type": ["string", "null"],
+      "description": "User who changed the status",
+      "default": null
+    },
+
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["description", "categories"]
+    },
+
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["description", "categories"]
+    },
+
+    "requirements": {
+      "type": "array",
+      "description": "Conditions, requirements, or optional ideas to enhance the use case",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Requirement or enhancement description"
+          },
+          "devices": {
+            "type": "array",
+            "description": "Optional related devices",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true,
+            "default": []
+          }
+        },
+        "required": ["description"]
+      }
+    },
+
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+
+    "examples": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "author": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "github_id": {
+                "type": "integer"
+              },
+              "login": {
+                "type": "string"
+              },
+              "name": {
+                "type": ["string", "null"]
+                },
+              "profile_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": ["github_id", "login", "profile_url"]
+          }
+        },
+        "required": ["label", "url"]
+      }
+    }
+  },
+
+  "required": [
+    "id",
+    "title",
+    "trigger",
+    "action"
+  ]
+}
