@@ -10,13 +10,13 @@ const getCategoryName = (id) =>
   categories.find(category => category.id === id)?.name ?? id;
 ---
 
-<BaseLayout title="Post一覧 | HAnumans" description="Home Assistantの活用アイデア一覧">
+<BaseLayout title="Post一覧 | HAnumans" description="Home Assistantの実例／アイデアの一覧">
   <section class="posts-page">
     <p class="eyebrow">POSTS</p>
-    <h1>活用アイデア一覧</h1>
+    <h1>実例／アイデアの一覧</h1>
     <p class="intro">Home Assistantで実現できることを探してみよう。</p>
 
-    <p class="count">{posts.length} 件のアイデア</p>
+    <p class="count">{posts.length} 件</p>
 
     <div class="post-list">
       {posts.map((post) => (
