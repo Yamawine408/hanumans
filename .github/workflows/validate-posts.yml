@@ -22,6 +22,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate test post against schema
+      - name: Validate posts against schema
         run: |
-          npx --yes -p ajv-cli@5 -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats -s docs/schema/post.schema.json -d src/data/test-post.json
+          for file in src/data/posts/*.json; do
+            echo "Validating $file"
+            npx --yes -p ajv-cli@5 -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats -s docs/schema/post.schema.json -d "$file"
+          done
+          
