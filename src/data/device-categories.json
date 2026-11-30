@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "motion",
+      "name": "人感センサー",
+      "group": "sensor",
+      "description": "人の存在や動きを検知する"
+    },
+    {
+      "id": "illuminance",
+      "name": "明度（照度）センサー",
+      "group": "sensor",
+      "description": "周囲の明るさを測定する"
+    },
+    {
+      "id": "contact",
+      "name": "開閉（コンタクト）センサー",
+      "group": "sensor",
+      "description": "ドア、窓などの開閉状態を検知する"
+    },
+    {
+      "id": "rain",
+      "name": "雨センサー",
+      "group": "sensor",
+      "description": "雨の降水や濡れを検知する"
+    },
+    {
+      "id": "wind_direction",
+      "name": "風向センサー",
+      "group": "sensor",
+      "description": "風が吹く方向を測定する"
+    },
+    {
+      "id": "wind_speed",
+      "name": "風速センサー",
+      "group": "sensor",
+      "description": "風の速さを測定する"
+    },
+    {
+      "id": "temperature",
+      "name": "温度センサー",
+      "group": "sensor",
+      "description": "温度を測定する"
+    },
+    {
+      "id": "humidity",
+      "name": "湿度センサー",
+      "group": "sensor",
+      "description": "湿度を測定する"
+    },
+    {
+      "id": "pressure",
+      "name": "気圧センサー",
+      "group": "sensor",
+      "description": "大気圧を測定する"
+    },
+    {
+      "id": "light",
+      "name": "スマートライト",
+      "group": "actuator",
+      "description": "点灯、消灯、調光や色の変更を行う"
+    },
+    {
+      "id": "switch",
+      "name": "スマートスイッチ",
+      "group": "actuator",
+      "description": "機器の電源や動作を切り替える"
+    },
+    {
+      "id": "cover",
+      "name": "カーテン／ブラインド",
+      "group": "actuator",
+      "description": "カーテンやブラインドの開閉・位置を制御する"
+    },
+    {
+      "id": "fan",
+      "name": "スマートファン",
+      "group": "actuator",
+      "description": "送風や風量を制御する"
+    },
+    {
+      "id": "humidifier",
+      "name": "スマート加湿器",
+      "group": "actuator",
+      "description": "室内の加湿を制御する"
+    },
+    {
+      "id": "air_purifier",
+      "name": "スマート空気清浄器",
+      "group": "actuator",
+      "description": "室内の空気清浄を制御する"
+    },
+    {
+      "id": "speaker",
+      "name": "スマートスピーカー",
+      "group": "actuator",
+      "description": "音声再生や音声通知を行う"
+    },
+    {
+      "id": "vacuum",
+      "name": "ロボット掃除器",
+      "group": "actuator",
+      "description": "自動掃除の開始、停止や制御を行う"
+    },
+    {
+      "id": "doorbell",
+      "name": "スマートドアホン",
+      "group": "actuator",
+      "description": "来訪者の通知、映像確認や通話を行う"
+    },
+    {
+      "id": "lock",
+      "name": "スマートロック",
+      "group": "actuator",
+      "description": "ドアの施錠・解錠を制御する"
+    },
+    {
+      "id": "sprinkler",
+      "name": "スマートスプリンクラー",
+      "group": "actuator",
+      "description": "散水の開始・停止や制御を行う"
+    }
+  ]
+}
