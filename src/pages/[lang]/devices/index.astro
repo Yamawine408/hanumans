@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-const supportedLanguages = ['ja', 'en'];
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const copy = {
   ja: { title: 'デバイス一覧', intro: 'Home Assistantで使われるデバイスの種類や、できることを知ろう。製品個別の紹介ではなく、仕組みや活用方法を解説します。', empty: 'デバイス解説はまだ登録されていません。', back: '← トップページへ戻る', guide: 'DEVICE GUIDE', switch: 'English' },
   en: { title: 'Device Guide', intro: 'Explore device types used with Home Assistant. This guide focuses on how devices work and how they can be used—not individual products.', empty: 'No device guides have been published yet.', back: '← Back to home', guide: 'DEVICE GUIDE', switch: '日本語' },
 };
 export async function getStaticPaths() {
+  const supportedLanguages = ['ja', 'en'];
   return supportedLanguages.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang;
