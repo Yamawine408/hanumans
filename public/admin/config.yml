@@ -56,23 +56,20 @@ collections:
         options:
           - { label: "Sensor", value: "sensor" }
           - { label: "Actuator", value: "actuator" }
-          - { label: "Integration / App", value: "integration_app" }
-      - label: "Class (Sensor / Actuator only; leave empty for Integration / App)"
+          - { label: "Integration (HACS/Marketplace)", value: "integration" }
+          - { label: "App (Addon)", value: "app" }
+      - label: "Class (required for all Types)"
         name: "class"
         widget: "select"
-        required: false
-        options: ["motion", "occupancy", "temperature", "humidity", "illuminance", "contact", "pressure", "atmospheric_pressure", "water_leak", "water_level", "smoke", "gas", "co", "co2", "air_quality", "particulate_matter", "vibration", "sound", "voltage", "current", "power", "energy", "lightning", "microphone", "camera", "light", "switch", "curtain_blind", "lock", "air_conditioner", "fan", "valve", "speaker", "tv", "ir_transmitter"]
+        required: true
+        options: ["motion", "occupancy", "temperature", "humidity", "illuminance", "contact", "pressure", "atmospheric_pressure", "water_leak", "water_level", "smoke", "gas", "co", "co2", "air_quality", "particulate_matter", "vibration", "sound", "voltage", "current", "power", "energy", "lightning", "microphone", "camera", "light", "switch", "curtain_blind", "lock", "air_conditioner", "fan", "valve", "speaker", "tv", "ir_transmitter", "earthquake"]
       - { label: "Description", name: "description", widget: "text" }
-      - label: "Integrations / Apps (each GitHub repository URL is required)"
+      - label: "GitHub Repository URLs (Integration/App only)"
         name: "integrations_apps"
         widget: "list"
         default: []
         fields:
-          - { label: "Name", name: "name", widget: "string", required: false }
           - { label: "GitHub Repository URL (required)", name: "github_url", widget: "string" }
-          - { label: "Description", name: "description", widget: "text", required: false }
-          - { label: "Documentation URL", name: "documentation_url", widget: "string", required: false }
-          - { label: "Notes", name: "notes", widget: "text", required: false }
       - label: "References"
         name: "references"
         widget: "list"
@@ -102,23 +99,20 @@ collections:
         options:
           - { label: "Sensor", value: "sensor" }
           - { label: "Actuator", value: "actuator" }
-          - { label: "Integration / App", value: "integration_app" }
-      - label: "Class (Sensor / Actuator only; leave empty for Integration / App)"
+          - { label: "Integration (HACS/Marketplace)", value: "integration" }
+          - { label: "App (Addon)", value: "app" }
+      - label: "Class (required for all Types)"
         name: "class"
         widget: "select"
-        required: false
-        options: ["motion", "occupancy", "temperature", "humidity", "illuminance", "contact", "pressure", "atmospheric_pressure", "water_leak", "water_level", "smoke", "gas", "co", "co2", "air_quality", "particulate_matter", "vibration", "sound", "voltage", "current", "power", "energy", "lightning", "microphone", "camera", "light", "switch", "curtain_blind", "lock", "air_conditioner", "fan", "valve", "speaker", "tv", "ir_transmitter"]
+        required: true
+        options: ["motion", "occupancy", "temperature", "humidity", "illuminance", "contact", "pressure", "atmospheric_pressure", "water_leak", "water_level", "smoke", "gas", "co", "co2", "air_quality", "particulate_matter", "vibration", "sound", "voltage", "current", "power", "energy", "lightning", "microphone", "camera", "light", "switch", "curtain_blind", "lock", "air_conditioner", "fan", "valve", "speaker", "tv", "ir_transmitter", "earthquake"]
       - { label: "Description", name: "description", widget: "text" }
-      - label: "Integrations / Apps (each GitHub repository URL is required)"
+      - label: "GitHub Repository URLs (Integration/App only)"
         name: "integrations_apps"
         widget: "list"
         default: []
         fields:
-          - { label: "Name", name: "name", widget: "string", required: false }
           - { label: "GitHub Repository URL (required)", name: "github_url", widget: "string" }
-          - { label: "Description", name: "description", widget: "text", required: false }
-          - { label: "Documentation URL", name: "documentation_url", widget: "string", required: false }
-          - { label: "Notes", name: "notes", widget: "text", required: false }
       - label: "References"
         name: "references"
         widget: "list"
