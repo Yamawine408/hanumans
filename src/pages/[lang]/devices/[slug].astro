@@ -10,7 +10,8 @@ const text = {
 const typeNames = {
   sensor: { ja: 'Sensor', en: 'Sensor' },
   actuator: { ja: 'Actuator', en: 'Actuator' },
-  integration_app: { ja: 'Integration / App', en: 'Integration / App' },
+  integration: { ja: 'Integration (HACS/Marketplace)', en: 'Integration (HACS/Marketplace)' },
+  app: { ja: 'App (Addon)', en: 'App (Addon)' },
 };
 const getClassName = (type, classId, lang) => {
   const typeData = categoryData.types.find((t) => t.id === type);
@@ -42,7 +43,7 @@ const relatedCases = entry.data.related_case_ids.map((id) => cases.find((c) => c
   <div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/devices/' + slug + '/' }>{t.switch}</a></div>
   <h1>{entry.data.name}</h1><p class="summary">{entry.data.description}</p>
   <section class="classification"><span><strong>{t.type}:</strong> {typeNames[entry.data.type]?.[lang] ?? entry.data.type}</span>{entry.data.class && <span><strong>{t.class}:</strong> {getClassName(entry.data.type, entry.data.class, lang)}</span>}</section>
-  {entry.data.integrations_apps.length > 0 && <section><h2>{t.integrations}</h2><ul>{entry.data.integrations_apps.map((app) => <li><a href={app.github_url} target="_blank" rel="noreferrer">{app.name || app.github_url} ↗</a>{app.description && <p>{app.description}</p>}{app.documentation_url && <p><a href={app.documentation_url} target="_blank" rel="noreferrer">Documentation ↗</a></p>}{app.notes && <p>{app.notes}</p>}</li>)}</ul></section>}
+  {entry.data.integrations_apps.length > 0 && <section><h2>{t.integrations}</h2><ul>{entry.data.integrations_apps.map((app) => <li><a href={app.github_url} target="_blank" rel="noreferrer">{app.github_url} ↗</a></li>)}</ul></section>}
   <div class="content"><Content /></div>
   {relatedDevices.length > 0 && <section><h2>{t.relatedDevices}</h2><ul>{relatedDevices.map((d) => <li><a href={baseUrl + lang + '/devices/' + d.data.device_id + '/'}>{d.data.name}</a></li>)}</ul></section>}
   {relatedCases.length > 0 && <section><h2>{t.relatedCases}</h2><ul>{relatedCases.map((c) => <li><a href={baseUrl + 'use-cases/' + c.id + '/'}>{c.data.title}</a></li>)}</ul></section>}
