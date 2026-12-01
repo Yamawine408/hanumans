@@ -40,7 +40,7 @@ collections:
 
   - name: devices-ja
     label: Devices (日本語)
-    folder: content/devices/ja
+    folder: content/ja/devices
     create: true
     filter:
       field: isTemplate
@@ -65,7 +65,7 @@ collections:
 
   - name: devices-en
     label: Devices (English)
-    folder: content/devices/en
+    folder: content/en/devices
     create: true
     filter:
       field: isTemplate
