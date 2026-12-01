@@ -27,7 +27,6 @@ const allEntries = await getCollection('devices', ({ data }) => !data.isTemplate
 const preferred = allEntries.find((e) => e.data.device_id === slug && e.data.language === lang);
 const fallbackLang = lang === 'ja' ? 'en' : 'ja';
 const entry = preferred ?? allEntries.find((e) => e.data.device_id === slug && e.data.language === fallbackLang);
-const actualLang = entry?.data.language ?? lang;
 const { Content } = await render(entry);
 const t = text[lang];
 const relatedDevices = entry.data.related_device_ids.map((id) => {
@@ -36,7 +35,6 @@ const relatedDevices = entry.data.related_device_ids.map((id) => {
 }).filter(Boolean);
 const cases = await getCollection('useCases', ({ data }) => !data.isTemplate);
 const relatedCases = entry.data.related_case_ids.map((id) => cases.find((c) => c.id === id)).filter(Boolean);
-const counterpart = allEntries.find((e) => e.data.device_id === slug && e.data.language === (lang === 'ja' ? 'en' : 'ja'));
 ---
 <BaseLayout title={entry.data.name + ' | HAnumans'} description={entry.data.description} lang={lang}>
 <article class="detail">
