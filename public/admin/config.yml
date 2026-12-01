@@ -54,15 +54,51 @@ collections:
         name: "type"
         widget: "select"
         options:
-          - { label: "Sensor", value: "sensor" }
-          - { label: "Actuator", value: "actuator" }
-          - { label: "Integration (HACS/Marketplace)", value: "integration" }
-          - { label: "App (Addon)", value: "app" }
+          - { label: "センサー", value: "sensor" }
+          - { label: "アクチュエーター", value: "actuator" }
+          - { label: "インテグレーション (HACS/Marketplace)", value: "integration" }
+          - { label: "アプリ (Addon)", value: "app" }
       - label: "Class (required for all Types)"
         name: "class"
         widget: "select"
         required: true
-        options: ["motion", "occupancy", "temperature", "humidity", "illuminance", "contact", "pressure", "atmospheric_pressure", "water_leak", "water_level", "smoke", "gas", "co", "co2", "air_quality", "particulate_matter", "vibration", "sound", "voltage", "current", "power", "energy", "lightning", "microphone", "camera", "light", "switch", "curtain_blind", "lock", "air_conditioner", "fan", "valve", "speaker", "tv", "ir_transmitter", "earthquake"]
+        options:
+          - { label: "人感／動体", value: "motion" }
+          - { label: "在室", value: "occupancy" }
+          - { label: "温度", value: "temperature" }
+          - { label: "湿度", value: "humidity" }
+          - { label: "照度", value: "illuminance" }
+          - { label: "開閉／接触", value: "contact" }
+          - { label: "圧力", value: "pressure" }
+          - { label: "大気圧", value: "atmospheric_pressure" }
+          - { label: "水漏れ", value: "water_leak" }
+          - { label: "水位", value: "water_level" }
+          - { label: "煙", value: "smoke" }
+          - { label: "ガス", value: "gas" }
+          - { label: "一酸化炭素（CO）", value: "co" }
+          - { label: "二酸化炭素（CO₂）", value: "co2" }
+          - { label: "空気質", value: "air_quality" }
+          - { label: "粒子状物質（PM）", value: "particulate_matter" }
+          - { label: "振動", value: "vibration" }
+          - { label: "音", value: "sound" }
+          - { label: "電圧", value: "voltage" }
+          - { label: "電流", value: "current" }
+          - { label: "電力", value: "power" }
+          - { label: "電力量／エネルギー", value: "energy" }
+          - { label: "雷", value: "lightning" }
+          - { label: "マイク", value: "microphone" }
+          - { label: "カメラ", value: "camera" }
+          - { label: "照明", value: "light" }
+          - { label: "スイッチ", value: "switch" }
+          - { label: "カーテン／ブラインド", value: "curtain_blind" }
+          - { label: "ロック", value: "lock" }
+          - { label: "エアコン", value: "air_conditioner" }
+          - { label: "ファン", value: "fan" }
+          - { label: "バルブ", value: "valve" }
+          - { label: "スピーカー", value: "speaker" }
+          - { label: "テレビ", value: "tv" }
+          - { label: "赤外線送信機", value: "ir_transmitter" }
+          - { label: "地震", value: "earthquake" }
       - { label: "Description", name: "description", widget: "text" }
       - label: "GitHub Repository URLs (Integration/App only)"
         name: "integrations_apps"
@@ -105,7 +141,43 @@ collections:
         name: "class"
         widget: "select"
         required: true
-        options: ["motion", "occupancy", "temperature", "humidity", "illuminance", "contact", "pressure", "atmospheric_pressure", "water_leak", "water_level", "smoke", "gas", "co", "co2", "air_quality", "particulate_matter", "vibration", "sound", "voltage", "current", "power", "energy", "lightning", "microphone", "camera", "light", "switch", "curtain_blind", "lock", "air_conditioner", "fan", "valve", "speaker", "tv", "ir_transmitter", "earthquake"]
+        options:
+          - { label: "Motion", value: "motion" }
+          - { label: "Occupancy", value: "occupancy" }
+          - { label: "Temperature", value: "temperature" }
+          - { label: "Humidity", value: "humidity" }
+          - { label: "Illuminance", value: "illuminance" }
+          - { label: "Contact", value: "contact" }
+          - { label: "Pressure", value: "pressure" }
+          - { label: "Atmospheric Pressure", value: "atmospheric_pressure" }
+          - { label: "Water Leak", value: "water_leak" }
+          - { label: "Water Level", value: "water_level" }
+          - { label: "Smoke", value: "smoke" }
+          - { label: "Gas", value: "gas" }
+          - { label: "CO (Carbon Monoxide)", value: "co" }
+          - { label: "CO₂", value: "co2" }
+          - { label: "Air Quality", value: "air_quality" }
+          - { label: "Particulate Matter (PM)", value: "particulate_matter" }
+          - { label: "Vibration", value: "vibration" }
+          - { label: "Sound", value: "sound" }
+          - { label: "Voltage", value: "voltage" }
+          - { label: "Current", value: "current" }
+          - { label: "Power", value: "power" }
+          - { label: "Energy", value: "energy" }
+          - { label: "Lightning", value: "lightning" }
+          - { label: "Microphone", value: "microphone" }
+          - { label: "Camera", value: "camera" }
+          - { label: "Light", value: "light" }
+          - { label: "Switch", value: "switch" }
+          - { label: "Curtain / Blind", value: "curtain_blind" }
+          - { label: "Lock", value: "lock" }
+          - { label: "Air Conditioner", value: "air_conditioner" }
+          - { label: "Fan", value: "fan" }
+          - { label: "Valve", value: "valve" }
+          - { label: "Speaker", value: "speaker" }
+          - { label: "TV", value: "tv" }
+          - { label: "IR Transmitter", value: "ir_transmitter" }
+          - { label: "Earthquake", value: "earthquake" }
       - { label: "Description", name: "description", widget: "text" }
       - label: "GitHub Repository URLs (Integration/App only)"
         name: "integrations_apps"
