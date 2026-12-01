@@ -17,7 +17,7 @@ const useCases = defineCollection({
 });
 
 const devices = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './content/devices' }),
+  loader: glob({ pattern: '**/devices/**/*.md', base: './content' }),
   schema: z.object({
     device_id: z.string(),
     language: z.enum(['ja', 'en']),
