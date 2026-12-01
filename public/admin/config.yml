@@ -9,15 +9,48 @@ media_folder: public/images/uploads
 public_folder: /hanumans/images/uploads
 
 collections:
-  - name: use-cases
-    label: Use Cases
-    folder: content/use-cases
+  - name: cases-ja
+    label: "事例"
+    folder: content/ja/cases
     create: true
     filter:
       field: isTemplate
       value: false
     slug: "{{slug}}"
     fields:
+      - { label: "事例ID", name: "case_id", widget: "string" }
+      - { label: "言語", name: "language", widget: "hidden", default: "ja" }
+      - { label: "タイトル", name: "title", widget: "string" }
+      - { label: "カテゴリー", name: "category", widget: "string" }
+      - { label: "概要", name: "summary", widget: "text" }
+      - { label: "タグ", name: "tags", widget: "list", default: [] }
+      - label: "難易度"
+        name: "difficulty"
+        widget: "select"
+        options: ["かんたん", "ふつう", "上級"]
+        required: false
+      - { label: "必要条件", name: "requirements", widget: "list", default: [] }
+      - label: "参考リンク"
+        name: "references"
+        widget: "list"
+        fields:
+          - { label: "ラベル", name: "label", widget: "string" }
+          - { label: "URL", name: "url", widget: "string" }
+      - { label: "注目", name: "featured", widget: "boolean", default: false }
+      - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false }
+      - { label: "本文", name: "body", widget: "markdown" }
+
+  - name: cases-en
+    label: "Cases (English)"
+    folder: content/en/cases
+    create: true
+    filter:
+      field: isTemplate
+      value: false
+    slug: "{{slug}}"
+    fields:
+      - { label: "Shared Case ID", name: "case_id", widget: "string" }
+      - { label: "Language", name: "language", widget: "hidden", default: "en" }
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Category", name: "category", widget: "string" }
       - { label: "Summary", name: "summary", widget: "text" }
@@ -25,7 +58,7 @@ collections:
       - label: "Difficulty"
         name: "difficulty"
         widget: "select"
-        options: ["かんたん", "ふつう", "上級"]
+        options: ["Easy", "Medium", "Advanced"]
         required: false
       - { label: "Requirements", name: "requirements", widget: "list", default: [] }
       - label: "References"
