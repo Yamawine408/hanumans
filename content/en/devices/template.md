@@ -25,10 +25,10 @@ Add external technical references to the references frontmatter field.
 
 <!-- Writing guide
 - Do not cover individual products, manufacturers, model numbers, prices, reviews, purchase links, or product images.
-- Type must be sensor / actuator / integration_app.
-- Class is a Class ID belonging to the selected Type. Leave it blank for Integration / App.
+- Type must be sensor / actuator / integration / app.
+- Class is required for every Type.
 - Japanese and English versions must use the same device_id.
 - related_device_ids / related_case_ids use shared IDs.
-- Multiple integrations_apps entries are allowed. Each entry requires github_url. The same repository can be listed independently on other Devices.
+- Integration / App Devices only need GitHub URLs. Multiple URLs are allowed, and the same URL may be listed on other Devices.
 - Remove sections that are not relevant.
 -->
