@@ -39,7 +39,7 @@ collections:
       - { label: "Body", name: "body", widget: "markdown" }
 
   - name: devices-ja
-    label: Devices (日本語)
+    label:デバイス
     folder: content/ja/devices
     create: true
     filter:
@@ -47,7 +47,7 @@ collections:
       value: false
     slug: "{{slug}}"
     fields:
-      - { label: "共通Device ID（翻訳間で共通）", name: "device_id", widget: "string" }
+      - { label: "デバイスID", name: "device_id", widget: "string" }
       - { label: "言語", name: "language", widget: "hidden", default: "ja" }
       - { label: "名称", name: "name", widget: "string" }
       - label: "種類"
@@ -58,7 +58,7 @@ collections:
           - { label: "アクチュエーター", value: "actuator" }
           - { label: "インテグレーション (HACS/Marketplace)", value: "integration" }
           - { label: "アプリ (Addon)", value: "app" }
-      - label: "Class（全種類で必須）"
+      - label: "クラス（必須）"
         name: "class"
         widget: "select"
         required: true
@@ -112,9 +112,9 @@ collections:
         fields:
           - { label: "ラベル", name: "label", widget: "string" }
           - { label: "URL", name: "url", widget: "string" }
-      - { label: "関連Device（共通ID）", name: "related_device_ids", widget: "list", default: [] }
-      - { label: "関連Case（ID）", name: "related_case_ids", widget: "list", default: [] }
-      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
+      - { label: "関連デバイス", name: "related_device_ids", widget: "list", default: [] }
+      - { label: "関連クラス", name: "related_case_ids", widget: "list", default: [] }
+      - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false }
       - { label: "本文", name: "body", widget: "markdown" }
 
   - name: devices-en
