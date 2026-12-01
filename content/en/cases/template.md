@@ -2,28 +2,23 @@
 case_id: "case-id"
 language: en
 title: "Case title"
-category: "Category"
-summary: "A one- or two-sentence summary for the case listing."
+category: "Lighting"
 tags: []
-difficulty: Easy
-requirements: []
-references: []
-featured: false
+trigger:
+  description: "The condition or event that triggers this case."
+  categories: []
+action:
+  description: "The action performed."
+  categories: []
+requirements: ""
+examples: []
 isTemplate: true
 ---
-## What does this do?
+## Overview
 Describe what this case makes possible.
 
-## Trigger
-Explain what detects or decides when the automation should start.
-
-## Action
-Explain what the automation does.
-
 ## Implementation
-Describe how to implement this with Home Assistant, including configuration and components.
+Explain how to implement it in Home Assistant.
 
 ## Variations and considerations
-Describe alternatives and any important limitations.
-
-<!-- Authoring note: Remove unused headings. Add References in frontmatter. -->
+Describe alternatives or limitations.
