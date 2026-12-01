@@ -25,10 +25,10 @@ Home Assistantでの代表的な使い方や注意点を説明します。
 
 <!-- 執筆ガイド
 - 製品個別のメーカー名・型番・価格・レビュー・購入リンク・製品画像は扱いません。
-- Typeは sensor / actuator / integration_app のいずれか。
-- ClassはTypeに属する分類IDを指定。Integration / Appの場合は空欄。
+- Typeは sensor / actuator / integration / app のいずれか。
+- ClassはすべてのTypeで必須。
 - 日本語と英語の記事は同じdevice_idを使用します。
 - related_device_ids / related_case_ids は共通IDを指定します。
-- integrations_apps は複数登録可能。各項目のgithub_urlは必須です。同じリポジトリURLを他のDeviceでも登録できます。
+- Integration / AppのDeviceにはGitHub URLのみを登録します。複数URLを登録でき、同じURLを他のDeviceでも登録できます。
 - 不要なセクションは削除して構いません。
 -->
