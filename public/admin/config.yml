@@ -18,28 +18,38 @@ collections:
       value: false
     slug: "{{slug}}"
     fields:
-      - { label: "事例ID", name: "case_id", widget: "string" }
+      - { label: "事例ID（日英共通）", name: "case_id", widget: "string" }
       - { label: "言語", name: "language", widget: "hidden", default: "ja" }
       - { label: "タイトル", name: "title", widget: "string" }
-      - { label: "カテゴリー", name: "category", widget: "string" }
-      - { label: "概要", name: "summary", widget: "text" }
-      - { label: "タグ", name: "tags", widget: "list", default: [] }
-      - label: "難易度"
-        name: "difficulty"
+      - label: "カテゴリー"
+        name: "category"
         widget: "select"
-        options: ["かんたん", "ふつう", "上級"]
-        required: false
-      - { label: "必要条件", name: "requirements", widget: "list", default: [] }
-      - label: "参考リンク"
-        name: "references"
+        options: ["照明", "エネルギー", "ガーデン・屋外"]
+      - { label: "タグ", name: "tags", widget: "list", default: [] }
+      - label: "Trigger（きっかけ）"
+        name: "trigger"
+        widget: "object"
+        fields:
+          - { label: "説明", name: "description", widget: "text" }
+          - label: "デバイスカテゴリー", name: "categories", widget: "select", multiple: true, options: ["sensor.motion", "sensor.occupancy", "sensor.temperature", "sensor.humidity", "sensor.illuminance", "sensor.contact", "sensor.pressure", "sensor.atmospheric_pressure", "sensor.water_leak", "sensor.water_level", "sensor.smoke", "sensor.gas", "sensor.co", "sensor.co2", "sensor.air_quality", "sensor.particulate_matter", "sensor.vibration", "sensor.sound", "sensor.voltage", "sensor.current", "sensor.power", "sensor.energy", "sensor.lightning", "sensor.microphone", "sensor.camera", "actuator.light", "actuator.switch", "actuator.curtain_blind", "actuator.lock", "actuator.air_conditioner", "actuator.fan", "actuator.valve", "actuator.speaker", "actuator.tv", "actuator.ir_transmitter"]
+      - label: "Action（動作）"
+        name: "action"
+        widget: "object"
+        fields:
+          - { label: "説明", name: "description", widget: "text" }
+          - label: "デバイスカテゴリー", name: "categories", widget: "select", multiple: true, options: ["sensor.motion", "sensor.occupancy", "sensor.temperature", "sensor.humidity", "sensor.illuminance", "sensor.contact", "sensor.pressure", "sensor.atmospheric_pressure", "sensor.water_leak", "sensor.water_level", "sensor.smoke", "sensor.gas", "sensor.co", "sensor.co2", "sensor.air_quality", "sensor.particulate_matter", "sensor.vibration", "sensor.sound", "sensor.voltage", "sensor.current", "sensor.power", "sensor.energy", "sensor.lightning", "sensor.microphone", "sensor.camera", "actuator.light", "actuator.switch", "actuator.curtain_blind", "actuator.lock", "actuator.air_conditioner", "actuator.fan", "actuator.valve", "actuator.speaker", "actuator.tv", "actuator.ir_transmitter"]
+      - { label: "必要条件（任意）", name: "requirements", widget: "text", required: false }
+      - label: "Examples / References"
+        name: "examples"
         widget: "list"
         fields:
           - { label: "ラベル", name: "label", widget: "string" }
           - { label: "URL", name: "url", widget: "string" }
-      - { label: "注目", name: "featured", widget: "boolean", default: false }
+          - { label: "更新日", name: "updated_at", widget: "datetime", required: false }
+          - { label: "GitHubユーザー名", name: "author", widget: "string", required: false }
+          - { label: "GitHubプロフィールURL", name: "author_url", widget: "string", required: false }
       - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false }
       - { label: "本文", name: "body", widget: "markdown" }
-
   - name: cases-en
     label: "Cases (English)"
     folder: content/en/cases
@@ -52,25 +62,35 @@ collections:
       - { label: "Shared Case ID", name: "case_id", widget: "string" }
       - { label: "Language", name: "language", widget: "hidden", default: "en" }
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Category", name: "category", widget: "string" }
-      - { label: "Summary", name: "summary", widget: "text" }
-      - { label: "Tags", name: "tags", widget: "list", default: [] }
-      - label: "Difficulty"
-        name: "difficulty"
+      - label: "Category"
+        name: "category"
         widget: "select"
-        options: ["Easy", "Medium", "Advanced"]
-        required: false
-      - { label: "Requirements", name: "requirements", widget: "list", default: [] }
-      - label: "References"
-        name: "references"
+        options: ["Lighting", "Energy", "Garden & Outdoors"]
+      - { label: "Tags", name: "tags", widget: "list", default: [] }
+      - label: "Trigger"
+        name: "trigger"
+        widget: "object"
+        fields:
+          - { label: "Description", name: "description", widget: "text" }
+          - label: "Device Categories", name: "categories", widget: "select", multiple: true, options: ["sensor.motion", "sensor.occupancy", "sensor.temperature", "sensor.humidity", "sensor.illuminance", "sensor.contact", "sensor.pressure", "sensor.atmospheric_pressure", "sensor.water_leak", "sensor.water_level", "sensor.smoke", "sensor.gas", "sensor.co", "sensor.co2", "sensor.air_quality", "sensor.particulate_matter", "sensor.vibration", "sensor.sound", "sensor.voltage", "sensor.current", "sensor.power", "sensor.energy", "sensor.lightning", "sensor.microphone", "sensor.camera", "actuator.light", "actuator.switch", "actuator.curtain_blind", "actuator.lock", "actuator.air_conditioner", "actuator.fan", "actuator.valve", "actuator.speaker", "actuator.tv", "actuator.ir_transmitter"]
+      - label: "Action"
+        name: "action"
+        widget: "object"
+        fields:
+          - { label: "Description", name: "description", widget: "text" }
+          - label: "Device Categories", name: "categories", widget: "select", multiple: true, options: ["sensor.motion", "sensor.occupancy", "sensor.temperature", "sensor.humidity", "sensor.illuminance", "sensor.contact", "sensor.pressure", "sensor.atmospheric_pressure", "sensor.water_leak", "sensor.water_level", "sensor.smoke", "sensor.gas", "sensor.co", "sensor.co2", "sensor.air_quality", "sensor.particulate_matter", "sensor.vibration", "sensor.sound", "sensor.voltage", "sensor.current", "sensor.power", "sensor.energy", "sensor.lightning", "sensor.microphone", "sensor.camera", "actuator.light", "actuator.switch", "actuator.curtain_blind", "actuator.lock", "actuator.air_conditioner", "actuator.fan", "actuator.valve", "actuator.speaker", "actuator.tv", "actuator.ir_transmitter"]
+      - { label: "Requirements (optional)", name: "requirements", widget: "text", required: false }
+      - label: "Examples / References"
+        name: "examples"
         widget: "list"
         fields:
           - { label: "Label", name: "label", widget: "string" }
           - { label: "URL", name: "url", widget: "string" }
-      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+          - { label: "Updated at", name: "updated_at", widget: "datetime", required: false }
+          - { label: "GitHub username", name: "author", widget: "string", required: false }
+          - { label: "GitHub profile URL", name: "author_url", widget: "string", required: false }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
       - { label: "Body", name: "body", widget: "markdown" }
-
   - name: devices-ja
     label: "デバイス"
     folder: content/ja/devices
