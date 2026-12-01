@@ -5,9 +5,9 @@ import categoryData from '../../data/device-categories.json';
 
 const posts = [post1].filter(post => post.status === 'published');
 
-const categories = categoryData.categories;
+const classes = categoryData.types.flatMap(type => type.classes);
 const getCategoryName = (id) =>
-  categories.find(category => category.id === id)?.name ?? id;
+  classes.find(item => item.id === id)?.name?.ja ?? id;
 ---
 
 <BaseLayout title="Post一覧 | HAnumans" description="Home Assistantの実例／アイデアの一覧">
