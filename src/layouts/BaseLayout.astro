@@ -12,7 +12,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_UR
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href={baseUrl + (lang === 'ja' ? 'ja/' : 'en/')}>HAnumans {lang === 'ja' ? 'トップページ' : 'Home'}</a>
+      <a class="brand" href={baseUrl}>HAnumans {lang === 'ja' ? 'トップページ' : 'Home'}</a>
       <nav><a href="https://www.home-assistant.io/" target="_blank" rel="noreferrer">Home Assistant</a></nav>
     </header>
     <main><slot /></main>
