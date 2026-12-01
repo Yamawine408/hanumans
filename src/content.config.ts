@@ -16,6 +16,23 @@ const useCases = defineCollection({
   }),
 });
 
+const cases = defineCollection({
+  loader: glob({ pattern: '**/cases/**/*.md', base: './content' }),
+  schema: z.object({
+    case_id: z.string(),
+    language: z.enum(['ja', 'en']),
+    title: z.string(),
+    category: z.string(),
+    summary: z.string(),
+    tags: z.array(z.string()).default([]),
+    difficulty: z.enum(['かんたん', 'ふつう', '上級', 'Easy', 'Medium', 'Advanced']).optional(),
+    requirements: z.array(z.string()).default([]),
+    references: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+    featured: z.boolean().default(false),
+    isTemplate: z.boolean().default(false),
+  }),
+});
+
 const integrationAppSchema = z.object({
   github_url: z.string().url(),
 });
@@ -43,4 +60,4 @@ const devices = defineCollection({
   }),
 });
 
-export const collections = { useCases, devices };
+export const collections = { useCases, cases, devices };
