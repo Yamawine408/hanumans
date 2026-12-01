@@ -38,15 +38,17 @@ collections:
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
       - { label: "Body", name: "body", widget: "markdown" }
 
-  - name: devices
-    label: Devices
-    folder: content/devices
+  - name: devices-ja
+    label: Devices (日本語)
+    folder: content/devices/ja
     create: true
     filter:
       field: isTemplate
       value: false
     slug: "{{slug}}"
     fields:
+      - { label: "Shared Device ID (same across translations)", name: "device_id", widget: "string" }
+      - { label: "Language", name: "language", widget: "hidden", default: "ja" }
       - { label: "Name", name: "name", widget: "string" }
       - { label: "Description", name: "description", widget: "text" }
       - { label: "Device Categories", name: "category_ids", widget: "list", default: [] }
@@ -56,7 +58,32 @@ collections:
         fields:
           - { label: "Label", name: "label", widget: "string" }
           - { label: "URL", name: "url", widget: "string" }
-      - { label: "Related Devices (IDs)", name: "related_device_ids", widget: "list", default: [] }
+      - { label: "Related Devices (shared IDs)", name: "related_device_ids", widget: "list", default: [] }
+      - { label: "Related Cases (IDs)", name: "related_case_ids", widget: "list", default: [] }
+      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: devices-en
+    label: Devices (English)
+    folder: content/devices/en
+    create: true
+    filter:
+      field: isTemplate
+      value: false
+    slug: "{{slug}}"
+    fields:
+      - { label: "Shared Device ID (same across translations)", name: "device_id", widget: "string" }
+      - { label: "Language", name: "language", widget: "hidden", default: "en" }
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Device Categories", name: "category_ids", widget: "list", default: [] }
+      - label: "References"
+        name: "references"
+        widget: "list"
+        fields:
+          - { label: "Label", name: "label", widget: "string" }
+          - { label: "URL", name: "url", widget: "string" }
+      - { label: "Related Devices (shared IDs)", name: "related_device_ids", widget: "list", default: [] }
       - { label: "Related Cases (IDs)", name: "related_case_ids", widget: "list", default: [] }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
       - { label: "Body", name: "body", widget: "markdown" }
