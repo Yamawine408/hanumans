@@ -16,14 +16,24 @@ const useCases = defineCollection({
   }),
 });
 
+const integrationAppSchema = z.object({
+  name: z.string().optional(),
+  github_url: z.string().url(),
+  description: z.string().optional(),
+  documentation_url: z.string().url().optional(),
+  notes: z.string().optional(),
+});
+
 const devices = defineCollection({
   loader: glob({ pattern: '**/devices/**/*.md', base: './content' }),
   schema: z.object({
     device_id: z.string(),
     language: z.enum(['ja', 'en']),
     name: z.string(),
+    type: z.enum(['sensor', 'actuator', 'integration_app']),
+    class: z.string().optional(),
     description: z.string(),
-    category_ids: z.array(z.string()).default([]),
+    integrations_apps: z.array(integrationAppSchema).default([]),
     references: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
     related_device_ids: z.array(z.string()).default([]),
     related_case_ids: z.array(z.string()).default([]),
@@ -32,6 +42,8 @@ const devices = defineCollection({
     updated_by: z.string().optional(),
     updated_at: z.string().datetime().optional(),
     isTemplate: z.boolean().default(false),
+  }).refine((device) => device.type === 'integration_app' ? !device.class : !!device.class, {
+    message: 'Class is required for Sensor and Actuator; Integration / App must not have a Class.',
   }),
 });
 
