@@ -2,9 +2,11 @@
 device_id: motion_sensor
 language: ja
 name: 人感センサー
+type: sensor
+class: motion
 description: 人や動物の動きを検知するセンサー。赤外線（PIR）、電波、画像解析などの方式があり、人の存在や移動を捉えるために使用する。
-category_ids:
-  - Sensor
+integrations_apps: []
+references: []
 related_device_ids: []
 related_case_ids: []
 isTemplate: false
