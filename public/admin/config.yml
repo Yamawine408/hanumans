@@ -39,7 +39,7 @@ collections:
       - { label: "Body", name: "body", widget: "markdown" }
 
   - name: devices-ja
-    label:デバイス
+    label: "デバイス"
     folder: content/ja/devices
     create: true
     filter:
