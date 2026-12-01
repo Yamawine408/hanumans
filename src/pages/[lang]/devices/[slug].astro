@@ -41,7 +41,7 @@ const counterpart = allEntries.find((e) => e.data.device_id === slug && e.data.l
 <BaseLayout title={entry.data.name + ' | HAnumans'} description={entry.data.description} lang={lang}>
 <article class="detail">
   <a class="back" href={baseUrl + lang + '/devices/'}>{t.list}</a>
-  <div class="language-switch"><a href={baseUrl + (counterpart ? (lang === 'ja' ? 'en' : 'ja') : actualLang) + '/devices/' + slug + '/'}>{t.switch}</a></div>
+  <div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/devices/' + slug + '/' }>{t.switch}</a></div>
   <h1>{entry.data.name}</h1><p class="summary">{entry.data.description}</p>
   {entry.data.category_ids.length > 0 && <section><h2>{t.categories}</h2><div class="categories">{entry.data.category_ids.map((id) => <span>{getCategoryName(id, lang)}</span>)}</div></section>}
   <div class="content"><Content /></div>
