@@ -3,17 +3,21 @@ case_id: power-monitor
 language: en
 title: "Visualize household electricity consumption"
 category: "Energy"
-summary: "Record power use for the whole home or individual devices and review consumption through graphs or notifications."
 tags:
-  - Power
-  - Energy saving
-  - Energy
-difficulty: Medium
-requirements:
-  - A smart meter or power sensor capable of measuring consumption
-  - Data recording and visualization in Home Assistant
-references: []
-featured: true
+- "Power"
+- "Energy saving"
+- "Energy"
+trigger:
+  description: "Collect power readings from a power sensor or smart meter."
+  categories:
+    - "sensor.power"
+    - "sensor.energy"
+action:
+  description: "Record consumption and make it available in graphs or notifications."
+  categories:
+    []
+requirements: "Power-monitoring hardware and data recording/visualization in Home Assistant."
+examples: []
 isTemplate: false
 ---
 Tracking changes in power consumption makes it easier to spot peak usage periods and unusual consumption patterns.
