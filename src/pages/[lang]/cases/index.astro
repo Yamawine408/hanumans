@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const lang = Astro.params.lang;
+const copy = {
+  ja: { title: '事例集', intro: 'Home Assistantで実現できることを、活用事例から探してみよう。', back: '← トップページへ戻る', switch: 'English', eyebrow: 'CASES' },
+  en: { title: 'Cases', intro: 'Explore practical examples of what you can do with Home Assistant.', back: '← Back to home', switch: '日本語', eyebrow: 'CASES' },
+};
+export async function getStaticPaths() { return ['ja','en'].map((lang) => ({ params: { lang } })); }
+const entries = await getCollection('cases', ({ data }) => !data.isTemplate);
+const ids = [...new Set(entries.map((e) => e.data.case_id))];
+const fallback = lang === 'ja' ? 'en' : 'ja';
+const cases = ids.map((id) => entries.find((e) => e.data.case_id === id && e.data.language === lang) ?? entries.find((e) => e.data.case_id === id && e.data.language === fallback)).filter(Boolean);
+const labels = copy[lang];
+---
+<BaseLayout title={labels.title + ' | HAnumans'} description={labels.intro} lang={lang}>
+<section class="cases-page">
+  <p class="eyebrow">{labels.eyebrow}</p><div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/cases/'}>{labels.switch}</a></div>
+  <h1>{labels.title}</h1><p class="intro">{labels.intro}</p>
+  <div class="list">{cases.map((entry) => <article><h2><a href={baseUrl + lang + '/cases/' + entry.data.case_id + '/'}>{entry.data.title}</a></h2><p>{entry.data.summary}</p></article>)}</div>
+  {cases.length === 0 && <p>{lang === 'ja' ? '事例はまだ登録されていません。' : 'No cases have been published yet.'}</p>}
+  <a class="back" href={baseUrl}>{labels.back}</a>
+</section>
+</BaseLayout>
+<style>
+.cases-page{max-width:900px;margin:2rem auto 4rem;padding:0 1rem}.eyebrow{color:var(--muted);letter-spacing:.12em;font-size:.8rem}.language-switch{float:right}.language-switch a{color:inherit}.intro{color:var(--muted);line-height:1.75}.list{border-top:1px solid var(--border,rgba(128,128,128,.25))}.list article{padding:1.2rem .25rem;border-bottom:1px solid var(--border,rgba(128,128,128,.25))}.list h2{font-size:1.1rem;margin:0 0 .5rem}.list a{color:inherit;text-decoration:none}.list a:hover{text-decoration:underline;text-underline-offset:3px}.list p{color:var(--muted);font-size:.92rem;line-height:1.65;margin:0}.back{display:inline-block;margin-top:2rem;color:inherit;text-decoration:none;opacity:.8}
+</style>
