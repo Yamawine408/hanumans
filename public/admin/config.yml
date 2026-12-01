@@ -54,7 +54,7 @@ collections:
             - { label: "電流", value: "sensor.current" }
             - { label: "電力", value: "sensor.power" }
             - { label: "電力量", value: "sensor.energy" }
-            - { label: "雷", value: "actuator.lightning" }
+            - { label: "雷", value: "sensor.lightning" }
             - { label: "マイク", value: "sensor.microphone" }
             - { label: "カメラ", value: "sensor.camera" }
             - { label: "照明", value: "actuator.light" }
@@ -130,7 +130,7 @@ collections:
             - { label: "Current", value: "sensor.current" }
             - { label: "Power", value: "sensor.power" }
             - { label: "Energy", value: "sensor.energy" }
-            - { label: "Lightning", value: "actuator.lightning" }
+            - { label: "Lightning", value: "sensor.lightning" }
             - { label: "Microphone", value: "sensor.microphone" }
             - { label: "Camera", value: "sensor.camera" }
             - { label: "Light", value: "actuator.light" }
