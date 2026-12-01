@@ -47,10 +47,10 @@ collections:
       value: false
     slug: "{{slug}}"
     fields:
-      - { label: "Shared Device ID (same across translations)", name: "device_id", widget: "string" }
-      - { label: "Language", name: "language", widget: "hidden", default: "ja" }
-      - { label: "Name", name: "name", widget: "string" }
-      - label: "Type"
+      - { label: "共通Device ID（翻訳間で共通）", name: "device_id", widget: "string" }
+      - { label: "言語", name: "language", widget: "hidden", default: "ja" }
+      - { label: "名称", name: "name", widget: "string" }
+      - label: "種類"
         name: "type"
         widget: "select"
         options:
@@ -58,7 +58,7 @@ collections:
           - { label: "アクチュエーター", value: "actuator" }
           - { label: "インテグレーション (HACS/Marketplace)", value: "integration" }
           - { label: "アプリ (Addon)", value: "app" }
-      - label: "Class (required for all Types)"
+      - label: "Class（全種類で必須）"
         name: "class"
         widget: "select"
         required: true
@@ -99,23 +99,23 @@ collections:
           - { label: "テレビ", value: "tv" }
           - { label: "赤外線送信機", value: "ir_transmitter" }
           - { label: "地震", value: "earthquake" }
-      - { label: "Description", name: "description", widget: "text" }
-      - label: "GitHub Repository URLs (Integration/App only)"
+      - { label: "説明", name: "description", widget: "text" }
+      - label: "GitHubリポジトリURL（Integration/Appのみ）"
         name: "integrations_apps"
         widget: "list"
         default: []
         fields:
-          - { label: "GitHub Repository URL (required)", name: "github_url", widget: "string" }
-      - label: "References"
+          - { label: "GitHubリポジトリURL（必須）", name: "github_url", widget: "string" }
+      - label: "参考リンク"
         name: "references"
         widget: "list"
         fields:
-          - { label: "Label", name: "label", widget: "string" }
+          - { label: "ラベル", name: "label", widget: "string" }
           - { label: "URL", name: "url", widget: "string" }
-      - { label: "Related Devices (shared IDs)", name: "related_device_ids", widget: "list", default: [] }
-      - { label: "Related Cases (IDs)", name: "related_case_ids", widget: "list", default: [] }
+      - { label: "関連Device（共通ID）", name: "related_device_ids", widget: "list", default: [] }
+      - { label: "関連Case（ID）", name: "related_case_ids", widget: "list", default: [] }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
-      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "本文", name: "body", widget: "markdown" }
 
   - name: devices-en
     label: Devices (English)
