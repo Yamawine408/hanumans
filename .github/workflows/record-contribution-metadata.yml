@@ -1,0 +1,135 @@
+name: Record contribution metadata
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/ja/cases/**/*.md'
+      - 'content/en/cases/**/*.md'
+      - 'content/ja/devices/**/*.md'
+      - 'content/en/devices/**/*.md'
+
+permissions:
+  contents: write
+
+jobs:
+  metadata:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Install YAML parser
+        run: python -m pip install pyyaml
+
+      - name: Update author and date metadata
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          CONTRIBUTOR: ${{ github.actor }}
+        run: |
+          python <<'PY'
+          import os
+          import subprocess
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import yaml
+
+          class FrontMatterLoader(yaml.SafeLoader):
+              pass
+
+          # Keep ISO date values as strings so Astro receives valid string metadata.
+          for first, resolvers in list(FrontMatterLoader.yaml_implicit_resolvers.items()):
+              FrontMatterLoader.yaml_implicit_resolvers[first] = [
+                  (tag, regexp) for tag, regexp in resolvers
+                  if tag != 'tag:yaml.org,2002:timestamp'
+              ]
+
+          before = os.environ['BEFORE_SHA']
+          after = os.environ['AFTER_SHA']
+          actor = os.environ['CONTRIBUTOR']
+          now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
+
+          if before == '0' * 40:
+              changed = subprocess.check_output(
+                  ['git', 'ls-tree', '-r', '--name-only', after], text=True
+              ).splitlines()
+          else:
+              changed = subprocess.check_output(
+                  ['git', 'diff', '--name-only', before, after], text=True
+              ).splitlines()
+
+          targets = [
+              name for name in changed
+              if name.endswith('.md') and name.startswith((
+                  'content/ja/cases/', 'content/en/cases/',
+                  'content/ja/devices/', 'content/en/devices/'
+              ))
+          ]
+
+          def parse_document(raw):
+              if not raw.startswith('---\\n'):
+                  raise ValueError('Missing YAML front matter')
+              _, front, body = raw.split('---', 2)
+              data = yaml.load(front, Loader=FrontMatterLoader) or {}
+              return data, body
+
+          for name in targets:
+              path = Path(name)
+              current = path.read_text(encoding='utf-8')
+              data, body = parse_document(current)
+              is_new = subprocess.run(
+                  ['git', 'cat-file', '-e', f'{before}:{name}'],
+                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+              ).returncode != 0 if before != '0' * 40 else True
+
+              old_examples = []
+              if not is_new:
+                  old_raw = subprocess.check_output(
+                      ['git', 'show', f'{before}:{name}'], text=True
+                  )
+                  old_data, _ = parse_document(old_raw)
+                  old_examples = old_data.get('examples') or []
+
+              if is_new:
+                  data['created_by'] = actor
+                  data['created_at'] = now
+                  data.pop('updated_by', None)
+                  data.pop('updated_at', None)
+              else:
+                  data.setdefault('created_by', actor)
+                  data.setdefault('created_at', now)
+                  data['updated_by'] = actor
+                  data['updated_at'] = now
+
+              if name.startswith(('content/ja/cases/', 'content/en/cases/')):
+                  examples = data.get('examples') or []
+                  for index, example in enumerate(examples):
+                      old_url = old_examples[index].get('url') if index < len(old_examples) else None
+                      if is_new or example.get('url') != old_url:
+                          example['author'] = actor
+                          example['updated_at'] = now
+
+              front = yaml.safe_dump(
+                  data, allow_unicode=True, sort_keys=False,
+                  default_flow_style=False, width=1000
+              ).rstrip()
+              path.write_text(f'---\\n{front}\\n---{body}', encoding='utf-8')
+
+          print(f'Updated metadata in {len(targets)} Markdown file(s).')
+          PY
+
+      - name: Commit metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/ja/cases content/en/cases content/ja/devices content/en/devices
+          if git diff --cached --quiet; then
+            echo "No metadata changes to commit."
+            exit 0
+          fi
+          git commit -m "Record contributor and timestamps"
+          git push
