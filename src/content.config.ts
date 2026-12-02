@@ -5,6 +5,7 @@ const cases = defineCollection({
   loader: glob({ pattern: '**/cases/**/*.md', base: './content' }),
   schema: z.object({
     case_id: z.string(),
+    translation_of: z.string().optional(),
     language: z.enum(['ja', 'en']),
     title: z.string(),
     categories: z.array(z.enum(['lighting', 'sustainability', 'indoor', 'outdoor', 'curtain_blind', 'door', 'garden', 'air_conditioning', 'weather', 'disaster'])).default([]),
@@ -34,6 +35,7 @@ const devices = defineCollection({
   loader: glob({ pattern: '**/devices/**/*.md', base: './content' }),
   schema: z.object({
     device_id: z.string(),
+    translation_of: z.string().optional(),
     language: z.enum(['ja', 'en']),
     name: z.string(),
     type: z.enum(['sensor', 'actuator', 'integration', 'app']),

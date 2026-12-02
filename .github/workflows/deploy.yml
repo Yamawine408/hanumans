@@ -3,6 +3,11 @@ name: Deploy Astro to GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'content/ja/cases/**'
+      - 'content/en/cases/**'
+      - 'content/ja/devices/**'
+      - 'content/en/devices/**'
   workflow_dispatch:
   workflow_run:
     workflows: [Record contribution metadata]

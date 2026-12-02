@@ -1,5 +1,5 @@
 ---
-case_id: power-monitor
+case_id: C0002
 language: en
 title: "Visualize household electricity consumption"
 categories:

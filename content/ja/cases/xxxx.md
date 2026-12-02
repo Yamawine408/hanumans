@@ -1,5 +1,5 @@
 ---
-case_id: ffff
+case_id: C0004
 language: ja
 title: XXXX
 categories:

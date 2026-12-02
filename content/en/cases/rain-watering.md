@@ -1,5 +1,5 @@
 ---
-case_id: rain-watering
+case_id: C0003
 language: en
 title: "Skip garden watering when rain is expected"
 categories:

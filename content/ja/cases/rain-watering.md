@@ -1,5 +1,5 @@
 ---
-case_id: rain-watering
+case_id: C0003
 language: ja
 title: "雨が降りそうなときに庭の散水を止める"
 categories:

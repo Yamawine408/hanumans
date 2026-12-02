@@ -1,5 +1,5 @@
 ---
-device_id: motion_sensor
+device_id: D0001
 language: ja
 name: 人感センサー
 type: sensor

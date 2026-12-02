@@ -1,5 +1,5 @@
 ---
-case_id: arrival-light
+case_id: C0001
 language: en
 title: "Turn on entryway lights when arriving home"
 categories:

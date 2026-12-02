@@ -1,5 +1,5 @@
 ---
-case_id: power-monitor
+case_id: C0002
 language: ja
 title: "家の電気使用量を見える化する"
 categories:

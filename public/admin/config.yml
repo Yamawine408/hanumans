@@ -18,7 +18,7 @@ collections:
       value: false
     slug: "{{slug}}"
     fields:
-      - { label: "事例ID（日英共通）", name: "case_id", widget: "string" }
+      - { label: "翻訳元の事例（任意）", name: "translation_of", widget: "relation", collection: "cases-en", search_fields: ["title"], display_fields: ["title"], value_field: "case_id", required: false }
       - { label: "言語", name: "language", widget: "hidden", default: "ja" }
       - { label: "タイトル", name: "title", widget: "string" }
       - label: "カテゴリー"
@@ -145,7 +145,7 @@ collections:
       value: false
     slug: "{{slug}}"
     fields:
-      - { label: "Shared Case ID", name: "case_id", widget: "string" }
+      - { label: "Translation of (optional)", name: "translation_of", widget: "relation", collection: "cases-ja", search_fields: ["title"], display_fields: ["title"], value_field: "case_id", required: false }
       - { label: "Language", name: "language", widget: "hidden", default: "en" }
       - { label: "Title", name: "title", widget: "string" }
       - label: "Categories"
@@ -272,7 +272,7 @@ collections:
       value: false
     slug: "{{slug}}"
     fields:
-      - { label: "デバイスID", name: "device_id", widget: "string" }
+      - { label: "翻訳元のデバイス（任意）", name: "translation_of", widget: "relation", collection: "devices-en", search_fields: ["name"], display_fields: ["name"], value_field: "device_id", required: false }
       - { label: "言語", name: "language", widget: "hidden", default: "ja" }
       - { label: "名称", name: "name", widget: "string" }
       - label: "種類"
@@ -351,7 +351,7 @@ collections:
       value: false
     slug: "{{slug}}"
     fields:
-      - { label: "Shared Device ID (same across translations)", name: "device_id", widget: "string" }
+      - { label: "Translation of (optional)", name: "translation_of", widget: "relation", collection: "devices-ja", search_fields: ["name"], display_fields: ["name"], value_field: "device_id", required: false }
       - { label: "Language", name: "language", widget: "hidden", default: "en" }
       - { label: "Name", name: "name", widget: "string" }
       - label: "Type"
