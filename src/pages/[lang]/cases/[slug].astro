@@ -6,8 +6,8 @@ import caseCategoryData from '../../../data/case-categories.json';
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const lang = Astro.params.lang;
 const copy = {
-  ja: { back: '← 事例一覧へ戻る', switch: 'English', requirements: '必要条件', examples: 'Examples / References', trigger: 'Trigger（きっかけ）', action: 'Action（動作）', pageInfo: 'ページ情報', created: '作成者', createdAt: '作成日時', updated: '更新者', updatedAt: '更新日時' },
-  en: { back: '← Back to cases', switch: '日本語', requirements: 'Requirements', examples: 'Examples / References', trigger: 'Trigger', action: 'Action', pageInfo: 'Page information', created: 'Created by', createdAt: 'Created at', updated: 'Updated by', updatedAt: 'Updated at' },
+  ja: { back: '← 事例一覧へ戻る', switch: 'English', fallbackNotice: '英語版はまだありません。現在、日本語版を表示しています。', requirements: '必要条件', examples: 'Examples / References', trigger: 'Trigger（きっかけ）', action: 'Action（動作）', pageInfo: 'ページ情報', created: '作成者', createdAt: '作成日時', updated: '更新者', updatedAt: '更新日時' },
+  en: { back: '← Back to cases', switch: '日本語', fallbackNotice: 'The English version is not available yet. This page is currently displayed in Japanese.', requirements: 'Requirements', examples: 'Examples / References', trigger: 'Trigger', action: 'Action', pageInfo: 'Page information', created: 'Created by', createdAt: 'Created at', updated: 'Updated by', updatedAt: 'Updated at' },
 };
 const caseCategoryLabel = (id) => caseCategoryData.categories.find((item) => item.id === id)?.name?.[lang] ?? id;
 const categoryLabel = (id, lang) => {
@@ -25,6 +25,7 @@ const entries = await getCollection('cases', ({ data }) => !data.isTemplate);
 const preferred = entries.find((e) => e.data.case_id === slug && e.data.language === lang);
 const fallbackLang = lang === 'ja' ? 'en' : 'ja';
 const entry = preferred ?? entries.find((e) => e.data.case_id === slug && e.data.language === fallbackLang);
+const isFallback = !preferred;
 const { Content } = await render(entry);
 const labels = copy[lang];
 const allDevices = await getCollection('devices', ({ data }) => !data.isTemplate);
@@ -40,6 +41,7 @@ const actionDevices = matchedDevices(entry.data.action.categories);
 <article class="detail">
   <a class="back" href={baseUrl + lang + '/cases/'}>{labels.back}</a>
   <div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/cases/' + slug + '/'}>{labels.switch}</a></div>
+  {isFallback && <p class="fallback-notice" role="status">{labels.fallbackNotice}</p>}
   <h1>{entry.data.title}</h1>
   {entry.data.categories.length > 0 && <div class="case-categories">{entry.data.categories.map((id) => <span>{caseCategoryLabel(id)}</span>)}</div>}
   {entry.data.tags.length > 0 && <div class="tags">{entry.data.tags.map((tag) => <span>#{tag}</span>)}</div>}
@@ -67,6 +69,7 @@ const actionDevices = matchedDevices(entry.data.action.categories);
 .back{display:inline-block;margin-bottom:1.5rem;color:inherit;text-decoration:none;opacity:.8}
 .language-switch{float:right;margin-bottom:1rem}
 .language-switch a{color:inherit}
+.fallback-notice{margin:0 0 1.25rem;padding:.75rem 1rem;border-left:3px solid var(--muted);background:var(--card,rgba(128,128,128,.07));color:var(--muted);font-size:.92rem;line-height:1.6}
 .page-info{color:var(--muted);font-size:.85rem}
 .page-info a{color:inherit}
 .case-categories{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1rem}
