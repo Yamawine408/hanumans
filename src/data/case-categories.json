@@ -1,0 +1,14 @@
+{
+  "categories": [
+    {"id":"lighting","name":{"ja":"照明","en":"Lighting"}},
+    {"id":"sustainability","name":{"ja":"省資源","en":"Sustainability"}},
+    {"id":"indoor","name":{"ja":"屋内","en":"Indoor"}},
+    {"id":"outdoor","name":{"ja":"屋外","en":"Outdoor"}},
+    {"id":"curtain_blind","name":{"ja":"カーテン／ブラインド","en":"Curtain / Blind"}},
+    {"id":"door","name":{"ja":"ドア","en":"Door"}},
+    {"id":"garden","name":{"ja":"ガーデン","en":"Garden"}},
+    {"id":"air_conditioning","name":{"ja":"空調","en":"Air Conditioning"}},
+    {"id":"weather","name":{"ja":"気象","en":"Weather"}},
+    {"id":"disaster","name":{"ja":"災害","en":"Disaster"}}
+  ]
+}
