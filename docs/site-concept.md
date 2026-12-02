@@ -100,7 +100,5 @@ slug（URL末尾の識別子）は、可能なら言語間で共通にする。s
 - ブランド名・コピー・ロゴの正式決定
 - コンテンツ大分類の最終整理
 - 事例frontmatterの分類項目（`event_category` / `action_category`）への移行
-- 難易度の表記を「初級 / 中級 / 上級」に統一するか
-- `featured`や`requirements`等、既存frontmatter項目の必要性の再確認
 - 言語別Markdownの配置・同一記事の翻訳対応方法
 - 旧URLの扱いとリダイレクト
