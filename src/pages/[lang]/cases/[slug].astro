@@ -59,7 +59,22 @@ const actionDevices = matchedDevices(entry.data.action.categories);
     {entry.data.updated_by && <p>{labels.updated}: <a href={"https://github.com/" + entry.data.updated_by}>@{entry.data.updated_by}</a></p>}
     {entry.data.updated_at && <p>{labels.updatedAt}: {entry.data.updated_at}</p>}
   </section>}
-  {entry.data.examples.length > 0 && <section><h2>{labels.examples}</h2><ul>{entry.data.examples.map((r) => <li><a href={r.url} target="_blank" rel="noreferrer">{r.label} ↗</a>{r.updated_at && <span> · {r.updated_at}</span>}{r.author && <span> · {r.author_url ? <a href={r.author_url} target="_blank" rel="noreferrer">GitHub: {r.author}</a> : 'GitHub: ' + r.author}</span>}</li>)}</ul></section>}
+  {entry.data.examples.length > 0 && (
+    <section>
+      <h2>{labels.examples}</h2>
+      <ul>
+        {entry.data.examples.map((r) => (
+          <li>
+            <a href={r.url} target="_blank" rel="noreferrer">{r.label} ↗</a>
+            {r.updated_at && <span> · {r.updated_at}</span>}
+            {r.author && (
+              <span> · <a href={r.author_url || ('https://github.com/' + r.author)} target="_blank" rel="noreferrer">GitHub: {r.author}</a></span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </article>
 </BaseLayout>
 <style>
