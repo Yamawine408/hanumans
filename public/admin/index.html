@@ -7,14 +7,11 @@
     <link id="cms-config" href="config.yml" type="text/yaml" rel="cms-config-url" />
     <style>
       #cms-language-switcher {
-        position: fixed; top: 10px; right: 18px; z-index: 100000;
+        position: fixed; top: 10px; right: 250px; z-index: 100000;
         padding: 7px 30px 7px 10px; border: 1px solid #c7cbd1;
         border-radius: 6px; background: #fff; color: #303b3b;
         font: 600 14px system-ui, sans-serif; cursor: pointer;
         box-shadow: 0 1px 4px rgba(0,0,0,.12);
-      }
-      .cms-hide-global-create {
-        display: none !important;
       }
     </style>
   </head>
@@ -38,30 +35,6 @@
         });
         document.body.appendChild(selector);
 
-        // The collection page already has its own contextual "Create" button.
-        // Hide only Decap's redundant global button in the top toolbar.
-        function hideRedundantCreateButton(root) {
-          const candidates = root.querySelectorAll ? root.querySelectorAll("button, a") : [];
-          candidates.forEach(function (element) {
-            const label = (element.innerText || element.textContent || "").replace(/\\s+/g, " ").trim();
-            if (label === "新規作成" || label === "New Entry" || label === "New entry") {
-              element.classList.add("cms-hide-global-create");
-            }
-          });
-        }
-
-        const observer = new MutationObserver(function (mutations) {
-          mutations.forEach(function (mutation) {
-            mutation.addedNodes.forEach(function (node) {
-              if (node.nodeType === Node.ELEMENT_NODE) {
-                hideRedundantCreateButton(node);
-              }
-            });
-          });
-          hideRedundantCreateButton(document);
-        });
-        observer.observe(document.documentElement, { childList: true, subtree: true });
-        hideRedundantCreateButton(document);
       })();
     </script>
     <script src="https://unpkg.com/decap-cms@3.8.3/dist/decap-cms.js"></script>
