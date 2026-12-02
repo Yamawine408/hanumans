@@ -182,6 +182,13 @@
             "ja": "カメラ",
             "en": "Camera"
           }
+        },
+        {
+          "id": "switch",
+          "name": {
+            "ja": "スイッチ",
+            "en": "Switch"
+          }
         }
       ]
     },
