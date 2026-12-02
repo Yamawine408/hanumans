@@ -45,11 +45,11 @@ const actionDevices = matchedDevices(entry.data.action.categories);
   {entry.data.tags.length > 0 && <div class="tags">{entry.data.tags.map((tag) => <span>#{tag}</span>)}</div>}
   <section class="trigger"><h2>{labels.trigger}</h2><p>{entry.data.trigger.description}</p>
     {entry.data.trigger.categories.length > 0 && <div class="category-chips">{entry.data.trigger.categories.map((id) => <span>{categoryLabel(id, lang)}</span>)}</div>}
-    {triggerDevices.length > 0 && <h3>Devices</h3><ul>{triggerDevices.map(({device}) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul>}
+    {triggerDevices.length > 0 && <><h3>Devices</h3><ul>{triggerDevices.map(({device}) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></>}
   </section>
   <section class="action"><h2>{labels.action}</h2><p>{entry.data.action.description}</p>
     {entry.data.action.categories.length > 0 && <div class="category-chips">{entry.data.action.categories.map((id) => <span>{categoryLabel(id, lang)}</span>)}</div>}
-    {actionDevices.length > 0 && <h3>Devices</h3><ul>{actionDevices.map(({device}) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul>}
+    {actionDevices.length > 0 && <><h3>Devices</h3><ul>{actionDevices.map(({device}) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></>}
   </section>
   {entry.data.requirements && <section><h2>{labels.requirements}</h2><p>{entry.data.requirements}</p></section>}
   <div class="content"><Content /></div>
