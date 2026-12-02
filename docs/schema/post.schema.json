@@ -1,4 +1,3 @@
-
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "HAnumans Post",
@@ -39,46 +38,12 @@
     },
 
     "trigger": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "description": {
-          "type": "string",
-          "minLength": 1
-        },
-        "categories": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "uniqueItems": true
-        }
-      },
-      "required": ["description", "categories"]
+      "$ref": "#/$defs/triggerAction"
     },
 
-    "action": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "description": {
-          "type": "string",
-          "minLength": 1
-        },
-        "categories": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "uniqueItems": true
-        }
-      },
-      "required": ["description", "categories"]
-    },
-
-    "requirements": {
+    "context": {
       "type": "array",
-      "description": "Conditions, requirements, or optional ideas to enhance the use case",
+      "description": "Contextual information considered by the use case. Each item can reference the Devices and Integrations needed to obtain that information. This is a HAnumans concept, not Home Assistant automation condition syntax.",
       "default": [],
       "items": {
         "type": "object",
@@ -87,20 +52,35 @@
           "description": {
             "type": "string",
             "minLength": 1,
-            "description": "Requirement or enhancement description"
+            "description": "Contextual factor, such as ambient brightness, time, sun elevation, occupancy, or weather"
           },
-          "devices": {
+          "device_ids": {
             "type": "array",
-            "description": "Optional related devices",
+            "description": "IDs of Devices needed to provide this context",
             "items": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "default": []
+          },
+          "integration_ids": {
+            "type": "array",
+            "description": "IDs of Integrations needed to provide this context directly",
+            "items": {
+              "type": "string",
+              "minLength": 1
             },
             "uniqueItems": true,
             "default": []
           }
         },
-        "required": ["description"]
+        "required": ["description", "device_ids", "integration_ids"]
       }
+    },
+
+    "action": {
+      "$ref": "#/$defs/triggerAction"
     },
 
     "tags": {
@@ -153,6 +133,30 @@
         },
         "required": ["label", "url"]
       }
+    }
+  },
+
+  "$defs": {
+    "triggerAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "device_ids": {
+          "type": "array",
+          "description": "IDs of Devices associated with this Trigger or Action",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "default": []
+        }
+      },
+      "required": ["description", "device_ids"]
     }
   },
 
