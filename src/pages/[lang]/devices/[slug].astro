@@ -48,7 +48,7 @@ const relatedCases = entry.data.related_case_ids.map((id) => cases.find((c) => c
   {relatedDevices.length > 0 && <section><h2>{t.relatedDevices}</h2><ul>{relatedDevices.map((d) => <li><a href={baseUrl + lang + '/devices/' + d.data.device_id + '/'}>{d.data.name}</a></li>)}</ul></section>}
   {relatedCases.length > 0 && <section><h2>{t.relatedCases}</h2><ul>{relatedCases.map((c) => <li><a href={baseUrl + lang + '/cases/' + c.data.case_id + '/'}>{c.data.title}</a></li>)}</ul></section>}
   {entry.data.references.length > 0 && <section><h2>{t.references}</h2><ul>{entry.data.references.map((r) => <li><a href={r.url} target="_blank" rel="noreferrer">{r.label} ↗</a></li>)}</ul></section>}
-  {(entry.data.created_by || entry.data.updated_by) && <section class="contribution"><h2>{t.contribution}</h2>{entry.data.created_by && <p>{t.created}: {entry.data.created_by}{entry.data.created_at ? ' · ' + entry.data.created_at : ''}</p>}{entry.data.updated_by && <p>{t.updated}: {entry.data.updated_by}{entry.data.updated_at ? ' · ' + entry.data.updated_at : ''}</p>}</section>}
+  {(entry.data.created_by || entry.data.updated_by) && <section class="contribution"><h2>{t.contribution}</h2>{entry.data.created_by && <p>{t.created}: <a href={"https://github.com/" + entry.data.created_by} target="_blank" rel="noreferrer">@{entry.data.created_by}</a>{entry.data.created_at ? ' · ' + entry.data.created_at : ''}</p>}{entry.data.updated_by && <p>{t.updated}: <a href={"https://github.com/" + entry.data.updated_by} target="_blank" rel="noreferrer">@{entry.data.updated_by}</a>{entry.data.updated_at ? ' · ' + entry.data.updated_at : ''}</p>}</section>}
 </article>
 </BaseLayout>
 <style>
