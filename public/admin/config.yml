@@ -22,9 +22,20 @@ collections:
       - { label: "言語", name: "language", widget: "hidden", default: "ja" }
       - { label: "タイトル", name: "title", widget: "string" }
       - label: "カテゴリー"
-        name: "category"
+        name: "categories"
         widget: "select"
-        options: ["照明", "エネルギー", "ガーデン・屋外"]
+        multiple: true
+        options:
+          - { label: "照明", value: "lighting" }
+          - { label: "省資源", value: "sustainability" }
+          - { label: "屋内", value: "indoor" }
+          - { label: "屋外", value: "outdoor" }
+          - { label: "カーテン／ブラインド", value: "curtain_blind" }
+          - { label: "ドア", value: "door" }
+          - { label: "ガーデン", value: "garden" }
+          - { label: "空調", value: "air_conditioning" }
+          - { label: "気象", value: "weather" }
+          - { label: "災害", value: "disaster" }
       - { label: "タグ", name: "tags", widget: "list", default: [] }
       - label: "Trigger（きっかけ）"
         name: "trigger"
@@ -83,6 +94,10 @@ collections:
           - { label: "更新日", name: "updated_at", widget: "datetime", required: false }
           - { label: "GitHubユーザー名", name: "author", widget: "string", required: false }
           - { label: "GitHubプロフィールURL", name: "author_url", widget: "string", required: false }
+      - { label: "作成者（GitHubユーザー名）", name: "created_by", widget: "string", required: false }
+      - { label: "作成日時", name: "created_at", widget: "datetime", required: false }
+      - { label: "更新者（GitHubユーザー名）", name: "updated_by", widget: "string", required: false }
+      - { label: "更新日時", name: "updated_at", widget: "datetime", required: false }
       - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false }
       - { label: "本文", name: "body", widget: "markdown" }
   - name: cases-en
@@ -97,10 +112,21 @@ collections:
       - { label: "Shared Case ID", name: "case_id", widget: "string" }
       - { label: "Language", name: "language", widget: "hidden", default: "en" }
       - { label: "Title", name: "title", widget: "string" }
-      - label: "Category"
-        name: "category"
+      - label: "Categories"
+        name: "categories"
         widget: "select"
-        options: ["Lighting", "Energy", "Garden & Outdoors"]
+        multiple: true
+        options:
+          - { label: "Lighting", value: "lighting" }
+          - { label: "Sustainability", value: "sustainability" }
+          - { label: "Indoor", value: "indoor" }
+          - { label: "Outdoor", value: "outdoor" }
+          - { label: "Curtain / Blind", value: "curtain_blind" }
+          - { label: "Door", value: "door" }
+          - { label: "Garden", value: "garden" }
+          - { label: "Air Conditioning", value: "air_conditioning" }
+          - { label: "Weather", value: "weather" }
+          - { label: "Disaster", value: "disaster" }
       - { label: "Tags", name: "tags", widget: "list", default: [] }
       - label: "Trigger"
         name: "trigger"
@@ -159,6 +185,10 @@ collections:
           - { label: "Updated at", name: "updated_at", widget: "datetime", required: false }
           - { label: "GitHub username", name: "author", widget: "string", required: false }
           - { label: "GitHub profile URL", name: "author_url", widget: "string", required: false }
+      - { label: "Created by (GitHub username)", name: "created_by", widget: "string", required: false }
+      - { label: "Created at", name: "created_at", widget: "datetime", required: false }
+      - { label: "Updated by (GitHub username)", name: "updated_by", widget: "string", required: false }
+      - { label: "Updated at", name: "updated_at", widget: "datetime", required: false }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
       - { label: "Body", name: "body", widget: "markdown" }
   - name: devices-ja
