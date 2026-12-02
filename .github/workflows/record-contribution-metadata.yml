@@ -109,6 +109,7 @@ jobs:
               kind = kind_for(name)
               prefix, field = prefixes[kind]
               language = lang_for(name)
+              data['language'] = language
               is_new = subprocess.run(
                   ['git', 'cat-file', '-e', f'{before}:{old_path_for(name)}'],
                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
