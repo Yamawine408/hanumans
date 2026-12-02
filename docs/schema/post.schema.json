@@ -43,7 +43,7 @@
 
     "context": {
       "type": "array",
-      "description": "Contextual information considered by the use case. Each item can reference the Devices and Integrations needed to obtain that information. This is a HAnumans concept, not Home Assistant automation condition syntax.",
+      "description": "Contextual information considered by the use case. Each item must reference exactly one Device or one Integration. This is a HAnumans concept, not Home Assistant automation condition syntax.",
       "default": [],
       "items": {
         "type": "object",
@@ -54,28 +54,32 @@
             "minLength": 1,
             "description": "Contextual factor, such as ambient brightness, time, sun elevation, occupancy, or weather"
           },
-          "device_ids": {
-            "type": "array",
-            "description": "IDs of Devices needed to provide this context",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            },
-            "uniqueItems": true,
-            "default": []
+          "device_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ID of the Device that provides this context"
           },
-          "integration_ids": {
-            "type": "array",
-            "description": "IDs of Integrations needed to provide this context directly",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            },
-            "uniqueItems": true,
-            "default": []
+          "integration_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ID of the Integration that provides this context directly"
           }
         },
-        "required": ["description", "device_ids", "integration_ids"]
+        "required": ["description"],
+        "oneOf": [
+          {
+            "required": ["device_id"],
+            "not": {
+              "required": ["integration_id"]
+            }
+          },
+          {
+            "required": ["integration_id"],
+            "not": {
+              "required": ["device_id"]
+            }
+          }
+        ]
       }
     },
 
