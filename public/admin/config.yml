@@ -42,8 +42,12 @@ collections:
         widget: "object"
         fields:
           - { label: "説明", name: "description", widget: "text" }
-          - label: "デバイスカテゴリー", name: "categories", widget: "select", multiple: true, options:
-            - { label: "人感／動体", value: "sensor.motion" }
+          - label: "デバイスカテゴリー"
+            name: "categories"
+            widget: "select"
+            multiple: true
+            options:
+              - { label: "人感／動体", value: "sensor.motion" }
             - { label: "在室", value: "sensor.occupancy" }
             - { label: "温度", value: "sensor.temperature" }
             - { label: "湿度", value: "sensor.humidity" }
@@ -172,8 +176,12 @@ collections:
         widget: "object"
         fields:
           - { label: "Description", name: "description", widget: "text" }
-          - label: "Device Categories", name: "categories", widget: "select", multiple: true, options:
-            - { label: "Motion", value: "sensor.motion" }
+          - label: "Device Categories"
+            name: "categories"
+            widget: "select"
+            multiple: true
+            options:
+              - { label: "Motion", value: "sensor.motion" }
             - { label: "Occupancy", value: "sensor.occupancy" }
             - { label: "Temperature", value: "sensor.temperature" }
             - { label: "Humidity", value: "sensor.humidity" }
