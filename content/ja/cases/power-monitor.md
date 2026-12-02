@@ -2,7 +2,9 @@
 case_id: power-monitor
 language: ja
 title: "家の電気使用量を見える化する"
-category: "エネルギー"
+categories:
+  - "sustainability"
+  - "indoor"
 tags:
 - "電力"
 - "節電"
