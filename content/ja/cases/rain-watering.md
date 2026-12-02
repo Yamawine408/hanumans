@@ -2,7 +2,10 @@
 case_id: rain-watering
 language: ja
 title: "雨が降りそうなときに庭の散水を止める"
-category: "ガーデン・屋外"
+categories:
+  - "garden"
+  - "weather"
+  - "outdoor"
 tags:
 - "散水"
 - "雨"
