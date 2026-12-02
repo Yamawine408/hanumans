@@ -21,7 +21,6 @@ const cases = defineCollection({
       url: z.string().url(),
       updated_at: z.string().optional(),
       author: z.string().optional(),
-      author_url: z.string().url().optional(),
     })).default([]),
     isTemplate: z.boolean().default(false),
   }),
