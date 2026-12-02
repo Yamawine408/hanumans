@@ -2,7 +2,7 @@
 case_id: "case-id"
 language: en
 title: "Case title"
-category: "Lighting"
+categories: []
 tags: []
 trigger:
   description: "The condition or event that triggers this case."
@@ -14,9 +14,6 @@ requirements: ""
 examples: []
 isTemplate: true
 ---
-## Overview
-Describe what this case makes possible.
-
 ## Implementation
 Explain how to implement it in Home Assistant.
 
