@@ -18,6 +18,6 @@ isTemplate: false
 created_by: ahori
 created_at: 2026-12-02T05:15:15Z
 updated_by: Yamawine408
-updated_at: 2026-12-02T05:28:25Z
+updated_at: 2026-12-02T05:31:48Z
 ---
 ggggg
