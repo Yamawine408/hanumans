@@ -1,6 +1,11 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const dateString = z.preprocess(
+  (value) => value instanceof Date ? value.toISOString() : value,
+  z.string().datetime(),
+);
+
 const cases = defineCollection({
   loader: glob({ pattern: '**/cases/**/*.md', base: './content' }),
   schema: z.object({
@@ -14,13 +19,13 @@ const cases = defineCollection({
     action: z.object({ description: z.string(), categories: z.array(z.string()).default([]) }),
     requirements: z.string().optional(),
     created_by: z.string().optional(),
-    created_at: z.string().datetime().optional(),
+    created_at: dateString.optional(),
     updated_by: z.string().optional(),
-    updated_at: z.string().datetime().optional(),
+    updated_at: dateString.optional(),
     examples: z.array(z.object({
       label: z.string(),
       url: z.string().url(),
-      updated_at: z.string().optional(),
+      updated_at: dateString.optional(),
       author: z.string().optional(),
     })).default([]),
     isTemplate: z.boolean().default(false),
