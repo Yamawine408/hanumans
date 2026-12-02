@@ -72,6 +72,7 @@ collections:
               - { label: "雷", value: "sensor.lightning" }
               - { label: "マイク", value: "sensor.microphone" }
               - { label: "カメラ", value: "sensor.camera" }
+              - { label: "スイッチ", value: "sensor.switch" }
               - { label: "照明", value: "actuator.light" }
               - { label: "スイッチ", value: "actuator.switch" }
               - { label: "カーテン／ブラインド", value: "actuator.curtain_blind" }
@@ -117,6 +118,7 @@ collections:
               - { label: "雷", value: "sensor.lightning" }
               - { label: "マイク", value: "sensor.microphone" }
               - { label: "カメラ", value: "sensor.camera" }
+              - { label: "スイッチ", value: "sensor.switch" }
               - { label: "照明", value: "actuator.light" }
               - { label: "スイッチ", value: "actuator.switch" }
               - { label: "カーテン／ブラインド", value: "actuator.curtain_blind" }
@@ -199,6 +201,7 @@ collections:
               - { label: "Lightning", value: "sensor.lightning" }
               - { label: "Microphone", value: "sensor.microphone" }
               - { label: "Camera", value: "sensor.camera" }
+              - { label: "Switch", value: "sensor.switch" }
               - { label: "Light", value: "actuator.light" }
               - { label: "Switch", value: "actuator.switch" }
               - { label: "Curtain / Blind", value: "actuator.curtain_blind" }
@@ -244,6 +247,7 @@ collections:
               - { label: "Lightning", value: "sensor.lightning" }
               - { label: "Microphone", value: "sensor.microphone" }
               - { label: "Camera", value: "sensor.camera" }
+              - { label: "Switch", value: "sensor.switch" }
               - { label: "Light", value: "actuator.light" }
               - { label: "Switch", value: "actuator.switch" }
               - { label: "Curtain / Blind", value: "actuator.curtain_blind" }
