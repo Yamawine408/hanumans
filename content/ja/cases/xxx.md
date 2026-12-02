@@ -6,16 +6,18 @@ created_by: ahori
 language: ja
 title: XXX
 categories:
-  - sustainability
+- sustainability
 tags: []
 trigger:
   description: UUU
   categories:
-    - sensor.temperature
+  - sensor.temperature
 action:
   description: OOOIO
   categories:
-    - sensor.humidity
+  - sensor.humidity
+updated_by: ahori
+updated_at: 2026-12-02T06:02:10Z
 ---
 OOOOO\
 PPPPP
