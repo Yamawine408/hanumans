@@ -31,7 +31,7 @@ collections:
       - label: "カテゴリー"
         name: "categories"
         widget: "select"
-        i18n: true
+        i18n: duplicate
         multiple: true
         options:
           - { label: "照明", value: "lighting" }
@@ -54,7 +54,7 @@ collections:
           - label: "デバイスカテゴリー"
             name: "categories"
             widget: "select"
-            i18n: true
+            i18n: duplicate
             multiple: true
             options:
               - { label: "人感／動体", value: "sensor.motion" }
@@ -113,7 +113,7 @@ collections:
         fields:
           - { label: "ラベル", name: "label", widget: "string", i18n: true }
           - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'], i18n: true }
-      - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false, i18n: true }
+      - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false, i18n: duplicate }
       - { label: "本文", name: "body", widget: "markdown", i18n: true }
   - name: devices
     label: "デバイス"
@@ -132,7 +132,7 @@ collections:
       - label: "種類"
         name: "type"
         widget: "select"
-        i18n: true
+        i18n: duplicate
         options:
           - { label: "センサー", value: "sensor" }
           - { label: "アクチュエーター", value: "actuator" }
@@ -141,7 +141,7 @@ collections:
       - label: "クラス（必須）"
         name: "class"
         widget: "select"
-        i18n: true
+        i18n: duplicate
         required: true
         options:
           - { label: "人感／動体", value: "motion" }
@@ -195,8 +195,8 @@ collections:
         fields:
           - { label: "ラベル", name: "label", widget: "string", i18n: true }
           - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'], i18n: true }
-      - { label: "関連デバイス", name: "related_device_ids", widget: "list", default: [], i18n: true }
-      - { label: "関連クラス", name: "related_case_ids", widget: "list", default: [], i18n: true }
+      - { label: "関連デバイス", name: "related_device_ids", widget: "list", default: [], i18n: duplicate }
+      - { label: "関連クラス", name: "related_case_ids", widget: "list", default: [], i18n: duplicate }
       - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false, i18n: true }
       - { label: "本文", name: "body", widget: "markdown", i18n: true }
 
