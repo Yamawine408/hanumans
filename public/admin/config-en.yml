@@ -28,95 +28,95 @@ collections:
     fields:
 
       - { label: "Case ID", name: "case_id", widget: "hidden", i18n: duplicate }
-      - { label: "言語", name: "language", widget: "hidden", default: "ja", i18n: true }
-      - { label: "タイトル", name: "title", widget: "string", i18n: true }
-      - label: "カテゴリー"
+      - { label: "Language", name: "language", widget: "hidden", default: "ja", i18n: true }
+      - { label: "Title", name: "title", widget: "string", i18n: true }
+      - label: "Categories"
         name: "categories"
         widget: "select"
         i18n: duplicate
         multiple: true
         options:
-          - { label: "照明", value: "lighting" }
-          - { label: "省資源", value: "sustainability" }
-          - { label: "屋内", value: "indoor" }
-          - { label: "屋外", value: "outdoor" }
-          - { label: "カーテン／ブラインド", value: "curtain_blind" }
-          - { label: "ドア", value: "door" }
-          - { label: "ガーデン", value: "garden" }
-          - { label: "空調", value: "air_conditioning" }
-          - { label: "気象", value: "weather" }
-          - { label: "災害", value: "disaster" }
-      - { label: "タグ", name: "tags", widget: "list", default: [], i18n: true }
-      - label: "Trigger（きっかけ）"
+          - { label: "Lighting", value: "lighting" }
+          - { label: "Sustainability", value: "sustainability" }
+          - { label: "Indoor", value: "indoor" }
+          - { label: "Outdoor", value: "outdoor" }
+          - { label: "Curtains / Blinds", value: "curtain_blind" }
+          - { label: "Doors", value: "door" }
+          - { label: "Garden", value: "garden" }
+          - { label: "Air conditioning", value: "air_conditioning" }
+          - { label: "Weather", value: "weather" }
+          - { label: "Disaster", value: "disaster" }
+      - { label: "Tags", name: "tags", widget: "list", default: [], i18n: true }
+      - label: "Trigger"
         name: "trigger"
         widget: "object"
         i18n: true
         fields:
-          - { label: "説明", name: "description", widget: "text", i18n: true }
-          - label: "デバイスカテゴリー"
+          - { label: "Description", name: "description", widget: "text", i18n: true }
+          - label: "Device categories"
             name: "categories"
             widget: "select"
             i18n: duplicate
             multiple: true
             options:
-              - { label: "人感／動体", value: "sensor.motion" }
-              - { label: "在室", value: "sensor.occupancy" }
-              - { label: "温度", value: "sensor.temperature" }
-              - { label: "湿度", value: "sensor.humidity" }
-              - { label: "照度", value: "sensor.illuminance" }
-              - { label: "開閉／接触", value: "sensor.contact" }
-              - { label: "圧力", value: "sensor.pressure" }
-              - { label: "大気圧", value: "sensor.atmospheric_pressure" }
-              - { label: "水漏れ", value: "sensor.water_leak" }
-              - { label: "水位", value: "sensor.water_level" }
-              - { label: "煙", value: "sensor.smoke" }
-              - { label: "ガス", value: "sensor.gas" }
-              - { label: "一酸化炭素", value: "sensor.co" }
-              - { label: "二酸化炭素", value: "sensor.co2" }
-              - { label: "空気質", value: "sensor.air_quality" }
-              - { label: "粒子状物質", value: "sensor.particulate_matter" }
-              - { label: "振動", value: "sensor.vibration" }
-              - { label: "音", value: "sensor.sound" }
-              - { label: "電圧", value: "sensor.voltage" }
-              - { label: "電流", value: "sensor.current" }
-              - { label: "電力", value: "sensor.power" }
-              - { label: "電力量", value: "sensor.energy" }
-              - { label: "雷", value: "sensor.lightning" }
-              - { label: "マイク", value: "sensor.microphone" }
-              - { label: "カメラ", value: "sensor.camera" }
-              - { label: "スイッチ", value: "sensor.switch" }
-      - label: "Action（動作）"
+              - { label: "Motion", value: "sensor.motion" }
+              - { label: "Occupancy", value: "sensor.occupancy" }
+              - { label: "Temperature", value: "sensor.temperature" }
+              - { label: "Humidity", value: "sensor.humidity" }
+              - { label: "Illuminance", value: "sensor.illuminance" }
+              - { label: "Contact", value: "sensor.contact" }
+              - { label: "Pressure", value: "sensor.pressure" }
+              - { label: "Atmospheric pressure", value: "sensor.atmospheric_pressure" }
+              - { label: "Water leak", value: "sensor.water_leak" }
+              - { label: "Water level", value: "sensor.water_level" }
+              - { label: "Smoke", value: "sensor.smoke" }
+              - { label: "Gas", value: "sensor.gas" }
+              - { label: "Carbon monoxide", value: "sensor.co" }
+              - { label: "Carbon dioxide", value: "sensor.co2" }
+              - { label: "Air quality", value: "sensor.air_quality" }
+              - { label: "Particulate matter", value: "sensor.particulate_matter" }
+              - { label: "Vibration", value: "sensor.vibration" }
+              - { label: "Sound", value: "sensor.sound" }
+              - { label: "Voltage", value: "sensor.voltage" }
+              - { label: "Current", value: "sensor.current" }
+              - { label: "Power", value: "sensor.power" }
+              - { label: "Energy", value: "sensor.energy" }
+              - { label: "Lightning", value: "sensor.lightning" }
+              - { label: "Microphone", value: "sensor.microphone" }
+              - { label: "Camera", value: "sensor.camera" }
+              - { label: "Switch", value: "sensor.switch" }
+      - label: "Action"
         name: "action"
         widget: "object"
         i18n: true
         fields:
-          - { label: "説明", name: "description", widget: "text", i18n: true }
-          - label: "デバイスカテゴリー"
+          - { label: "Description", name: "description", widget: "text", i18n: true }
+          - label: "Device categories"
             name: "categories"
             widget: "select"
             i18n: true
             multiple: true
             options:
-              - { label: "照明", value: "actuator.light" }
-              - { label: "スイッチ", value: "actuator.switch" }
-              - { label: "カーテン／ブラインド", value: "actuator.curtain_blind" }
-              - { label: "ロック", value: "actuator.lock" }
-              - { label: "エアコン", value: "actuator.air_conditioner" }
-              - { label: "ファン", value: "actuator.fan" }
-              - { label: "バルブ", value: "actuator.valve" }
-              - { label: "スピーカー", value: "actuator.speaker" }
-              - { label: "テレビ", value: "actuator.tv" }
-              - { label: "赤外線送信機", value: "actuator.ir_transmitter" }
-      - { label: "必要条件（任意）", name: "requirements", widget: "text", required: false, i18n: true }
+              - { label: "Lighting", value: "actuator.light" }
+              - { label: "Switch", value: "actuator.switch" }
+              - { label: "Curtains / Blinds", value: "actuator.curtain_blind" }
+              - { label: "Lock", value: "actuator.lock" }
+              - { label: "Air conditioner", value: "actuator.air_conditioner" }
+              - { label: "Fan", value: "actuator.fan" }
+              - { label: "Valve", value: "actuator.valve" }
+              - { label: "Speaker", value: "actuator.speaker" }
+              - { label: "TV", value: "actuator.tv" }
+              - { label: "IR transmitter", value: "actuator.ir_transmitter" }
+      - { label: "Requirements (optional)", name: "requirements", widget: "text", required: false, i18n: true }
       - label: "Examples / References"
         name: "examples"
         widget: "list"
         i18n: true
         fields:
-          - { label: "ラベル", name: "label", widget: "string", i18n: true }
-          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'], i18n: true }
-      - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false, i18n: duplicate }
-      - { label: "本文", name: "body", widget: "markdown", i18n: true }
+          - { label: "Label", name: "label", widget: "string", i18n: true }
+          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'], i18n: true }
+      - { label: "Template", name: "isTemplate", widget: "hidden", default: false, i18n: duplicate }
+      - { label: "Body", name: "body", widget: "markdown", i18n: true }
   - name: devices
     label: "Devices"
     folder: content/devices
@@ -129,76 +129,76 @@ collections:
     fields:
 
       - { label: "Device ID", name: "device_id", widget: "hidden", i18n: duplicate }
-      - { label: "言語", name: "language", widget: "hidden", default: "ja", i18n: true }
-      - { label: "名称", name: "name", widget: "string", i18n: true }
-      - label: "種類"
+      - { label: "Language", name: "language", widget: "hidden", default: "ja", i18n: true }
+      - { label: "Name", name: "name", widget: "string", i18n: true }
+      - label: "Type"
         name: "type"
         widget: "select"
         i18n: duplicate
         options:
-          - { label: "センサー", value: "sensor" }
-          - { label: "アクチュエーター", value: "actuator" }
-          - { label: "インテグレーション (HACS/Marketplace)", value: "integration" }
-          - { label: "アプリ (Addon)", value: "app" }
-      - label: "クラス（必須）"
+          - { label: "Sensor", value: "sensor" }
+          - { label: "Actuator", value: "actuator" }
+          - { label: "Integration (HACS/Marketplace)", value: "integration" }
+          - { label: "App (Add-on)", value: "app" }
+      - label: "Class (required)"
         name: "class"
         widget: "select"
         i18n: duplicate
         required: true
         options:
-          - { label: "人感／動体", value: "motion" }
-          - { label: "在室", value: "occupancy" }
-          - { label: "温度", value: "temperature" }
-          - { label: "湿度", value: "humidity" }
-          - { label: "照度", value: "illuminance" }
-          - { label: "開閉／接触", value: "contact" }
-          - { label: "圧力", value: "pressure" }
-          - { label: "大気圧", value: "atmospheric_pressure" }
-          - { label: "水漏れ", value: "water_leak" }
-          - { label: "水位", value: "water_level" }
-          - { label: "煙", value: "smoke" }
-          - { label: "ガス", value: "gas" }
-          - { label: "一酸化炭素（CO）", value: "co" }
-          - { label: "二酸化炭素（CO₂）", value: "co2" }
-          - { label: "空気質", value: "air_quality" }
-          - { label: "粒子状物質（PM）", value: "particulate_matter" }
-          - { label: "振動", value: "vibration" }
-          - { label: "音", value: "sound" }
-          - { label: "電圧", value: "voltage" }
-          - { label: "電流", value: "current" }
-          - { label: "電力", value: "power" }
-          - { label: "電力量／エネルギー", value: "energy" }
-          - { label: "雷", value: "lightning" }
-          - { label: "マイク", value: "microphone" }
-          - { label: "カメラ", value: "camera" }
-          - { label: "照明", value: "light" }
-          - { label: "スイッチ", value: "switch" }
-          - { label: "カーテン／ブラインド", value: "curtain_blind" }
-          - { label: "ロック", value: "lock" }
-          - { label: "エアコン", value: "air_conditioner" }
-          - { label: "ファン", value: "fan" }
-          - { label: "バルブ", value: "valve" }
-          - { label: "スピーカー", value: "speaker" }
-          - { label: "テレビ", value: "tv" }
-          - { label: "赤外線送信機", value: "ir_transmitter" }
-          - { label: "地震", value: "earthquake" }
-      - { label: "説明", name: "description", widget: "text", i18n: true }
-      - label: "GitHubリポジトリURL（Integration/Appのみ）"
+          - { label: "Motion", value: "motion" }
+          - { label: "Occupancy", value: "occupancy" }
+          - { label: "Temperature", value: "temperature" }
+          - { label: "Humidity", value: "humidity" }
+          - { label: "Illuminance", value: "illuminance" }
+          - { label: "Contact", value: "contact" }
+          - { label: "Pressure", value: "pressure" }
+          - { label: "Atmospheric pressure", value: "atmospheric_pressure" }
+          - { label: "Water leak", value: "water_leak" }
+          - { label: "Water level", value: "water_level" }
+          - { label: "Smoke", value: "smoke" }
+          - { label: "Gas", value: "gas" }
+          - { label: "Carbon monoxide (CO)", value: "co" }
+          - { label: "Carbon dioxide (CO₂)", value: "co2" }
+          - { label: "Air quality", value: "air_quality" }
+          - { label: "Particulate matter (PM)", value: "particulate_matter" }
+          - { label: "Vibration", value: "vibration" }
+          - { label: "Sound", value: "sound" }
+          - { label: "Voltage", value: "voltage" }
+          - { label: "Current", value: "current" }
+          - { label: "Power", value: "power" }
+          - { label: "Energy", value: "energy" }
+          - { label: "Lightning", value: "lightning" }
+          - { label: "Microphone", value: "microphone" }
+          - { label: "Camera", value: "camera" }
+          - { label: "Lighting", value: "light" }
+          - { label: "Switch", value: "switch" }
+          - { label: "Curtains / Blinds", value: "curtain_blind" }
+          - { label: "Lock", value: "lock" }
+          - { label: "Air conditioner", value: "air_conditioner" }
+          - { label: "Fan", value: "fan" }
+          - { label: "Valve", value: "valve" }
+          - { label: "Speaker", value: "speaker" }
+          - { label: "TV", value: "tv" }
+          - { label: "IR transmitter", value: "ir_transmitter" }
+          - { label: "Earthquake", value: "earthquake" }
+      - { label: "Description", name: "description", widget: "text", i18n: true }
+      - label: "GitHub repository URL (Integrations/Apps only)"
         name: "integrations_apps"
         widget: "list"
         i18n: true
         default: []
         fields:
-          - { label: "GitHubリポジトリURL（必須）", name: "github_url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'], i18n: true }
-      - label: "参考リンク"
+          - { label: "GitHub repository URL (required)", name: "github_url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'], i18n: true }
+      - label: "References"
         name: "references"
         widget: "list"
         i18n: true
         fields:
-          - { label: "ラベル", name: "label", widget: "string", i18n: true }
-          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'], i18n: true }
-      - { label: "関連デバイス", name: "related_device_ids", widget: "list", default: [], i18n: true }
-      - { label: "関連クラス", name: "related_case_ids", widget: "list", default: [], i18n: true }
-      - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false, i18n: true }
-      - { label: "本文", name: "body", widget: "markdown", i18n: true }
+          - { label: "Label", name: "label", widget: "string", i18n: true }
+          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'], i18n: true }
+      - { label: "Related devices", name: "related_device_ids", widget: "list", default: [], i18n: true }
+      - { label: "Related cases", name: "related_case_ids", widget: "list", default: [], i18n: true }
+      - { label: "Template", name: "isTemplate", widget: "hidden", default: false, i18n: true }
+      - { label: "Body", name: "body", widget: "markdown", i18n: true }
 
