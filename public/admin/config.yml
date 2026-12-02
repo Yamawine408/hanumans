@@ -133,7 +133,7 @@ collections:
         widget: "list"
         fields:
           - { label: "ラベル", name: "label", widget: "string" }
-          - { label: "URL", name: "url", widget: "string" }
+          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
       - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false }
       - { label: "本文", name: "body", widget: "markdown" }
   - name: cases-en
@@ -260,7 +260,7 @@ collections:
         widget: "list"
         fields:
           - { label: "Label", name: "label", widget: "string" }
-          - { label: "URL", name: "url", widget: "string" }
+          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
           - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
       - { label: "Body", name: "body", widget: "markdown" }
   - name: devices-ja
@@ -330,13 +330,13 @@ collections:
         widget: "list"
         default: []
         fields:
-          - { label: "GitHubリポジトリURL（必須）", name: "github_url", widget: "string" }
+          - { label: "GitHubリポジトリURL（必須）", name: "github_url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
       - label: "参考リンク"
         name: "references"
         widget: "list"
         fields:
           - { label: "ラベル", name: "label", widget: "string" }
-          - { label: "URL", name: "url", widget: "string" }
+          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
       - { label: "関連デバイス", name: "related_device_ids", widget: "list", default: [] }
       - { label: "関連クラス", name: "related_case_ids", widget: "list", default: [] }
       - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false }
@@ -409,13 +409,13 @@ collections:
         widget: "list"
         default: []
         fields:
-          - { label: "GitHub Repository URL (required)", name: "github_url", widget: "string" }
+          - { label: "GitHub Repository URL (required)", name: "github_url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
       - label: "References"
         name: "references"
         widget: "list"
         fields:
           - { label: "Label", name: "label", widget: "string" }
-          - { label: "URL", name: "url", widget: "string" }
+          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
       - { label: "Related Devices (shared IDs)", name: "related_device_ids", widget: "list", default: [] }
       - { label: "Related Cases (IDs)", name: "related_case_ids", widget: "list", default: [] }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
