@@ -2,7 +2,9 @@
 case_id: arrival-light
 language: en
 title: "Turn on entryway lights when arriving home"
-category: "Lighting"
+categories:
+  - "lighting"
+  - "indoor"
 tags:
 - "Arrival"
 - "Motion sensor"
