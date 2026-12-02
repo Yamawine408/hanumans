@@ -2,7 +2,7 @@
 case_id: "case-id"
 language: ja
 title: "事例タイトル"
-category: "照明"
+categories: []
 tags: []
 trigger:
   description: "Triggerとなる条件や検知内容"
@@ -14,9 +14,6 @@ requirements: ""
 examples: []
 isTemplate: true
 ---
-## 概要
-この事例で実現できることを説明します。
-
 ## 実装方法
 Home Assistantでの実現方法を説明します。
 
