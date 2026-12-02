@@ -100,8 +100,8 @@
     }
   });
 
-  CMS.registerPreviewTemplate('cases-ja', CasePreview);
-  CMS.registerPreviewTemplate('cases-en', CasePreview);
-  CMS.registerPreviewTemplate('devices-ja', DevicePreview);
-  CMS.registerPreviewTemplate('devices-en', DevicePreview);
+  CMS.registerPreviewTemplate('cases', CasePreview);
+  CMS.registerPreviewTemplate('cases', CasePreview);
+  CMS.registerPreviewTemplate('devices', DevicePreview);
+  CMS.registerPreviewTemplate('devices', DevicePreview);
 })();
