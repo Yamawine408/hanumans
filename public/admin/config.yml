@@ -267,6 +267,10 @@ collections:
           - { label: "URL", name: "url", widget: "string" }
       - { label: "関連デバイス", name: "related_device_ids", widget: "list", default: [] }
       - { label: "関連クラス", name: "related_case_ids", widget: "list", default: [] }
+      - { label: "作成者（GitHubユーザー名）", name: "created_by", widget: "string", required: false }
+      - { label: "作成日時", name: "created_at", widget: "datetime", required: false }
+      - { label: "更新者（GitHubユーザー名）", name: "updated_by", widget: "string", required: false }
+      - { label: "更新日時", name: "updated_at", widget: "datetime", required: false }
       - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false }
       - { label: "本文", name: "body", widget: "markdown" }
 
@@ -346,5 +350,9 @@ collections:
           - { label: "URL", name: "url", widget: "string" }
       - { label: "Related Devices (shared IDs)", name: "related_device_ids", widget: "list", default: [] }
       - { label: "Related Cases (IDs)", name: "related_case_ids", widget: "list", default: [] }
+      - { label: "Created by (GitHub username)", name: "created_by", widget: "string", required: false }
+      - { label: "Created at", name: "created_at", widget: "datetime", required: false }
+      - { label: "Updated by (GitHub username)", name: "updated_by", widget: "string", required: false }
+      - { label: "Updated at", name: "updated_at", widget: "datetime", required: false }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
       - { label: "Body", name: "body", widget: "markdown" }
