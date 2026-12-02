@@ -2,14 +2,11 @@
 case_id: arrival-light
 language: ja
 title: 帰宅したら玄関や廊下の照明を点ける
-category: X
-summary: 概要って必要？
 tags:
   - 帰宅
   - 人感センサー
   - 照明
 requirements: スマート照明またはスマートスイッチ。暗い時間帯だけ点灯する場合は照度や時刻の条件を追加する。
-featured: true
 isTemplate: false
 examples: []
 action:
