@@ -2,7 +2,9 @@
 case_id: arrival-light
 language: ja
 title: "帰宅したら玄関や廊下の照明を点ける"
-category: "照明"
+categories:
+  - "lighting"
+  - "indoor"
 tags:
 - "帰宅"
 - "人感センサー"
