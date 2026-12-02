@@ -4,8 +4,8 @@ import { getCollection, render } from 'astro:content';
 import categoryData from '../../../data/device-categories.json';
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const text = {
-  ja: { list: '← デバイス一覧へ戻る', type: 'Type', class: 'Class', integrations: 'Integration / App', relatedDevices: '関連デバイス', relatedCases: '関連ケース', references: '参考リンク', contribution: '貢献', created: '作成者', updated: '更新者', switch: 'English' },
-  en: { list: '← Back to device list', type: 'Type', class: 'Class', integrations: 'Integration / App', relatedDevices: 'Related devices', relatedCases: 'Related cases', references: 'References', contribution: 'Contribution', created: 'Created by', updated: 'Updated by', switch: '日本語' },
+  ja: { list: '← デバイス一覧へ戻る', fallbackNotice: '英語版はまだありません。現在、日本語版を表示しています。', type: 'Type', class: 'Class', integrations: 'Integration / App', relatedDevices: '関連デバイス', relatedCases: '関連ケース', references: '参考リンク', contribution: '貢献', created: '作成者', updated: '更新者', switch: 'English' },
+  en: { list: '← Back to device list', fallbackNotice: 'The English version is not available yet. This page is currently displayed in Japanese.', type: 'Type', class: 'Class', integrations: 'Integration / App', relatedDevices: 'Related devices', relatedCases: 'Related cases', references: 'References', contribution: 'Contribution', created: 'Created by', updated: 'Updated by', switch: '日本語' },
 };
 const typeNames = {
   sensor: { ja: 'センサー', en: 'Sensor' },
@@ -28,6 +28,7 @@ const allEntries = await getCollection('devices', ({ data }) => !data.isTemplate
 const preferred = allEntries.find((e) => e.data.device_id === slug && e.data.language === lang);
 const fallbackLang = lang === 'ja' ? 'en' : 'ja';
 const entry = preferred ?? allEntries.find((e) => e.data.device_id === slug && e.data.language === fallbackLang);
+const isFallback = !preferred;
 const { Content } = await render(entry);
 const t = text[lang];
 const relatedDevices = entry.data.related_device_ids.map((id) => {
@@ -41,6 +42,7 @@ const relatedCases = entry.data.related_case_ids.map((id) => cases.find((c) => c
 <article class="detail">
   <a class="back" href={baseUrl + lang + '/devices/'}>{t.list}</a>
   <div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/devices/' + slug + '/' }>{t.switch}</a></div>
+  {isFallback && <p class="fallback-notice" role="status">{t.fallbackNotice}</p>}
   <h1>{entry.data.name}</h1><p class="summary">{entry.data.description}</p>
   <section class="classification"><span><strong>{t.type}:</strong> {typeNames[entry.data.type]?.[lang] ?? entry.data.type}</span>{entry.data.class && <span><strong>{t.class}:</strong> {getClassName(entry.data.type, entry.data.class, lang)}</span>}</section>
   {entry.data.integrations_apps.length > 0 && <section><h2>{t.integrations}</h2><ul>{entry.data.integrations_apps.map((app) => <li><a href={app.github_url} target="_blank" rel="noreferrer">{app.github_url} ↗</a></li>)}</ul></section>}
@@ -52,5 +54,5 @@ const relatedCases = entry.data.related_case_ids.map((id) => cases.find((c) => c
 </article>
 </BaseLayout>
 <style>
-.detail{max-width:900px;margin:2rem auto 4rem;padding:0 1rem}.back{display:inline-block;margin-bottom:1.5rem;color:inherit;text-decoration:none;opacity:.8}.language-switch{float:right;margin-bottom:1rem}.language-switch a{color:inherit}.detail h1{margin:0 0 .75rem}.summary{color:var(--muted);line-height:1.75;margin:0 0 1.5rem}.classification{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin:1.2rem 0;color:var(--muted)}.detail section{margin:2rem 0}.detail section h2{font-size:1.2rem;margin:0 0 .75rem;padding-bottom:.5rem;border-bottom:1px solid var(--border,rgba(128,128,128,.2))}.content{line-height:1.85}.content h2{margin:2.2rem 0 .9rem;padding-bottom:.55rem;border-bottom:1px solid var(--border,rgba(128,128,128,.2))}.content h3{margin:1.6rem 0 .65rem}.content p,.content li{line-height:1.85}.content ul,.content ol{padding-left:1.35rem}.content a,.detail section a{color:inherit;text-underline-offset:3px}.content img{max-width:100%;height:auto;border-radius:12px}.content table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.content th,.content td{padding:.55rem .8rem;border:1px solid var(--border,rgba(128,128,128,.2))}.content pre{max-width:100%;overflow-x:auto;padding:1rem;border-radius:12px;background:var(--card,rgba(128,128,128,.07))}.contribution{color:var(--muted);font-size:.85rem}
+.detail{max-width:900px;margin:2rem auto 4rem;padding:0 1rem}.back{display:inline-block;margin-bottom:1.5rem;color:inherit;text-decoration:none;opacity:.8}.language-switch{float:right;margin-bottom:1rem}.language-switch a{color:inherit}.fallback-notice{margin:0 0 1.25rem;padding:.75rem 1rem;border-left:3px solid var(--muted);background:var(--card,rgba(128,128,128,.07));color:var(--muted);font-size:.92rem;line-height:1.6}.detail h1{margin:0 0 .75rem}.summary{color:var(--muted);line-height:1.75;margin:0 0 1.5rem}.classification{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin:1.2rem 0;color:var(--muted)}.detail section{margin:2rem 0}.detail section h2{font-size:1.2rem;margin:0 0 .75rem;padding-bottom:.5rem;border-bottom:1px solid var(--border,rgba(128,128,128,.2))}.content{line-height:1.85}.content h2{margin:2.2rem 0 .9rem;padding-bottom:.55rem;border-bottom:1px solid var(--border,rgba(128,128,128,.2))}.content h3{margin:1.6rem 0 .65rem}.content p,.content li{line-height:1.85}.content ul,.content ol{padding-left:1.35rem}.content a,.detail section a{color:inherit;text-underline-offset:3px}.content img{max-width:100%;height:auto;border-radius:12px}.content table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.content th,.content td{padding:.55rem .8rem;border:1px solid var(--border,rgba(128,128,128,.2))}.content pre{max-width:100%;overflow-x:auto;padding:1rem;border-radius:12px;background:var(--card,rgba(128,128,128,.07))}.contribution{color:var(--muted);font-size:.85rem}
 </style>
