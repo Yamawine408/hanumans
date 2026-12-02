@@ -2,7 +2,10 @@
 case_id: rain-watering
 language: en
 title: "Skip garden watering when rain is expected"
-category: "Garden & Outdoors"
+categories:
+  - "garden"
+  - "weather"
+  - "outdoor"
 tags:
 - "Irrigation"
 - "Rain"
