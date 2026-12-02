@@ -51,9 +51,9 @@ const devices = defineCollection({
     related_device_ids: z.array(z.string()).default([]),
     related_case_ids: z.array(z.string()).default([]),
     created_by: z.string().optional(),
-    created_at: z.string().datetime().optional(),
+    created_at: dateString.optional(),
     updated_by: z.string().optional(),
-    updated_at: z.string().datetime().optional(),
+    updated_at: dateString.optional(),
     isTemplate: z.boolean().default(false),
   }).refine((device) => !!device.class, {
     message: 'Class is required for every Device Type.',
