@@ -73,16 +73,6 @@ collections:
               - { label: "マイク", value: "sensor.microphone" }
               - { label: "カメラ", value: "sensor.camera" }
               - { label: "スイッチ", value: "sensor.switch" }
-              - { label: "照明", value: "actuator.light" }
-              - { label: "スイッチ", value: "actuator.switch" }
-              - { label: "カーテン／ブラインド", value: "actuator.curtain_blind" }
-              - { label: "ロック", value: "actuator.lock" }
-              - { label: "エアコン", value: "actuator.air_conditioner" }
-              - { label: "ファン", value: "actuator.fan" }
-              - { label: "バルブ", value: "actuator.valve" }
-              - { label: "スピーカー", value: "actuator.speaker" }
-              - { label: "テレビ", value: "actuator.tv" }
-              - { label: "赤外線送信機", value: "actuator.ir_transmitter" }
       - label: "Action（動作）"
         name: "action"
         widget: "object"
@@ -93,32 +83,6 @@ collections:
             widget: "select"
             multiple: true
             options:
-              - { label: "人感／動体", value: "sensor.motion" }
-              - { label: "在室", value: "sensor.occupancy" }
-              - { label: "温度", value: "sensor.temperature" }
-              - { label: "湿度", value: "sensor.humidity" }
-              - { label: "照度", value: "sensor.illuminance" }
-              - { label: "開閉／接触", value: "sensor.contact" }
-              - { label: "圧力", value: "sensor.pressure" }
-              - { label: "大気圧", value: "sensor.atmospheric_pressure" }
-              - { label: "水漏れ", value: "sensor.water_leak" }
-              - { label: "水位", value: "sensor.water_level" }
-              - { label: "煙", value: "sensor.smoke" }
-              - { label: "ガス", value: "sensor.gas" }
-              - { label: "一酸化炭素", value: "sensor.co" }
-              - { label: "二酸化炭素", value: "sensor.co2" }
-              - { label: "空気質", value: "sensor.air_quality" }
-              - { label: "粒子状物質", value: "sensor.particulate_matter" }
-              - { label: "振動", value: "sensor.vibration" }
-              - { label: "音", value: "sensor.sound" }
-              - { label: "電圧", value: "sensor.voltage" }
-              - { label: "電流", value: "sensor.current" }
-              - { label: "電力", value: "sensor.power" }
-              - { label: "電力量", value: "sensor.energy" }
-              - { label: "雷", value: "sensor.lightning" }
-              - { label: "マイク", value: "sensor.microphone" }
-              - { label: "カメラ", value: "sensor.camera" }
-              - { label: "スイッチ", value: "sensor.switch" }
               - { label: "照明", value: "actuator.light" }
               - { label: "スイッチ", value: "actuator.switch" }
               - { label: "カーテン／ブラインド", value: "actuator.curtain_blind" }
@@ -202,16 +166,6 @@ collections:
               - { label: "Microphone", value: "sensor.microphone" }
               - { label: "Camera", value: "sensor.camera" }
               - { label: "Switch", value: "sensor.switch" }
-              - { label: "Light", value: "actuator.light" }
-              - { label: "Switch", value: "actuator.switch" }
-              - { label: "Curtain / Blind", value: "actuator.curtain_blind" }
-              - { label: "Lock", value: "actuator.lock" }
-              - { label: "Air Conditioner", value: "actuator.air_conditioner" }
-              - { label: "Fan", value: "actuator.fan" }
-              - { label: "Valve", value: "actuator.valve" }
-              - { label: "Speaker", value: "actuator.speaker" }
-              - { label: "TV", value: "actuator.tv" }
-              - { label: "IR Transmitter", value: "actuator.ir_transmitter" }
       - label: "Action"
         name: "action"
         widget: "object"
@@ -222,32 +176,6 @@ collections:
             widget: "select"
             multiple: true
             options:
-              - { label: "Motion", value: "sensor.motion" }
-              - { label: "Occupancy", value: "sensor.occupancy" }
-              - { label: "Temperature", value: "sensor.temperature" }
-              - { label: "Humidity", value: "sensor.humidity" }
-              - { label: "Illuminance", value: "sensor.illuminance" }
-              - { label: "Contact", value: "sensor.contact" }
-              - { label: "Pressure", value: "sensor.pressure" }
-              - { label: "Atmospheric Pressure", value: "sensor.atmospheric_pressure" }
-              - { label: "Water Leak", value: "sensor.water_leak" }
-              - { label: "Water Level", value: "sensor.water_level" }
-              - { label: "Smoke", value: "sensor.smoke" }
-              - { label: "Gas", value: "sensor.gas" }
-              - { label: "CO", value: "sensor.co" }
-              - { label: "CO₂", value: "sensor.co2" }
-              - { label: "Air Quality", value: "sensor.air_quality" }
-              - { label: "Particulate Matter", value: "sensor.particulate_matter" }
-              - { label: "Vibration", value: "sensor.vibration" }
-              - { label: "Sound", value: "sensor.sound" }
-              - { label: "Voltage", value: "sensor.voltage" }
-              - { label: "Current", value: "sensor.current" }
-              - { label: "Power", value: "sensor.power" }
-              - { label: "Energy", value: "sensor.energy" }
-              - { label: "Lightning", value: "sensor.lightning" }
-              - { label: "Microphone", value: "sensor.microphone" }
-              - { label: "Camera", value: "sensor.camera" }
-              - { label: "Switch", value: "sensor.switch" }
               - { label: "Light", value: "actuator.light" }
               - { label: "Switch", value: "actuator.switch" }
               - { label: "Curtain / Blind", value: "actuator.curtain_blind" }
