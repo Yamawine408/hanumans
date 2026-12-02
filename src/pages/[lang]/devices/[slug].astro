@@ -8,10 +8,10 @@ const text = {
   en: { list: '← Back to device list', type: 'Type', class: 'Class', integrations: 'Integration / App', relatedDevices: 'Related devices', relatedCases: 'Related cases', references: 'References', contribution: 'Contribution', created: 'Created by', updated: 'Updated by', switch: '日本語' },
 };
 const typeNames = {
-  sensor: { ja: 'Sensor', en: 'Sensor' },
-  actuator: { ja: 'Actuator', en: 'Actuator' },
-  integration: { ja: 'Integration (HACS/Marketplace)', en: 'Integration (HACS/Marketplace)' },
-  app: { ja: 'App (Addon)', en: 'App (Addon)' },
+  sensor: { ja: 'センサー', en: 'Sensor' },
+  actuator: { ja: 'アクチュエーター', en: 'Actuator' },
+  integration: { ja: 'インテグレーション (HACS/Marketplace)', en: 'Integration (HACS/Marketplace)' },
+  app: { ja: 'アプリ (Addon)', en: 'App (Addon)' },
 };
 const getClassName = (type, classId, lang) => {
   const typeData = categoryData.types.find((t) => t.id === type);
