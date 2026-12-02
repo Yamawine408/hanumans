@@ -1,8 +1,9 @@
 ---
+import { getCollection } from 'astro:content';
 export async function getStaticPaths() {
-  const { getCollection } = await import('astro:content');
-  const entries = await getCollection('useCases', ({ data }) => !data.isTemplate);
-  return entries.map((entry) => ({ params: { slug: entry.id } }));
+  const entries = await getCollection('cases', ({ data }) => !data.isTemplate);
+  const ids = [...new Set(entries.map((entry) => entry.data.case_id))];
+  return ids.map((slug) => ({ params: { slug } }));
 }
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const slug = Astro.params.slug;
