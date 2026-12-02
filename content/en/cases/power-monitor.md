@@ -2,7 +2,9 @@
 case_id: power-monitor
 language: en
 title: "Visualize household electricity consumption"
-category: "Energy"
+categories:
+  - "sustainability"
+  - "indoor"
 tags:
 - "Power"
 - "Energy saving"
