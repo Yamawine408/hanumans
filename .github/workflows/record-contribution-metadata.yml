@@ -4,10 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - 'content/ja/cases/**/*.md'
-      - 'content/en/cases/**/*.md'
-      - 'content/ja/devices/**/*.md'
-      - 'content/en/devices/**/*.md'
+      - 'content/cases/ja/**/*.md'
+      - 'content/cases/en/**/*.md'
+      - 'content/devices/ja/**/*.md'
+      - 'content/devices/en/**/*.md'
 
 permissions:
   contents: write
@@ -64,8 +64,8 @@ jobs:
               return yaml.load(front, Loader=FrontMatterLoader) or {}, body
 
           all_paths = subprocess.check_output(
-              ['git', 'ls-files', 'content/ja/cases', 'content/en/cases',
-               'content/ja/devices', 'content/en/devices'], text=True
+              ['git', 'ls-files', 'content/cases/ja', 'content/cases/en',
+               'content/devices/ja', 'content/devices/en'], text=True
           ).splitlines()
           docs = {}
           for name in all_paths:
@@ -83,8 +83,14 @@ jobs:
           def kind_for(path):
               return 'cases' if '/cases/' in path else 'devices'
 
+          def old_path_for(path):
+              parts = path.split('/')
+              if len(parts) >= 4 and parts[1] in ('cases', 'devices') and parts[2] in ('ja', 'en'):
+                  return f'content/{parts[2]}/{parts[1]}/' + '/'.join(parts[3:])
+              return path
+
           def lang_for(path):
-              return 'ja' if path.startswith('content/ja/') else 'en'
+              return 'ja' if '/ja/' in path else 'en'
 
           def current_number(kind, prefix, field):
               nums = []
@@ -104,7 +110,7 @@ jobs:
               prefix, field = prefixes[kind]
               language = lang_for(name)
               is_new = subprocess.run(
-                  ['git', 'cat-file', '-e', f'{before}:{name}'],
+                  ['git', 'cat-file', '-e', f'{before}:{old_path_for(name)}'],
                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
               ).returncode != 0 if before != '0' * 40 else True
 
@@ -138,7 +144,7 @@ jobs:
                   data['created_at'] = now
                   data.pop('updated_by', None)
                   data.pop('updated_at', None)
-              else:
+              elif old_path_for(name) == name:
                   data.setdefault('created_by', actor)
                   data.setdefault('created_at', now)
                   data['updated_by'] = actor
@@ -147,7 +153,7 @@ jobs:
               if kind == 'cases':
                   old_examples = []
                   if not is_new:
-                      old_raw = subprocess.check_output(['git', 'show', f'{before}:{name}'], text=True)
+                      old_raw = subprocess.check_output(['git', 'show', f'{before}:{old_path_for(name)}'], text=True)
                       old_data, _ = parse_document(old_raw)
                       old_examples = old_data.get('examples') or []
                   examples = data.get('examples') or []
@@ -185,7 +191,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/ja/cases content/en/cases content/ja/devices content/en/devices
+          git add content/cases/ja content/cases/en content/devices/ja content/devices/en
           if git diff --cached --quiet; then
             echo "No metadata changes to commit."
             exit 0

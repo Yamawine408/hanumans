@@ -8,22 +8,30 @@ backend:
 media_folder: public/images/uploads
 public_folder: /hanumans/images/uploads
 
+i18n:
+  structure: multiple_folders
+  locales: [ja, en]
+  default_locale: ja
+
 collections:
-  - name: cases-ja
+  - name: cases
     label: "事例"
-    folder: content/ja/cases
+    folder: content/cases
+    i18n: true
     create: true
     filter:
       field: isTemplate
       value: false
     slug: "{{slug}}"
     fields:
-      - { label: "翻訳元の事例（任意）", name: "translation_of", widget: "relation", collection: "cases-en", search_fields: ["title"], display_fields: ["title"], value_field: "case_id", required: false }
-      - { label: "言語", name: "language", widget: "hidden", default: "ja" }
-      - { label: "タイトル", name: "title", widget: "string" }
+
+      - { label: "Case ID", name: "case_id", widget: "hidden", i18n: duplicate }
+      - { label: "言語", name: "language", widget: "hidden", default: "ja", i18n: true }
+      - { label: "タイトル", name: "title", widget: "string", i18n: true }
       - label: "カテゴリー"
         name: "categories"
         widget: "select"
+        i18n: true
         multiple: true
         options:
           - { label: "照明", value: "lighting" }
@@ -36,15 +44,17 @@ collections:
           - { label: "空調", value: "air_conditioning" }
           - { label: "気象", value: "weather" }
           - { label: "災害", value: "disaster" }
-      - { label: "タグ", name: "tags", widget: "list", default: [] }
+      - { label: "タグ", name: "tags", widget: "list", default: [], i18n: true }
       - label: "Trigger（きっかけ）"
         name: "trigger"
         widget: "object"
+        i18n: true
         fields:
-          - { label: "説明", name: "description", widget: "text" }
+          - { label: "説明", name: "description", widget: "text", i18n: true }
           - label: "デバイスカテゴリー"
             name: "categories"
             widget: "select"
+            i18n: true
             multiple: true
             options:
               - { label: "人感／動体", value: "sensor.motion" }
@@ -76,11 +86,13 @@ collections:
       - label: "Action（動作）"
         name: "action"
         widget: "object"
+        i18n: true
         fields:
-          - { label: "説明", name: "description", widget: "text" }
+          - { label: "説明", name: "description", widget: "text", i18n: true }
           - label: "デバイスカテゴリー"
             name: "categories"
             widget: "select"
+            i18n: true
             multiple: true
             options:
               - { label: "照明", value: "actuator.light" }
@@ -93,123 +105,34 @@ collections:
               - { label: "スピーカー", value: "actuator.speaker" }
               - { label: "テレビ", value: "actuator.tv" }
               - { label: "赤外線送信機", value: "actuator.ir_transmitter" }
-      - { label: "必要条件（任意）", name: "requirements", widget: "text", required: false }
+      - { label: "必要条件（任意）", name: "requirements", widget: "text", required: false, i18n: true }
       - label: "Examples / References"
         name: "examples"
         widget: "list"
+        i18n: true
         fields:
-          - { label: "ラベル", name: "label", widget: "string" }
-          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
-      - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false }
-      - { label: "本文", name: "body", widget: "markdown" }
-  - name: cases-en
-    label: "Cases (English)"
-    folder: content/en/cases
-    create: true
-    filter:
-      field: isTemplate
-      value: false
-    slug: "{{slug}}"
-    fields:
-      - { label: "Translation of (optional)", name: "translation_of", widget: "relation", collection: "cases-ja", search_fields: ["title"], display_fields: ["title"], value_field: "case_id", required: false }
-      - { label: "Language", name: "language", widget: "hidden", default: "en" }
-      - { label: "Title", name: "title", widget: "string" }
-      - label: "Categories"
-        name: "categories"
-        widget: "select"
-        multiple: true
-        options:
-          - { label: "Lighting", value: "lighting" }
-          - { label: "Sustainability", value: "sustainability" }
-          - { label: "Indoor", value: "indoor" }
-          - { label: "Outdoor", value: "outdoor" }
-          - { label: "Curtain / Blind", value: "curtain_blind" }
-          - { label: "Door", value: "door" }
-          - { label: "Garden", value: "garden" }
-          - { label: "Air Conditioning", value: "air_conditioning" }
-          - { label: "Weather", value: "weather" }
-          - { label: "Disaster", value: "disaster" }
-      - { label: "Tags", name: "tags", widget: "list", default: [] }
-      - label: "Trigger"
-        name: "trigger"
-        widget: "object"
-        fields:
-          - { label: "Description", name: "description", widget: "text" }
-          - label: "Device Categories"
-            name: "categories"
-            widget: "select"
-            multiple: true
-            options:
-              - { label: "Motion", value: "sensor.motion" }
-              - { label: "Occupancy", value: "sensor.occupancy" }
-              - { label: "Temperature", value: "sensor.temperature" }
-              - { label: "Humidity", value: "sensor.humidity" }
-              - { label: "Illuminance", value: "sensor.illuminance" }
-              - { label: "Contact", value: "sensor.contact" }
-              - { label: "Pressure", value: "sensor.pressure" }
-              - { label: "Atmospheric Pressure", value: "sensor.atmospheric_pressure" }
-              - { label: "Water Leak", value: "sensor.water_leak" }
-              - { label: "Water Level", value: "sensor.water_level" }
-              - { label: "Smoke", value: "sensor.smoke" }
-              - { label: "Gas", value: "sensor.gas" }
-              - { label: "CO", value: "sensor.co" }
-              - { label: "CO₂", value: "sensor.co2" }
-              - { label: "Air Quality", value: "sensor.air_quality" }
-              - { label: "Particulate Matter", value: "sensor.particulate_matter" }
-              - { label: "Vibration", value: "sensor.vibration" }
-              - { label: "Sound", value: "sensor.sound" }
-              - { label: "Voltage", value: "sensor.voltage" }
-              - { label: "Current", value: "sensor.current" }
-              - { label: "Power", value: "sensor.power" }
-              - { label: "Energy", value: "sensor.energy" }
-              - { label: "Lightning", value: "sensor.lightning" }
-              - { label: "Microphone", value: "sensor.microphone" }
-              - { label: "Camera", value: "sensor.camera" }
-              - { label: "Switch", value: "sensor.switch" }
-      - label: "Action"
-        name: "action"
-        widget: "object"
-        fields:
-          - { label: "Description", name: "description", widget: "text" }
-          - label: "Device Categories"
-            name: "categories"
-            widget: "select"
-            multiple: true
-            options:
-              - { label: "Light", value: "actuator.light" }
-              - { label: "Switch", value: "actuator.switch" }
-              - { label: "Curtain / Blind", value: "actuator.curtain_blind" }
-              - { label: "Lock", value: "actuator.lock" }
-              - { label: "Air Conditioner", value: "actuator.air_conditioner" }
-              - { label: "Fan", value: "actuator.fan" }
-              - { label: "Valve", value: "actuator.valve" }
-              - { label: "Speaker", value: "actuator.speaker" }
-              - { label: "TV", value: "actuator.tv" }
-              - { label: "IR Transmitter", value: "actuator.ir_transmitter" }
-      - { label: "Requirements (optional)", name: "requirements", widget: "text", required: false }
-      - label: "Examples / References"
-        name: "examples"
-        widget: "list"
-        fields:
-          - { label: "Label", name: "label", widget: "string" }
-          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
-          - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
-      - { label: "Body", name: "body", widget: "markdown" }
-  - name: devices-ja
+          - { label: "ラベル", name: "label", widget: "string", i18n: true }
+          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'], i18n: true }
+      - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false, i18n: true }
+      - { label: "本文", name: "body", widget: "markdown", i18n: true }
+  - name: devices
     label: "デバイス"
-    folder: content/ja/devices
+    folder: content/devices
+    i18n: true
     create: true
     filter:
       field: isTemplate
       value: false
     slug: "{{slug}}"
     fields:
-      - { label: "翻訳元のデバイス（任意）", name: "translation_of", widget: "relation", collection: "devices-en", search_fields: ["name"], display_fields: ["name"], value_field: "device_id", required: false }
-      - { label: "言語", name: "language", widget: "hidden", default: "ja" }
-      - { label: "名称", name: "name", widget: "string" }
+
+      - { label: "Device ID", name: "device_id", widget: "hidden", i18n: duplicate }
+      - { label: "言語", name: "language", widget: "hidden", default: "ja", i18n: true }
+      - { label: "名称", name: "name", widget: "string", i18n: true }
       - label: "種類"
         name: "type"
         widget: "select"
+        i18n: true
         options:
           - { label: "センサー", value: "sensor" }
           - { label: "アクチュエーター", value: "actuator" }
@@ -218,6 +141,7 @@ collections:
       - label: "クラス（必須）"
         name: "class"
         widget: "select"
+        i18n: true
         required: true
         options:
           - { label: "人感／動体", value: "motion" }
@@ -256,99 +180,23 @@ collections:
           - { label: "テレビ", value: "tv" }
           - { label: "赤外線送信機", value: "ir_transmitter" }
           - { label: "地震", value: "earthquake" }
-      - { label: "説明", name: "description", widget: "text" }
+      - { label: "説明", name: "description", widget: "text", i18n: true }
       - label: "GitHubリポジトリURL（Integration/Appのみ）"
         name: "integrations_apps"
         widget: "list"
+        i18n: true
         default: []
         fields:
-          - { label: "GitHubリポジトリURL（必須）", name: "github_url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
+          - { label: "GitHubリポジトリURL（必須）", name: "github_url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'], i18n: true }
       - label: "参考リンク"
         name: "references"
         widget: "list"
+        i18n: true
         fields:
-          - { label: "ラベル", name: "label", widget: "string" }
-          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
-      - { label: "関連デバイス", name: "related_device_ids", widget: "list", default: [] }
-      - { label: "関連クラス", name: "related_case_ids", widget: "list", default: [] }
-      - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false }
-      - { label: "本文", name: "body", widget: "markdown" }
+          - { label: "ラベル", name: "label", widget: "string", i18n: true }
+          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'], i18n: true }
+      - { label: "関連デバイス", name: "related_device_ids", widget: "list", default: [], i18n: true }
+      - { label: "関連クラス", name: "related_case_ids", widget: "list", default: [], i18n: true }
+      - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false, i18n: true }
+      - { label: "本文", name: "body", widget: "markdown", i18n: true }
 
-  - name: devices-en
-    label: Devices (English)
-    folder: content/en/devices
-    create: true
-    filter:
-      field: isTemplate
-      value: false
-    slug: "{{slug}}"
-    fields:
-      - { label: "Translation of (optional)", name: "translation_of", widget: "relation", collection: "devices-ja", search_fields: ["name"], display_fields: ["name"], value_field: "device_id", required: false }
-      - { label: "Language", name: "language", widget: "hidden", default: "en" }
-      - { label: "Name", name: "name", widget: "string" }
-      - label: "Type"
-        name: "type"
-        widget: "select"
-        options:
-          - { label: "Sensor", value: "sensor" }
-          - { label: "Actuator", value: "actuator" }
-          - { label: "Integration (HACS/Marketplace)", value: "integration" }
-          - { label: "App (Addon)", value: "app" }
-      - label: "Class (required for all Types)"
-        name: "class"
-        widget: "select"
-        required: true
-        options:
-          - { label: "Motion", value: "motion" }
-          - { label: "Occupancy", value: "occupancy" }
-          - { label: "Temperature", value: "temperature" }
-          - { label: "Humidity", value: "humidity" }
-          - { label: "Illuminance", value: "illuminance" }
-          - { label: "Contact", value: "contact" }
-          - { label: "Pressure", value: "pressure" }
-          - { label: "Atmospheric Pressure", value: "atmospheric_pressure" }
-          - { label: "Water Leak", value: "water_leak" }
-          - { label: "Water Level", value: "water_level" }
-          - { label: "Smoke", value: "smoke" }
-          - { label: "Gas", value: "gas" }
-          - { label: "CO (Carbon Monoxide)", value: "co" }
-          - { label: "CO₂", value: "co2" }
-          - { label: "Air Quality", value: "air_quality" }
-          - { label: "Particulate Matter (PM)", value: "particulate_matter" }
-          - { label: "Vibration", value: "vibration" }
-          - { label: "Sound", value: "sound" }
-          - { label: "Voltage", value: "voltage" }
-          - { label: "Current", value: "current" }
-          - { label: "Power", value: "power" }
-          - { label: "Energy", value: "energy" }
-          - { label: "Lightning", value: "lightning" }
-          - { label: "Microphone", value: "microphone" }
-          - { label: "Camera", value: "camera" }
-          - { label: "Light", value: "light" }
-          - { label: "Switch", value: "switch" }
-          - { label: "Curtain / Blind", value: "curtain_blind" }
-          - { label: "Lock", value: "lock" }
-          - { label: "Air Conditioner", value: "air_conditioner" }
-          - { label: "Fan", value: "fan" }
-          - { label: "Valve", value: "valve" }
-          - { label: "Speaker", value: "speaker" }
-          - { label: "TV", value: "tv" }
-          - { label: "IR Transmitter", value: "ir_transmitter" }
-          - { label: "Earthquake", value: "earthquake" }
-      - { label: "Description", name: "description", widget: "text" }
-      - label: "GitHub Repository URLs (Integration/App only)"
-        name: "integrations_apps"
-        widget: "list"
-        default: []
-        fields:
-          - { label: "GitHub Repository URL (required)", name: "github_url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
-      - label: "References"
-        name: "references"
-        widget: "list"
-        fields:
-          - { label: "Label", name: "label", widget: "string" }
-          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
-      - { label: "Related Devices (shared IDs)", name: "related_device_ids", widget: "list", default: [] }
-      - { label: "Related Cases (IDs)", name: "related_case_ids", widget: "list", default: [] }
-      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
-      - { label: "Body", name: "body", widget: "markdown" }
