@@ -119,10 +119,10 @@ collections:
       - label: "Examples / References"
         name: "examples"
         widget: "list"
-        i18n: true
+        i18n: duplicate
         fields:
           - { label: "ラベル", name: "label", widget: "string", i18n: true }
-          - { label: "URL", name: "url", widget: "string", i18n: duplicate, pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
+          - { label: "URL", name: "url", widget: "string",  pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
       - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false, i18n: duplicate }
       - { label: "本文", name: "body", widget: "markdown", i18n: true }
   - name: devices
