@@ -2,19 +2,20 @@
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-base-url={baseUrl}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>HAnumans</title>
-    <script is:inline define:vars={{ baseUrl }}>
+    <script is:inline>
+      const baseUrl = document.documentElement.dataset.baseUrl || '/';
       const preferredLanguage = (navigator.language || '').toLowerCase();
       const destination = preferredLanguage.startsWith('ja') ? 'ja/' : 'en/';
       window.location.replace(baseUrl + destination);
     </script>
     <noscript>
-      <meta http-equiv="refresh" content="0;url=/hanumans/ja/" />
+      <meta http-equiv="refresh" content={`0;url=${baseUrl}ja/`} />
     </noscript>
   </head>
   <body>
