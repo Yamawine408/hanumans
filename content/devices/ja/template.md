@@ -8,7 +8,6 @@ description: "デバイスの概要"
 integrations_apps: []
 references: []
 related_device_ids: []
-related_case_ids: []
 isTemplate: true
 ---
 ## 概要
@@ -28,7 +27,7 @@ Home Assistantでの代表的な使い方や注意点を説明します。
 - Typeは sensor / actuator / integration / app のいずれか。
 - ClassはすべてのTypeで必須。
 - 日本語と英語の記事は同じdevice_idを使用します。
-- related_device_ids / related_case_ids は共通IDを指定します。
+- related_device_ids は事例側で関連デバイスを指定します。デバイス側の関連ケース一覧は自動生成されます。
 - Integration / AppのDeviceにはGitHub URLのみを登録します。複数URLを登録でき、同じURLを他のDeviceでも登録できます。
 - 不要なセクションは削除して構いません。
 -->
