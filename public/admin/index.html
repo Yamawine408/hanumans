@@ -1,42 +1,12 @@
 <!doctype html>
-<html lang="ja">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>HAnumans CMS</title>
-    <link id="cms-config" href="config.yml" type="text/yaml" rel="cms-config-url" />
-    <style>
-      #cms-language-switcher {
-        position: fixed; top: 10px; right: 250px; z-index: 100000;
-        padding: 7px 30px 7px 10px; border: 1px solid #c7cbd1;
-        border-radius: 6px; background: #fff; color: #303b3b;
-        font: 600 14px system-ui, sans-serif; cursor: pointer;
-        box-shadow: 0 1px 4px rgba(0,0,0,.12);
-      }
-    </style>
+    <link href="config-en.yml" type="text/yaml" rel="cms-config-url" />
   </head>
   <body>
-    <script>
-      (function () {
-        const params = new URLSearchParams(window.location.search);
-        const supported = ["ja", "en"];
-        const initial = supported.includes(params.get("lang")) ? params.get("lang") : "ja";
-        document.getElementById("cms-config").href = initial === "en" ? "config-en.yml" : "config.yml";
-
-        const selector = document.createElement("select");
-        selector.id = "cms-language-switcher";
-        selector.setAttribute("aria-label", "CMS language");
-        selector.innerHTML = '<option value="ja">日本語</option><option value="en">English</option>';
-        selector.value = initial;
-        selector.addEventListener("change", function () {
-          const next = new URL(window.location.href);
-          next.searchParams.set("lang", selector.value);
-          window.location.href = next.toString();
-        });
-        document.body.appendChild(selector);
-
-      })();
-    </script>
     <script src="https://unpkg.com/decap-cms@3.8.3/dist/decap-cms.js"></script>
     <script src="/hanumans/admin/preview.js"></script>
   </body>
