@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const lang = Astro.params.lang;
+export function getStaticPaths() {
+  return ['ja', 'en'].map((lang) => ({ params: { lang } }));
+}
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const isJa = lang === 'ja';
+const copy = isJa ? {
+  title: 'Home Assistant の「沼」へようこそ！',
+  intro: 'Home Assistant で「こんなことできる？」の答えを見つけましょう。アイデアや活用事例から、日々の暮らしをもっと便利に。',
+  beginner: 'Home Assistant が初めての方へ', what: 'Home Assistant (HA) とは？', start: 'Home Assistant (HA) を始めよう',
+  ideas: 'アイデアを探す', triggers: '何かが起きたら', triggersDesc: '人の検知、温度変化、帰宅、時刻、天気など。きっかけから探す。',
+  actions: 'こうしたい', actionsDesc: '照明を点ける、家電を動かす、通知する。目的から探す。',
+  cases: '事例集', casesDesc: '具体的な活用例を眺めながら、新しいアイデアを見つける。',
+  technology: '技術の解説', devices: 'HAデバイス', devicesDesc: 'センサー、赤外線、エアコン、カーテンなど。デバイスの種類と活用方法を知る。',
+  network: 'ネットワーク・通信・連携技術', networkDesc: 'Wi-Fi、Zigbee、MQTT、ZHAなど、機器をつなぐ技術を知る。',
+  integrations: 'インテグレーション', integrationsDesc: 'HAの機能を拡充するインテグレーションの紹介。',
+  apps: 'Appの紹介', appsDesc: 'HAの機能を拡充するAppの紹介。',
+  tips: 'HA テクニック', tipsDesc: 'HAのちょっとしたテクニック。',
+  troubleshooting: 'トラブルシューティング', troubleshootingDesc: 'トラブル解決のヒント。',
+  language: 'English'
+} : {
+  title: 'Welcome to HAnumans!',
+  intro: 'Discover what you can do with Home Assistant. Find ideas and practical examples to make everyday life smarter and more convenient.',
+  beginner: 'New to Home Assistant?', what: 'What is Home Assistant?', start: 'Getting started with Home Assistant',
+  ideas: 'Explore ideas', triggers: 'When something happens', triggersDesc: 'Explore ideas by triggers such as motion, temperature changes, arriving home, time, and weather.',
+  actions: 'What you want to do', actionsDesc: 'Turn on lights, control appliances, or send notifications. Explore ideas by desired outcome.',
+  cases: 'Use cases', casesDesc: 'Browse practical examples and discover new possibilities.',
+  technology: 'Technology guides', devices: 'Devices', devicesDesc: 'Learn about device types such as sensors, infrared controllers, air conditioners, and curtains.',
+  network: 'Networking and communication', networkDesc: 'Learn about Wi-Fi, Zigbee, MQTT, ZHA, and other ways to connect devices.',
+  integrations: 'Integrations', integrationsDesc: 'Discover integrations that extend Home Assistant.',
+  apps: 'Apps', appsDesc: 'Discover apps that extend Home Assistant.',
+  tips: 'Tips and techniques', tipsDesc: 'Useful Home Assistant tips and techniques.',
+  troubleshooting: 'Troubleshooting', troubleshootingDesc: 'Hints to help solve common problems.',
+  language: '日本語'
+};
+---
+<BaseLayout title="HAnumans" description={copy.intro} lang={lang}>
+  <section class="hero">
+    <div class="language-switch"><a href={baseUrl + (isJa ? 'en/' : 'ja/')} lang={isJa ? 'en' : 'ja'}>{copy.language}</a></div>
+    <h1>{copy.title}</h1>
+    <p class="hero-copy">{copy.intro}</p>
+  </section>
+  <section class="intro-links" aria-label={copy.beginner}>
+    <div class="idea-hub-head"><h2>{copy.beginner}</h2></div>
+    <div class="idea-grid">
+      <a class="idea-card" href={baseUrl + 'home-assistant/'}><h3>{copy.what}</h3></a>
+      <a class="idea-card" href={baseUrl + 'getting-started/'}><h3>{copy.start}</h3></a>
+    </div>
+  </section>
+  <section class="idea-hub" aria-label={copy.ideas}>
+    <div class="idea-hub-head"><h2>{copy.ideas}</h2></div>
+    <div class="idea-grid">
+      <a class="idea-card" href={baseUrl + 'triggers/'}><h3>{copy.triggers}</h3><p>{copy.triggersDesc}</p></a>
+      <a class="idea-card" href={baseUrl + 'actions/'}><h3>{copy.actions}</h3><p>{copy.actionsDesc}</p></a>
+      <a class="idea-card idea-card-featured" href={baseUrl + lang + '/cases/'}><h3>{copy.cases}</h3><p>{copy.casesDesc}</p></a>
+    </div>
+  </section>
+  <section class="idea-hub">
+    <div class="idea-hub-head"><h2>{copy.technology}</h2></div>
+    <div class="idea-grid">
+      <a class="idea-card" href={baseUrl + lang + '/devices/'}><h3>{copy.devices}</h3><p>{copy.devicesDesc}</p></a>
+      <a class="idea-card" href={baseUrl + 'network/'}><h3>{copy.network}</h3><p>{copy.networkDesc}</p></a>
+      <a class="idea-card" href={baseUrl + 'integrations/'}><h3>{copy.integrations}</h3><p>{copy.integrationsDesc}</p></a>
+      <a class="idea-card" href={baseUrl + 'apps/'}><h3>{copy.apps}</h3><p>{copy.appsDesc}</p></a>
+      <a class="idea-card" href={baseUrl + 'tips/'}><h3>{copy.tips}</h3><p>{copy.tipsDesc}</p></a>
+      <a class="idea-card" href={baseUrl + 'trouble-shooting/'}><h3>{copy.troubleshooting}</h3><p>{copy.troubleshootingDesc}</p></a>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+.language-switch{display:flex;justify-content:flex-end;margin-bottom:1rem}.language-switch a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.hero h1{margin:.25rem 0 1rem}.hero-copy{max-width:780px;line-height:1.8;color:var(--muted)}
+</style>
