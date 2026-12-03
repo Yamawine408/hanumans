@@ -37,12 +37,13 @@ const matchedDevices = (ids) => ids.flatMap((categoryId) => {
 const triggerDevices = matchedDevices(entry.data.trigger.categories);
 const actionDevices = matchedDevices(entry.data.action.categories);
 const contextReferences = (entry.data.context ?? []).map((item) => {
-  const referenceId = item.device_id ?? item.integration_id;
-  const referencedDevice = referenceId
-    ? allDevices.find((d) => d.data.device_id === referenceId && d.data.language === lang)
-      ?? allDevices.find((d) => d.data.device_id === referenceId)
-    : undefined;
-  return { ...item, referenceId, referencedDevice };
+  const referenceIds = [...(item.device_ids ?? []), ...(item.integration_id ? [item.integration_id] : [])];
+  const referencedDevices = referenceIds.map((referenceId) => ({
+    referenceId,
+    device: allDevices.find((d) => d.data.device_id === referenceId && d.data.language === lang)
+      ?? allDevices.find((d) => d.data.device_id === referenceId),
+  }));
+  return { ...item, referencedDevices };
 });
 ---
 <BaseLayout title={entry.data.title + ' | HAnumans'} description={entry.data.trigger.description + ' ' + entry.data.action.description} lang={lang}>
@@ -57,7 +58,7 @@ const contextReferences = (entry.data.context ?? []).map((item) => {
     {entry.data.trigger.categories.length > 0 && <div class="category-chips">{entry.data.trigger.categories.map((id) => <span>{categoryLabel(id, lang)}</span>)}</div>}
     {triggerDevices.length > 0 && <><h3>Devices</h3><ul>{triggerDevices.map(({device}) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></>}
   </section>
-  {contextReferences.length > 0 && <section class="context"><h2>{labels.context}</h2><ul>{contextReferences.map((item) => <li><span>{item.description}</span>{item.referencedDevice && <span class="context-reference"> · <a href={baseUrl + lang + '/devices/' + item.referencedDevice.data.device_id + '/'}>{item.referencedDevice.data.name}</a></span>}{!item.referencedDevice && item.referenceId && <span class="context-reference"> · {item.referenceId}</span>}</li>)}</ul></section>}
+  {contextReferences.length > 0 && <section class="context"><h2>{labels.context}</h2><ul>{contextReferences.map((item) => <li><span>{item.description}</span>{item.referencedDevices.map(({referenceId, device}) => <span class="context-reference"> · {device ? <a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a> : referenceId}</span>)}</li>)}</ul></section>}
   <section class="action"><h2>{labels.action}</h2><p>{entry.data.action.description}</p>
     {entry.data.action.categories.length > 0 && <div class="category-chips">{entry.data.action.categories.map((id) => <span>{categoryLabel(id, lang)}</span>)}</div>}
     {actionDevices.length > 0 && <><h3>Devices</h3><ul>{actionDevices.map(({device}) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></>}
