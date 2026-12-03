@@ -53,6 +53,7 @@ const contextReferences = (entry.data.context ?? []).map((item) => {
   <div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/cases/' + slug + '/'}>{labels.switch}</a></div>
   {isFallback && <p class="fallback-notice" role="status">{labels.fallbackNotice}</p>}
   <h1>{entry.data.title}</h1>
+  <p class="record-id">Case ID: <code>{entry.data.case_id}</code></p>
   {relatedDevices.length > 0 && <section><h2>{lang === "ja" ? "関連デバイス" : "Related devices"}</h2><ul>{relatedDevices.map((d) => <li><a href={baseUrl + lang + "/devices/" + d.data.device_id + "/"}>{d.data.name}</a></li>)}</ul></section>}
   {entry.data.categories.length > 0 && <div class="case-categories">{entry.data.categories.map((id) => <span>{caseCategoryLabel(id)}</span>)}</div>}
   {entry.data.tags.length > 0 && <div class="tags">{entry.data.tags.map((tag) => <span>#{tag}</span>)}</div>}
@@ -86,7 +87,7 @@ const contextReferences = (entry.data.context ?? []).map((item) => {
 .page-info a{color:inherit}
 .case-categories{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1rem}
 .case-categories span{display:inline-block;padding:.2rem .6rem;border:1px solid var(--border,rgba(128,128,128,.25));border-radius:999px;font-size:.85rem}
-.detail h1{margin:0 0 .75rem}
+.detail h1{margin:0 0 .35rem}.record-id{margin:0 0 1rem;color:var(--muted);font-size:.82rem}.record-id code{font-family:ui-monospace,SFMono-Regular,monospace}
 .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
 .tags span,.category-chips span{display:inline-block;padding:.2rem .6rem;border:1px solid var(--border,rgba(128,128,128,.25));border-radius:999px;font-size:.85rem}
 .detail section{margin:2rem 0}
