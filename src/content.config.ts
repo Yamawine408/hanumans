@@ -23,7 +23,6 @@ const cases = defineCollection({
       message: 'A Context item cannot reference both a Device and an Integration.',
     })).default([]),
     action: z.object({ description: z.string(), categories: z.array(z.string()).default([]) }),
-    requirements: z.string().optional(),
     created_by: z.string().optional(),
     created_at: dateString.optional(),
     updated_by: z.string().optional(),
