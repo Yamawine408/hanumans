@@ -15,6 +15,13 @@ const cases = defineCollection({
     categories: z.array(z.enum(['lighting', 'sustainability', 'indoor', 'outdoor', 'curtain_blind', 'door', 'garden', 'air_conditioning', 'weather', 'disaster'])).default([]),
     tags: z.array(z.string()).default([]),
     trigger: z.object({ description: z.string(), categories: z.array(z.string()).default([]) }),
+    context: z.array(z.object({
+      description: z.string(),
+      device_id: z.string().optional(),
+      integration_id: z.string().optional(),
+    }).refine((item) => !(item.device_id && item.integration_id), {
+      message: 'A Context item cannot reference both a Device and an Integration.',
+    })).default([]),
     action: z.object({ description: z.string(), categories: z.array(z.string()).default([]) }),
     requirements: z.string().optional(),
     created_by: z.string().optional(),
