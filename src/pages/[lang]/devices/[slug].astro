@@ -36,7 +36,8 @@ const relatedDevices = entry.data.related_device_ids.map((id) => {
   return preferredRelated ?? allEntries.find((d) => d.data.device_id === id && d.data.language === fallbackLang);
 }).filter(Boolean);
 const cases = await getCollection('cases', ({ data }) => !data.isTemplate);
-const relatedCases = entry.data.related_case_ids.map((id) => cases.find((c) => c.data.case_id === id && c.data.language === lang) ?? cases.find((c) => c.data.case_id === id)).filter(Boolean);
+const relatedCaseIds = [...new Set(cases.filter((c) => (c.data.related_device_ids ?? []).includes(entry.data.device_id)).map((c) => c.data.case_id))];
+const relatedCases = relatedCaseIds.map((id) => cases.find((c) => c.data.case_id === id && c.data.language === lang) ?? cases.find((c) => c.data.case_id === id)).filter(Boolean);
 ---
 <BaseLayout title={entry.data.name + ' | HAnumans'} description={entry.data.description} lang={lang}>
 <article class="detail">
