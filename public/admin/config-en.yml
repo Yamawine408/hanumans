@@ -122,7 +122,7 @@ collections:
         i18n: true
         fields:
           - { label: "Label", name: "label", widget: "string", i18n: true }
-          - { label: "URL", name: "url", widget: "string", i18n: duplicate, pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'], i18n: true }
+          - { label: "URL", name: "url", widget: "string", i18n: duplicate, pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'] }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false, i18n: duplicate }
       - { label: "Body", name: "body", widget: "markdown", i18n: true }
   - name: devices
