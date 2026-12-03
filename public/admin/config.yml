@@ -119,7 +119,7 @@ collections:
       - label: "Examples / References"
         name: "examples"
         widget: "list"
-        i18n: duplicate
+        i18n: true
         fields:
           - { label: "ラベル", name: "label", widget: "string" }
           - { label: "URL", name: "url", widget: "string",  pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
