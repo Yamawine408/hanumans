@@ -4,6 +4,7 @@ language: en
 title: "Case title"
 categories: []
 tags: []
+related_device_ids: []
 trigger:
   description: "The condition or event that triggers this case."
   categories: []
