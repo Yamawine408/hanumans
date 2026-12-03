@@ -85,6 +85,15 @@ collections:
               - { label: "Microphone", value: "sensor.microphone" }
               - { label: "Camera", value: "sensor.camera" }
               - { label: "Switch", value: "sensor.switch" }
+      - label: "Context"
+        name: "context"
+        widget: "list"
+        i18n: true
+        required: false
+        fields:
+          - { label: "Description", name: "description", widget: "text", i18n: true }
+          - { label: "Device ID (optional)", name: "device_id", widget: "string", required: false, i18n: duplicate }
+          - { label: "Integration ID (optional)", name: "integration_id", widget: "string", required: false, i18n: duplicate }
       - label: "Action"
         name: "action"
         widget: "object"
