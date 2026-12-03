@@ -7,6 +7,7 @@ tags: []
 trigger:
   description: "Triggerとなる条件や検知内容"
   categories: []
+context: []
 action:
   description: "実行する動作"
   categories: []
