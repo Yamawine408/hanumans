@@ -119,10 +119,10 @@ collections:
       - label: "Examples / References"
         name: "examples"
         widget: "list"
-        i18n: true
+        i18n: duplicate
         fields:
           - { label: "Label", name: "label", widget: "string", i18n: true }
-          - { label: "URL", name: "url", widget: "string", i18n: duplicate, pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'] }
+          - { label: "URL", name: "url", widget: "string",  pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'] }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false, i18n: duplicate }
       - { label: "Body", name: "body", widget: "markdown", i18n: true }
   - name: devices
