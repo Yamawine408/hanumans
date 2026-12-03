@@ -15,6 +15,7 @@ const cases = defineCollection({
     categories: z.array(z.enum(['lighting', 'sustainability', 'indoor', 'outdoor', 'curtain_blind', 'door', 'garden', 'air_conditioning', 'weather', 'disaster'])).default([]),
     tags: z.array(z.string()).default([]),
     trigger: z.object({ description: z.string(), categories: z.array(z.string()).default([]) }),
+    related_device_ids: z.array(z.string()).default([]),
     context: z.array(z.object({
       description: z.string(),
       device_ids: z.array(z.string()).default([]),
@@ -54,7 +55,6 @@ const devices = defineCollection({
     integrations_apps: z.array(integrationAppSchema).default([]),
     references: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
     related_device_ids: z.array(z.string()).default([]),
-    related_case_ids: z.array(z.string()).default([]),
     created_by: z.string().optional(),
     created_at: dateString.optional(),
     updated_by: z.string().optional(),
