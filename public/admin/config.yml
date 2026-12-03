@@ -85,6 +85,15 @@ collections:
               - { label: "マイク", value: "sensor.microphone" }
               - { label: "カメラ", value: "sensor.camera" }
               - { label: "スイッチ", value: "sensor.switch" }
+      - label: "Context（考慮する状況）"
+        name: "context"
+        widget: "list"
+        i18n: true
+        required: false
+        fields:
+          - { label: "説明", name: "description", widget: "text", i18n: true }
+          - { label: "Device ID（任意）", name: "device_id", widget: "string", required: false, i18n: duplicate }
+          - { label: "Integration ID（任意）", name: "integration_id", widget: "string", required: false, i18n: duplicate }
       - label: "Action（動作）"
         name: "action"
         widget: "object"
