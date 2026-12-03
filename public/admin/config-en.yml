@@ -27,7 +27,7 @@ collections:
     slug: "{{slug}}"
     fields:
 
-      - { label: "Case ID", name: "case_id", widget: "hidden", i18n: duplicate }
+      - { label: "Case ID", name: "case_id", widget: "hidden" }
       - { label: "Language", name: "language", widget: "hidden", default: "ja", i18n: true }
       - { label: "Title", name: "title", widget: "string", i18n: true }
       - label: "Categories"
@@ -91,9 +91,9 @@ collections:
         i18n: true
         required: false
         fields:
-          - { label: "Description", name: "description", widget: "text", i18n: true }
-          - { label: "Device ID", name: "device_ids", widget: "list", required: false, i18n: duplicate }
-          - { label: "Integration ID", name: "integration_id", widget: "string", required: false, i18n: duplicate }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Device ID", name: "device_ids", widget: "list", required: false }
+          - { label: "Integration ID", name: "integration_id", widget: "string", required: false }
       - label: "Action"
         name: "action"
         widget: "object"
@@ -121,9 +121,9 @@ collections:
         widget: "list"
         i18n: duplicate
         fields:
-          - { label: "Label", name: "label", widget: "string", i18n: true }
+          - { label: "Label", name: "label", widget: "string" }
           - { label: "URL", name: "url", widget: "string",  pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'] }
-      - { label: "Template", name: "isTemplate", widget: "hidden", default: false, i18n: duplicate }
+      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
       - { label: "Body", name: "body", widget: "markdown", i18n: true }
   - name: devices
     label: "Devices"
@@ -136,7 +136,7 @@ collections:
     slug: "{{slug}}"
     fields:
 
-      - { label: "Device ID", name: "device_id", widget: "hidden", i18n: duplicate }
+      - { label: "Device ID", name: "device_id", widget: "hidden" }
       - { label: "Language", name: "language", widget: "hidden", default: "ja", i18n: true }
       - { label: "Name", name: "name", widget: "string", i18n: true }
       - label: "Type"
