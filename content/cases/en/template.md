@@ -7,6 +7,7 @@ tags: []
 trigger:
   description: "The condition or event that triggers this case."
   categories: []
+context: []
 action:
   description: "The action performed."
   categories: []
