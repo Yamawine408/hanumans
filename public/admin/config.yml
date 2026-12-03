@@ -107,7 +107,6 @@ collections:
               - { label: "スピーカー", value: "actuator.speaker" }
               - { label: "テレビ", value: "actuator.tv" }
               - { label: "赤外線送信機", value: "actuator.ir_transmitter" }
-      - { label: "必要条件（任意）", name: "requirements", widget: "text", required: false, i18n: true }
       - label: "Examples / References"
         name: "examples"
         widget: "list"
