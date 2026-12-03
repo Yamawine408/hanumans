@@ -208,5 +208,19 @@ collections:
       - { label: "Related devices", name: "related_device_ids", widget: "list", default: [], i18n: true }
       - { label: "Related cases", name: "related_case_ids", widget: "list", default: [], i18n: true }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false, i18n: true }
-      - { label: "Body", name: "body", widget: "markdown", i18n: true }
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+        i18n: true
+        default: |
+          <!-- Writing guide
+          Describe the purpose of this case and when it is useful.
+          Explain the relationship between Trigger, Context, and Action.
+          -->
+      
+          ## Implementation
+          Explain how to implement it in Home Assistant.
+      
+          ## Variations and considerations
+          Describe alternatives or limitations.
 
