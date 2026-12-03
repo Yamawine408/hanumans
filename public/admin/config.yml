@@ -27,7 +27,7 @@ collections:
     slug: "{{slug}}"
     fields:
 
-      - { label: "Case ID", name: "case_id", widget: "hidden", i18n: duplicate }
+      - { label: "Case ID", name: "case_id", widget: "hidden" }
       - { label: "言語", name: "language", widget: "hidden", default: "ja", i18n: true }
       - { label: "タイトル", name: "title", widget: "string", i18n: true }
       - label: "カテゴリー"
@@ -91,9 +91,9 @@ collections:
         i18n: true
         required: false
         fields:
-          - { label: "説明", name: "description", widget: "text", i18n: true }
-          - { label: "Device ID", name: "device_ids", widget: "list", required: false, i18n: duplicate }
-          - { label: "Integration ID", name: "integration_id", widget: "string", required: false, i18n: duplicate }
+          - { label: "説明", name: "description", widget: "text" }
+          - { label: "Device ID", name: "device_ids", widget: "list", required: false }
+          - { label: "Integration ID", name: "integration_id", widget: "string", required: false }
       - label: "Action（動作）"
         name: "action"
         widget: "object"
@@ -121,9 +121,9 @@ collections:
         widget: "list"
         i18n: duplicate
         fields:
-          - { label: "ラベル", name: "label", widget: "string", i18n: true }
+          - { label: "ラベル", name: "label", widget: "string" }
           - { label: "URL", name: "url", widget: "string",  pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'] }
-      - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false, i18n: duplicate }
+      - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false }
       - { label: "本文", name: "body", widget: "markdown", i18n: true }
   - name: devices
     label: "デバイス"
@@ -136,7 +136,7 @@ collections:
     slug: "{{slug}}"
     fields:
 
-      - { label: "Device ID", name: "device_id", widget: "hidden", i18n: duplicate }
+      - { label: "Device ID", name: "device_id", widget: "hidden" }
       - { label: "言語", name: "language", widget: "hidden", default: "ja", i18n: true }
       - { label: "名称", name: "name", widget: "string", i18n: true }
       - label: "種類"
