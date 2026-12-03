@@ -14,7 +14,7 @@ const discussionLabel = lang === 'ja' ? '質問・提案はこちら（GitHub Di
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href={baseUrl}>HAnumans {lang === 'ja' ? 'トップページ' : 'Home'}</a>
+      <a class="brand" href={baseUrl + lang + '/'}>HAnumans {lang === 'ja' ? 'トップページ' : 'Home'}</a>
       <nav><a href="https://www.home-assistant.io/" target="_blank" rel="noreferrer">Home Assistant</a></nav>
     </header>
     <main><slot /></main>
