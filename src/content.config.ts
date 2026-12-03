@@ -17,9 +17,9 @@ const cases = defineCollection({
     trigger: z.object({ description: z.string(), categories: z.array(z.string()).default([]) }),
     context: z.array(z.object({
       description: z.string(),
-      device_id: z.string().optional(),
+      device_ids: z.array(z.string()).default([]),
       integration_id: z.string().optional(),
-    }).refine((item) => !(item.device_id && item.integration_id), {
+    }).refine((item) => !(item.device_ids.length > 0 && item.integration_id), {
       message: 'A Context item cannot reference both a Device and an Integration.',
     })).default([]),
     action: z.object({ description: z.string(), categories: z.array(z.string()).default([]) }),
