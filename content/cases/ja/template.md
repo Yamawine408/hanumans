@@ -14,6 +14,12 @@ action:
 examples: []
 isTemplate: true
 ---
+<!--
+執筆ガイド：
+この事例がどんな場面で役立つのか説明してください。
+Trigger、Context、Actionの関係が分かるようにしてください。
+-->
+
 ## 実装方法
 Home Assistantでの実現方法を説明します。
 
