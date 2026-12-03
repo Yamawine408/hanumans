@@ -92,8 +92,8 @@ collections:
         required: false
         fields:
           - { label: "説明", name: "description", widget: "text", i18n: true }
-          - { label: "Device ID（任意）", name: "device_id", widget: "string", required: false, i18n: duplicate }
-          - { label: "Integration ID（任意）", name: "integration_id", widget: "string", required: false, i18n: duplicate }
+          - { label: "Device ID", name: "device_ids", widget: "list", required: false, i18n: duplicate }
+          - { label: "Integration ID", name: "integration_id", widget: "string", required: false, i18n: duplicate }
       - label: "Action（動作）"
         name: "action"
         widget: "object"
@@ -122,7 +122,7 @@ collections:
         i18n: true
         fields:
           - { label: "ラベル", name: "label", widget: "string", i18n: true }
-          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'], i18n: true }
+          - { label: "URL", name: "url", widget: "string", i18n: duplicate, pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'http:// または https:// で始まるURLを入力してください'], i18n: true }
       - { label: "テンプレート", name: "isTemplate", widget: "hidden", default: false, i18n: duplicate }
       - { label: "本文", name: "body", widget: "markdown", i18n: true }
   - name: devices
