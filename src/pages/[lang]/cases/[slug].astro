@@ -34,6 +34,7 @@ const matchedDevices = (ids) => ids.flatMap((categoryId) => {
   const matches = allDevices.filter((d) => d.data.type === type && d.data.class === classId && d.data.language === lang);
   return matches.map((device) => ({ categoryId, device }));
 });
+const relatedDevices = (entry.data.related_device_ids ?? []).map((id) => allDevices.find((d) => d.data.device_id === id && d.data.language === lang) ?? allDevices.find((d) => d.data.device_id === id)).filter(Boolean);
 const triggerDevices = matchedDevices(entry.data.trigger.categories);
 const actionDevices = matchedDevices(entry.data.action.categories);
 const contextReferences = (entry.data.context ?? []).map((item) => {
@@ -52,6 +53,7 @@ const contextReferences = (entry.data.context ?? []).map((item) => {
   <div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/cases/' + slug + '/'}>{labels.switch}</a></div>
   {isFallback && <p class="fallback-notice" role="status">{labels.fallbackNotice}</p>}
   <h1>{entry.data.title}</h1>
+  {relatedDevices.length > 0 && <section><h2>{lang === "ja" ? "関連デバイス" : "Related devices"}</h2><ul>{relatedDevices.map((d) => <li><a href={baseUrl + lang + "/devices/" + d.data.device_id + "/"}>{d.data.name}</a></li>)}</ul></section>}
   {entry.data.categories.length > 0 && <div class="case-categories">{entry.data.categories.map((id) => <span>{caseCategoryLabel(id)}</span>)}</div>}
   {entry.data.tags.length > 0 && <div class="tags">{entry.data.tags.map((tag) => <span>#{tag}</span>)}</div>}
   <section class="trigger"><h2>{labels.trigger}</h2><p>{entry.data.trigger.description}</p>
