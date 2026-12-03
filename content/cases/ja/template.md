@@ -11,7 +11,6 @@ context: []
 action:
   description: "実行する動作"
   categories: []
-requirements: ""
 examples: []
 isTemplate: true
 ---
