@@ -107,7 +107,6 @@ collections:
               - { label: "Speaker", value: "actuator.speaker" }
               - { label: "TV", value: "actuator.tv" }
               - { label: "IR transmitter", value: "actuator.ir_transmitter" }
-      - { label: "Requirements (optional)", name: "requirements", widget: "text", required: false, i18n: true }
       - label: "Examples / References"
         name: "examples"
         widget: "list"
