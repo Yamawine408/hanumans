@@ -11,7 +11,6 @@ context: []
 action:
   description: "The action performed."
   categories: []
-requirements: ""
 examples: []
 isTemplate: true
 ---
