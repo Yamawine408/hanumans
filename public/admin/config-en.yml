@@ -47,6 +47,7 @@ collections:
           - { label: "Weather", value: "weather" }
           - { label: "Disaster", value: "disaster" }
       - { label: "Tags", name: "tags", widget: "list", default: [], i18n: true }
+      - { label: "Related devices", name: "related_device_ids", widget: "list", default: [], i18n: true }
       - label: "Trigger"
         name: "trigger"
         widget: "object"
@@ -206,7 +207,6 @@ collections:
           - { label: "Label", name: "label", widget: "string", i18n: true }
           - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'], i18n: true }
       - { label: "Related devices", name: "related_device_ids", widget: "list", default: [], i18n: true }
-      - { label: "Related cases", name: "related_case_ids", widget: "list", default: [], i18n: true }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false, i18n: true }
       - label: "Body"
         name: "body"
