@@ -43,7 +43,7 @@
 
     "context": {
       "type": "array",
-      "description": "Contextual information considered by the use case. Each item may optionally reference one or more Devices or one Integration, but must not reference both. This is a HAnumans concept, not Home Assistant automation condition syntax.",
+      "description": "Contextual information considered by the use case. Each item may optionally reference one Device, including an Integration or App. This is a HAnumans concept, not Home Assistant automation condition syntax.",
       "default": [],
       "items": {
         "type": "object",
@@ -59,16 +59,8 @@
             "minLength": 1,
             "description": "ID of the Device that provides this context"
           },
-          "integration_id": {
-            "type": "string",
-            "minLength": 1,
-            "description": "ID of the Integration that provides this context directly"
-          }
         },
         "required": ["description"],
-        "not": {
-          "required": ["device_id", "integration_id"]
-        }
       }
     },
 
