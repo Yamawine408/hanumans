@@ -18,9 +18,6 @@ const cases = defineCollection({
     context: z.array(z.object({
       description: z.string(),
       device_id: z.string().optional(),
-      integration_id: z.string().optional(),
-    }).refine((item) => !(item.device_id && item.integration_id), {
-      message: 'A Context item cannot reference both a Device and an Integration.',
     })).default([]),
     action: z.object({ description: z.string(), device_id: z.string().optional() }),
     created_by: z.string().optional(),
@@ -49,7 +46,6 @@ const devices = defineCollection({
     language: z.enum(['ja', 'en']),
     name: z.string(),
     type: z.enum(['sensor', 'actuator', 'integration', 'app']),
-    class: z.string().optional(),
     description: z.string(),
     integrations_apps: z.array(integrationAppSchema).default([]),
     references: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
@@ -59,8 +55,6 @@ const devices = defineCollection({
     updated_by: z.string().optional(),
     updated_at: dateString.optional(),
     isTemplate: z.boolean().default(false),
-  }).refine((device) => !!device.class, {
-    message: 'Class is required for every Device Type.',
   }),
 });
 
