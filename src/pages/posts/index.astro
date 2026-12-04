@@ -1,11 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import post1 from '../../data/posts/1.json';
-import categoryData from '../../data/device-categories.json';
 
 const posts = [post1].filter(post => post.status === 'published');
 
-const classes = categoryData.types.flatMap(type => type.classes);
 const getCategoryName = (id) =>
   classes.find(item => item.id === id)?.name?.ja ?? id;
 ---
@@ -27,11 +25,6 @@ const getCategoryName = (id) =>
             <div class="flow-item">
               <span class="label">TRIGGER</span>
               <p>{post.trigger.description}</p>
-              <div class="categories">
-                {post.trigger.categories.map((id) => (
-                  <span class="category">{getCategoryName(id)}</span>
-                ))}
-              </div>
             </div>
 
             <div class="arrow">→</div>
@@ -39,11 +32,6 @@ const getCategoryName = (id) =>
             <div class="flow-item">
               <span class="label">ACTION</span>
               <p>{post.action.description}</p>
-              <div class="categories">
-                {post.action.categories.map((id) => (
-                  <span class="category">{getCategoryName(id)}</span>
-                ))}
-              </div>
             </div>
           </div>
 
@@ -131,19 +119,10 @@ const getCategoryName = (id) =>
     color: #9ca3af;
   }
 
-  .categories,
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-  }
-
-  .category {
-    background: #e0f2fe;
-    color: #0369a1;
-    border-radius: 999px;
-    padding: 0.25rem 0.65rem;
-    font-size: 0.8rem;
   }
 
   .tags {
