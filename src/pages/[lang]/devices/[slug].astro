@@ -41,8 +41,10 @@ const relatedCases = relatedCaseIds.map((id) => cases.find((c) => c.data.case_id
 ---
 <BaseLayout title={entry.data.name + ' | HAnumans'} description={entry.data.description} lang={lang}>
 <article class="detail">
-  <a class="back" href={baseUrl + lang + '/devices/'}>{t.list}</a>
-  <div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/devices/' + slug + '/' }>{t.switch}</a></div>
+  <div class="detail-top">
+    <a class="back" href={baseUrl + lang + '/devices/'}>{t.list}</a>
+    <div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/devices/' + slug + '/' }>{t.switch}</a></div>
+  </div>
   {isFallback && <p class="fallback-notice" role="status">{t.fallbackNotice}</p>}
   <h1>{entry.data.name}</h1><p class="record-id">Device ID: <code>{entry.data.device_id}</code></p><p class="summary">{entry.data.description}</p>
   <section class="classification"><span><strong>{t.type}:</strong> {typeNames[entry.data.type]?.[lang] ?? entry.data.type}</span>{entry.data.class && <span><strong>{t.class}:</strong> {getClassName(entry.data.type, entry.data.class, lang)}</span>}</section>
@@ -54,6 +56,4 @@ const relatedCases = relatedCaseIds.map((id) => cases.find((c) => c.data.case_id
   {(entry.data.created_by || entry.data.updated_by) && <section class="contribution"><h2>{t.contribution}</h2>{entry.data.created_by && <p>{t.created}: <a href={"https://github.com/" + entry.data.created_by} target="_blank" rel="noreferrer">@{entry.data.created_by}</a>{entry.data.created_at ? ' · ' + entry.data.created_at : ''}</p>}{entry.data.updated_by && <p>{t.updated}: <a href={"https://github.com/" + entry.data.updated_by} target="_blank" rel="noreferrer">@{entry.data.updated_by}</a>{entry.data.updated_at ? ' · ' + entry.data.updated_at : ''}</p>}</section>}
 </article>
 </BaseLayout>
-<style>
-.detail{max-width:900px;margin:2rem auto 4rem;padding:0 1rem}.back{display:inline-block;margin-bottom:1.5rem;color:inherit;text-decoration:none;opacity:.8}.language-switch{float:right;margin-bottom:1rem}.language-switch a{color:inherit}.fallback-notice{margin:0 0 1.25rem;padding:.75rem 1rem;border-left:3px solid var(--muted);background:var(--card,rgba(128,128,128,.07));color:var(--muted);font-size:.92rem;line-height:1.6}.detail h1{margin:0 0 .35rem}.record-id{margin:0 0 1rem;color:var(--muted);font-size:.82rem}.record-id code{font-family:ui-monospace,SFMono-Regular,monospace}.summary{color:var(--muted);line-height:1.75;margin:0 0 1.5rem}.classification{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin:1.2rem 0;color:var(--muted)}.detail section{margin:2rem 0}.detail section h2{font-size:1.2rem;margin:0 0 .75rem;padding-bottom:.5rem;border-bottom:1px solid var(--border,rgba(128,128,128,.2))}.content{line-height:1.85}.content h2{margin:2.2rem 0 .9rem;padding-bottom:.55rem;border-bottom:1px solid var(--border,rgba(128,128,128,.2))}.content h3{margin:1.6rem 0 .65rem}.content p,.content li{line-height:1.85}.content ul,.content ol{padding-left:1.35rem}.content a,.detail section a{color:inherit;text-underline-offset:3px}.content img{max-width:100%;height:auto;border-radius:12px}.content table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}.content th,.content td{padding:.55rem .8rem;border:1px solid var(--border,rgba(128,128,128,.2))}.content pre{max-width:100%;overflow-x:auto;padding:1rem;border-radius:12px;background:var(--card,rgba(128,128,128,.07))}.contribution{color:var(--muted);font-size:.85rem}
-</style>
+
