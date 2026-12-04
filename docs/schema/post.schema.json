@@ -41,14 +41,6 @@
       "$ref": "#/$defs/triggerAction"
     },
 
-    "related_device_ids": {
-      "type": "array",
-      "description": "IDs of Devices directly related to this use case. This is the canonical source for reverse links from Device pages.",
-      "items": { "type": "string", "minLength": 1 },
-      "uniqueItems": true,
-      "default": []
-    },
-
     "context": {
       "type": "array",
       "description": "Contextual information considered by the use case. Each item may optionally reference one or more Devices or one Integration, but must not reference both. This is a HAnumans concept, not Home Assistant automation condition syntax.",
