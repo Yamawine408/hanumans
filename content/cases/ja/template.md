@@ -10,7 +10,7 @@ trigger:
 context: []
 action:
   description: "実行する動作"
-  device_ids: []
+  device_id: ""
 examples: []
 isTemplate: true
 ---
