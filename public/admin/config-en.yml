@@ -47,13 +47,13 @@ collections:
           - { label: "Weather", value: "weather" }
           - { label: "Disaster", value: "disaster" }
       - { label: "Tags", name: "tags", widget: "list", default: [], i18n: true }
-      - { label: "Related devices", name: "related_device_ids", widget: "list", default: [], i18n: true }
       - label: "Trigger"
         name: "trigger"
         widget: "object"
         i18n: true
         fields:
           - { label: "Description", name: "description", widget: "text", i18n: true }
+          - { label: "Device IDs", name: "device_ids", widget: "list", default: [], i18n: duplicate }
           - label: "Device categories"
             name: "categories"
             widget: "select"
