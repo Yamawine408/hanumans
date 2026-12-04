@@ -4,7 +4,7 @@ import { getCollection, render } from 'astro:content';
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const text = {
   ja: { list: '← デバイス一覧へ戻る', fallbackNotice: '英語版はまだありません。現在、日本語版を表示しています。', type: 'Type', integrations: 'Integration / App', relatedDevices: '関連デバイス', relatedCases: '関連ケース', references: '参考リンク', contribution: '貢献', created: '作成者', updated: '更新者', switch: 'English' },
-  en: { list: '← Back to device list', fallbackNotice: 'The English version is not available yet. This page is currently displayed in Japanese.', type: 'Type', class: 'Class', integrations: 'Integration / App', relatedDevices: 'Related devices', relatedCases: 'Related cases', references: 'References', contribution: 'Contribution', created: 'Created by', updated: 'Updated by', switch: '日本語' },
+  en: { list: '← Back to device list', fallbackNotice: 'The English version is not available yet. This page is currently displayed in Japanese.', type: 'Type', integrations: 'Integration / App', relatedDevices: 'Related devices', relatedCases: 'Related cases', references: 'References', contribution: 'Contribution', created: 'Created by', updated: 'Updated by', switch: '日本語' },
 };
 const typeNames = {
   sensor: { ja: 'センサー', en: 'Sensor' },
