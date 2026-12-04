@@ -19,7 +19,7 @@ const cases = defineCollection({
     trigger: z.object({ description: z.string(), device_id: deviceId }),
     context: z.array(z.object({
       description: z.string(),
-      device_id: z.string().optional(),
+      device_id: deviceId,
     })).default([]),
     action: z.object({ description: z.string(), device_id: z.string().optional() }),
     created_by: z.string().optional(),
