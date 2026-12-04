@@ -155,7 +155,7 @@
           "default": []
         }
       },
-      "required": ["description", "device_ids"]
+      "required": ["description"]
     }
   },
 
