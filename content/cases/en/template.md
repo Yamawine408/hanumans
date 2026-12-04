@@ -10,7 +10,7 @@ trigger:
 context: []
 action:
   description: "The action performed."
-  device_ids: []
+  device_id: ""
 examples: []
 isTemplate: true
 ---
