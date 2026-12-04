@@ -58,9 +58,9 @@
             "type": "string",
             "minLength": 1,
             "description": "ID of the Device that provides this context"
-          },
+          }
         },
-        "required": ["description"],
+        "required": ["description"]
       }
     },
 
