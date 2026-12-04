@@ -6,7 +6,7 @@ categories: []
 tags: []
 trigger:
   description: "Triggerとなる条件や検知内容"
-  device_ids: []
+  device_id: ""
 context: []
 action:
   description: "実行する動作"
