@@ -54,15 +54,10 @@
             "minLength": 1,
             "description": "Contextual factor, such as ambient brightness, time, sun elevation, occupancy, or weather"
           },
-          "device_ids": {
-            "type": "array",
-            "description": "IDs of Devices that provide this context",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            },
-            "uniqueItems": true,
-            "default": []
+          "device_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "ID of the Device that provides this context"
           },
           "integration_id": {
             "type": "string",
@@ -72,8 +67,7 @@
         },
         "required": ["description"],
         "not": {
-          "required": ["device_ids", "integration_id"],
-          "properties": { "device_ids": { "minItems": 1 } }
+          "required": ["device_id", "integration_id"]
         }
       }
     },
@@ -144,15 +138,10 @@
           "type": "string",
           "minLength": 1
         },
-        "device_ids": {
-          "type": "array",
-          "description": "IDs of Devices associated with this Trigger or Action",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "uniqueItems": true,
-          "default": []
+        "device_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ID of the Device associated with this Trigger or Action"
         }
       },
       "required": ["description"]
