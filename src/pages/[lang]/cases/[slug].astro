@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
-import categoryData from '../../../data/device-categories.json';
 import caseCategoryData from '../../../data/case-categories.json';
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const lang = Astro.params.lang;
@@ -10,11 +9,6 @@ const copy = {
   en: { back: '← Back to cases', switch: '日本語', devices: 'Devices', fallbackNotice: 'The English version is not available yet. This page is currently displayed in Japanese.', requirements: 'Requirements', examples: 'Examples / References', trigger: 'Trigger', context: 'Context', action: 'Action', pageInfo: 'Page information', created: 'Created by', createdAt: 'Created at', updated: 'Updated by', updatedAt: 'Updated at' },
 };
 const caseCategoryLabel = (id) => caseCategoryData.categories.find((item) => item.id === id)?.name?.[lang] ?? id;
-const categoryLabel = (id, lang) => {
-  const [type, classId] = id.split('.');
-  const typeData = categoryData.types.find((t) => t.id === type);
-  return typeData?.classes.find((c) => c.id === classId)?.name?.[lang] ?? id;
-};
 export async function getStaticPaths() {
   const entries = await getCollection('cases', ({ data }) => !data.isTemplate);
   const ids = [...new Set(entries.map((e) => e.data.case_id))];
@@ -54,12 +48,10 @@ const contextReferences = (entry.data.context ?? []).map((item) => {
   {entry.data.categories.length > 0 && <div class="case-categories">{entry.data.categories.map((id) => <span>{caseCategoryLabel(id)}</span>)}</div>}
   {entry.data.tags.length > 0 && <div class="tags">{entry.data.tags.map((tag) => <span>#{tag}</span>)}</div>}
   <section class="trigger"><h2>{labels.trigger}</h2><p>{entry.data.trigger.description}</p>
-    {entry.data.trigger.categories.length > 0 && <div class="category-chips">{entry.data.trigger.categories.map((id) => <span>{categoryLabel(id, lang)}</span>)}</div>}
     {triggerDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{triggerDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}
   </section>
   {contextReferences.length > 0 && <section class="context"><h2>{labels.context}</h2>{contextReferences.map((item) => <div class="context-item"><p>{item.description}</p>{item.referencedDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{item.referencedDevices.map(({referenceId, device}) => <li>{device ? <a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a> : referenceId}</li>)}</ul></div>}</div>)}</section>}
   <section class="action"><h2>{labels.action}</h2><p>{entry.data.action.description}</p>
-    {entry.data.action.categories.length > 0 && <div class="category-chips">{entry.data.action.categories.map((id) => <span>{categoryLabel(id, lang)}</span>)}</div>}
     {actionDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{actionDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}
   </section>
   {entry.data.requirements && <section><h2>{labels.requirements}</h2><p>{entry.data.requirements}</p></section>}
