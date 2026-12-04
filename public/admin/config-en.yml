@@ -69,7 +69,7 @@ collections:
         i18n: true
         fields:
           - { label: "Description", name: "description", widget: "text", i18n: true }
-          - { label: "Device IDs", name: "device_ids", widget: "list", default: [], i18n: true }
+          - { label: "Devices", name: "device_ids", widget: "list", default: [], i18n: true }
       - label: "Examples / References"
         name: "examples"
         widget: "list"
