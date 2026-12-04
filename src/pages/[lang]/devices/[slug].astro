@@ -36,7 +36,12 @@ const relatedDevices = entry.data.related_device_ids.map((id) => {
   return preferredRelated ?? allEntries.find((d) => d.data.device_id === id && d.data.language === fallbackLang);
 }).filter(Boolean);
 const cases = await getCollection('cases', ({ data }) => !data.isTemplate);
-const referencesDevice = (c) => [\n  ...(c.data.trigger.device_ids ?? []),\n  ...(c.data.action.device_ids ?? []),\n  ...(c.data.context ?? []).flatMap((item) => [...(item.device_ids ?? []), ...(item.integration_id ? [item.integration_id] : [])]),\n].includes(entry.data.device_id);\nconst relatedCaseIds = [...new Set(cases.filter(referencesDevice).map((c) => c.data.case_id))];
+const referencesDevice = (c) => [
+  ...(c.data.trigger.device_ids ?? []),
+  ...(c.data.action.device_ids ?? []),
+  ...(c.data.context ?? []).flatMap((item) => [...(item.device_ids ?? []), ...(item.integration_id ? [item.integration_id] : [])]),
+].includes(entry.data.device_id);
+const relatedCaseIds = [...new Set(cases.filter(referencesDevice).map((c) => c.data.case_id))];
 const relatedCases = relatedCaseIds.map((id) => cases.find((c) => c.data.case_id === id && c.data.language === lang) ?? cases.find((c) => c.data.case_id === id)).filter(Boolean);
 ---
 <BaseLayout title={entry.data.name + ' | HAnumans'} description={entry.data.description} lang={lang}>
