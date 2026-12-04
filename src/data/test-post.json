@@ -3,14 +3,14 @@
   "title": "人を検知したらライトを点灯する",
   "status": "published",
   "trigger": {
-    "description": "人を検知したとき",
-    "categories": ["motion"]
+    "description": "人を検知したとき"
   },
   "action": {
-    "description": "ライトを点灯する",
-    "categories": ["light"]
+    "description": "ライトを点灯する"
   },
-  "requirements": [],
-  "tags": ["照明", "人感"],
+  "tags": [
+    "照明",
+    "人感"
+  ],
   "examples": []
 }
