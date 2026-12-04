@@ -53,39 +53,7 @@ collections:
         i18n: true
         fields:
           - { label: "Description", name: "description", widget: "text", i18n: true }
-          - { label: "Device IDs", name: "device_ids", widget: "list", default: [], i18n: true }
-          - label: "Device categories"
-            name: "categories"
-            widget: "select"
-            i18n: duplicate
-            multiple: true
-            options:
-              - { label: "Motion", value: "sensor.motion" }
-              - { label: "Occupancy", value: "sensor.occupancy" }
-              - { label: "Temperature", value: "sensor.temperature" }
-              - { label: "Humidity", value: "sensor.humidity" }
-              - { label: "Illuminance", value: "sensor.illuminance" }
-              - { label: "Contact", value: "sensor.contact" }
-              - { label: "Pressure", value: "sensor.pressure" }
-              - { label: "Atmospheric pressure", value: "sensor.atmospheric_pressure" }
-              - { label: "Water leak", value: "sensor.water_leak" }
-              - { label: "Water level", value: "sensor.water_level" }
-              - { label: "Smoke", value: "sensor.smoke" }
-              - { label: "Gas", value: "sensor.gas" }
-              - { label: "Carbon monoxide", value: "sensor.co" }
-              - { label: "Carbon dioxide", value: "sensor.co2" }
-              - { label: "Air quality", value: "sensor.air_quality" }
-              - { label: "Particulate matter", value: "sensor.particulate_matter" }
-              - { label: "Vibration", value: "sensor.vibration" }
-              - { label: "Sound", value: "sensor.sound" }
-              - { label: "Voltage", value: "sensor.voltage" }
-              - { label: "Current", value: "sensor.current" }
-              - { label: "Power", value: "sensor.power" }
-              - { label: "Energy", value: "sensor.energy" }
-              - { label: "Lightning", value: "sensor.lightning" }
-              - { label: "Microphone", value: "sensor.microphone" }
-              - { label: "Camera", value: "sensor.camera" }
-              - { label: "Switch", value: "sensor.switch" }
+          - { label: "Devices", name: "device_ids", widget: "list", default: [], i18n: true }
       - label: "Context"
         name: "context"
         widget: "list"
@@ -102,22 +70,6 @@ collections:
         fields:
           - { label: "Description", name: "description", widget: "text", i18n: true }
           - { label: "Device IDs", name: "device_ids", widget: "list", default: [], i18n: true }
-          - label: "Device categories"
-            name: "categories"
-            widget: "select"
-            i18n: true
-            multiple: true
-            options:
-              - { label: "Lighting", value: "actuator.light" }
-              - { label: "Switch", value: "actuator.switch" }
-              - { label: "Curtains / Blinds", value: "actuator.curtain_blind" }
-              - { label: "Lock", value: "actuator.lock" }
-              - { label: "Air conditioner", value: "actuator.air_conditioner" }
-              - { label: "Fan", value: "actuator.fan" }
-              - { label: "Valve", value: "actuator.valve" }
-              - { label: "Speaker", value: "actuator.speaker" }
-              - { label: "TV", value: "actuator.tv" }
-              - { label: "IR transmitter", value: "actuator.ir_transmitter" }
       - label: "Examples / References"
         name: "examples"
         widget: "list"
