@@ -1,6 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const deviceId = z.preprocess((value) => value === '' || value == null ? undefined : value, z.string().min(1).optional());
+
 const dateString = z.preprocess(
   (value) => value instanceof Date ? value.toISOString() : value,
   z.string().datetime(),
@@ -14,7 +16,7 @@ const cases = defineCollection({
     title: z.string(),
     categories: z.array(z.enum(['lighting', 'sustainability', 'indoor', 'outdoor', 'curtain_blind', 'door', 'garden', 'air_conditioning', 'weather', 'disaster'])).default([]),
     tags: z.array(z.string()).default([]),
-    trigger: z.object({ description: z.string(), device_id: z.string().optional() }),
+    trigger: z.object({ description: z.string(), device_id: deviceId }),
     context: z.array(z.object({
       description: z.string(),
       device_id: z.string().optional(),
@@ -34,10 +36,6 @@ const cases = defineCollection({
   }),
 });
 
-const integrationAppSchema = z.object({
-  github_url: z.string().url(),
-});
-
 const devices = defineCollection({
   loader: glob({ pattern: '**/devices/**/*.md', base: './content' }),
   schema: z.object({
@@ -47,7 +45,6 @@ const devices = defineCollection({
     name: z.string(),
     type: z.enum(['sensor', 'actuator', 'integration', 'app']),
     description: z.string(),
-    integrations_apps: z.array(integrationAppSchema).default([]),
     references: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
     related_device_ids: z.array(z.string()).default([]),
     created_by: z.string().optional(),
