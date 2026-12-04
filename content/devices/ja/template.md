@@ -3,8 +3,7 @@ device_id: "device-id"
 language: "ja"
 name: "デバイス名"
 type: "sensor"
-class: "motion"
-description: "デバイスの概要"
+description: "デバイスまたはIntegration/Appの概要"
 integrations_apps: []
 references: []
 related_device_ids: []
@@ -25,7 +24,6 @@ Home Assistantでの代表的な使い方や注意点を説明します。
 <!-- 執筆ガイド
 - 製品個別のメーカー名・型番・価格・レビュー・購入リンク・製品画像は扱いません。
 - Typeは sensor / actuator / integration / app のいずれか。
-- ClassはすべてのTypeで必須。
 - 日本語と英語の記事は同じdevice_idを使用します。
 - related_device_ids は事例側で関連デバイスを指定します。デバイス側の関連ケース一覧は自動生成されます。
 - Integration / AppのDeviceにはGitHub URLのみを登録します。複数URLを登録でき、同じURLを他のDeviceでも登録できます。
