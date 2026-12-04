@@ -27,7 +27,7 @@ const devicesFor = (ids) => (ids ?? []).map((id) => allDevices.find((d) => d.dat
 const triggerDevices = devicesFor(entry.data.trigger.device_id ? [entry.data.trigger.device_id] : []);
 const actionDevices = devicesFor(entry.data.action.device_id ? [entry.data.action.device_id] : []);
 const contextReferences = (entry.data.context ?? []).map((item) => {
-  const referenceIds = [...(item.device_ids ?? []), ...(item.integration_id ? [item.integration_id] : [])];
+  const referenceIds = [...(item.device_id ? [item.device_id] : []), ...(item.integration_id ? [item.integration_id] : [])];
   const referencedDevices = referenceIds.map((referenceId) => ({
     referenceId,
     device: allDevices.find((d) => d.data.device_id === referenceId && d.data.language === lang)
