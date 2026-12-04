@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const text = {
-  ja: { list: '← デバイス一覧へ戻る', fallbackNotice: '英語版はまだありません。現在、日本語版を表示しています。', type: 'Type', integrations: 'Integration / App', relatedDevices: '関連デバイス', relatedCases: '関連ケース', references: '参考リンク', contribution: '貢献', created: '作成者', updated: '更新者', switch: 'English' },
+  ja: { list: '← デバイス一覧へ戻る', fallbackNotice: '英語版はまだありません。現在、日本語版を表示しています。', type: 'Type', relatedDevices: '関連デバイス', relatedCases: '関連ケース', references: '参考リンク', contribution: '貢献', created: '作成者', updated: '更新者', switch: 'English' },
   en: { list: '← Back to device list', fallbackNotice: 'The English version is not available yet. This page is currently displayed in Japanese.', type: 'Type', integrations: 'Integration / App', relatedDevices: 'Related devices', relatedCases: 'Related cases', references: 'References', contribution: 'Contribution', created: 'Created by', updated: 'Updated by', switch: '日本語' },
 };
 const typeNames = {
@@ -48,7 +48,6 @@ const relatedCases = relatedCaseIds.map((id) => cases.find((c) => c.data.case_id
   {isFallback && <p class="fallback-notice" role="status">{t.fallbackNotice}</p>}
   <h1>{entry.data.name}</h1><p class="record-id">Device ID: <code>{entry.data.device_id}</code></p><p class="summary">{entry.data.description}</p>
   <div class="classification"><span>{typeNames[entry.data.type]?.[lang] ?? entry.data.type}</span></div>
-  {entry.data.integrations_apps.length > 0 && <section><h2>{t.integrations}</h2><ul>{entry.data.integrations_apps.map((app) => <li><a href={app.github_url} target="_blank" rel="noreferrer">{app.github_url} ↗</a></li>)}</ul></section>}
   <div class="content"><Content /></div>
   {relatedDevices.length > 0 && <section><h2>{t.relatedDevices}</h2><ul>{relatedDevices.map((d) => <li><a href={baseUrl + lang + '/devices/' + d.data.device_id + '/'}>{d.data.name}</a></li>)}</ul></section>}
   {relatedCases.length > 0 && <section><h2>{t.relatedCases}</h2><ul>{relatedCases.map((c) => <li><a href={baseUrl + lang + '/cases/' + c.data.case_id + '/'}>{c.data.title}</a></li>)}</ul></section>}
