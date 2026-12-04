@@ -3,12 +3,10 @@ device_id: "device-id"
 language: "en"
 name: "Device name"
 type: "sensor"
-class: "motion"
-description: "Brief device overview"
+description: "Brief overview of the Device, including its role in Home Assistant"
 integrations_apps: []
 references: []
 related_device_ids: []
-related_case_ids: []
 isTemplate: true
 ---
 ## Overview
@@ -26,9 +24,7 @@ Add external technical references to the references frontmatter field.
 <!-- Writing guide
 - Do not cover individual products, manufacturers, model numbers, prices, reviews, purchase links, or product images.
 - Type must be sensor / actuator / integration / app.
-- Class is required for every Type.
 - Japanese and English versions must use the same device_id.
-- related_device_ids / related_case_ids use shared IDs.
 - Integration / App Devices only need GitHub URLs. Multiple URLs are allowed, and the same URL may be listed on other Devices.
 - Remove sections that are not relevant.
 -->
