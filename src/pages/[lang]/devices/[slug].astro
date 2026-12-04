@@ -37,8 +37,8 @@ const relatedDevices = entry.data.related_device_ids.map((id) => {
 }).filter(Boolean);
 const cases = await getCollection('cases', ({ data }) => !data.isTemplate);
 const referencesDevice = (c) => [
-  ...(c.data.trigger.device_ids ?? []),
-  ...(c.data.action.device_ids ?? []),
+  ...(c.data.trigger.device_id ? [c.data.trigger.device_id] : []),
+  ...(c.data.action.device_id ? [c.data.action.device_id] : []),
   ...(c.data.context ?? []).flatMap((item) => [...(item.device_ids ?? []), ...(item.integration_id ? [item.integration_id] : [])]),
 ].includes(entry.data.device_id);
 const relatedCaseIds = [...new Set(cases.filter(referencesDevice).map((c) => c.data.case_id))];
