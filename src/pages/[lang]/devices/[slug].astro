@@ -1,10 +1,9 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
-import categoryData from '../../../data/device-categories.json';
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const text = {
-  ja: { list: '← デバイス一覧へ戻る', fallbackNotice: '英語版はまだありません。現在、日本語版を表示しています。', type: 'Type', class: 'Class', integrations: 'Integration / App', relatedDevices: '関連デバイス', relatedCases: '関連ケース', references: '参考リンク', contribution: '貢献', created: '作成者', updated: '更新者', switch: 'English' },
+  ja: { list: '← デバイス一覧へ戻る', fallbackNotice: '英語版はまだありません。現在、日本語版を表示しています。', type: 'Type', integrations: 'Integration / App', relatedDevices: '関連デバイス', relatedCases: '関連ケース', references: '参考リンク', contribution: '貢献', created: '作成者', updated: '更新者', switch: 'English' },
   en: { list: '← Back to device list', fallbackNotice: 'The English version is not available yet. This page is currently displayed in Japanese.', type: 'Type', class: 'Class', integrations: 'Integration / App', relatedDevices: 'Related devices', relatedCases: 'Related cases', references: 'References', contribution: 'Contribution', created: 'Created by', updated: 'Updated by', switch: '日本語' },
 };
 const typeNames = {
@@ -12,10 +11,6 @@ const typeNames = {
   actuator: { ja: 'アクチュエーター', en: 'Actuator' },
   integration: { ja: 'インテグレーション (HACS/Marketplace)', en: 'Integration (HACS/Marketplace)' },
   app: { ja: 'アプリ (Addon)', en: 'App (Addon)' },
-};
-const getClassName = (type, classId, lang) => {
-  const typeData = categoryData.types.find((t) => t.id === type);
-  return typeData?.classes.find((c) => c.id === classId)?.name?.[lang] ?? classId;
 };
 export async function getStaticPaths() {
   const supportedLanguages = ['ja', 'en'];
@@ -39,7 +34,7 @@ const cases = await getCollection('cases', ({ data }) => !data.isTemplate);
 const referencesDevice = (c) => [
   ...(c.data.trigger.device_id ? [c.data.trigger.device_id] : []),
   ...(c.data.action.device_id ? [c.data.action.device_id] : []),
-  ...(c.data.context ?? []).flatMap((item) => [...(item.device_id ? [item.device_id] : []), ...(item.integration_id ? [item.integration_id] : [])]),
+  ...(c.data.context ?? []).flatMap((item) => item.device_id ? [item.device_id] : []),
 ].includes(entry.data.device_id);
 const relatedCaseIds = [...new Set(cases.filter(referencesDevice).map((c) => c.data.case_id))];
 const relatedCases = relatedCaseIds.map((id) => cases.find((c) => c.data.case_id === id && c.data.language === lang) ?? cases.find((c) => c.data.case_id === id)).filter(Boolean);
@@ -52,7 +47,7 @@ const relatedCases = relatedCaseIds.map((id) => cases.find((c) => c.data.case_id
   </div>
   {isFallback && <p class="fallback-notice" role="status">{t.fallbackNotice}</p>}
   <h1>{entry.data.name}</h1><p class="record-id">Device ID: <code>{entry.data.device_id}</code></p><p class="summary">{entry.data.description}</p>
-  <div class="classification"><span>{typeNames[entry.data.type]?.[lang] ?? entry.data.type}</span>{entry.data.class && <span>{getClassName(entry.data.type, entry.data.class, lang)}</span>}</div>
+  <div class="classification"><span>{typeNames[entry.data.type]?.[lang] ?? entry.data.type}</span></div>
   {entry.data.integrations_apps.length > 0 && <section><h2>{t.integrations}</h2><ul>{entry.data.integrations_apps.map((app) => <li><a href={app.github_url} target="_blank" rel="noreferrer">{app.github_url} ↗</a></li>)}</ul></section>}
   <div class="content"><Content /></div>
   {relatedDevices.length > 0 && <section><h2>{t.relatedDevices}</h2><ul>{relatedDevices.map((d) => <li><a href={baseUrl + lang + '/devices/' + d.data.device_id + '/'}>{d.data.name}</a></li>)}</ul></section>}
