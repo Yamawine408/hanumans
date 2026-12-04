@@ -6,13 +6,11 @@ categories: []
 tags: []
 trigger:
   description: "The condition or event that triggers this case."
-  categories: []
   device_ids: []
 context: []
 action:
   description: "The action performed."
   device_ids: []
-  categories: []
 examples: []
 isTemplate: true
 ---
