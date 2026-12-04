@@ -4,7 +4,6 @@ language: "en"
 name: "Device name"
 type: "sensor"
 description: "Brief overview of the Device, including its role in Home Assistant"
-integrations_apps: []
 references: []
 related_device_ids: []
 isTemplate: true
@@ -25,6 +24,6 @@ Add external technical references to the references frontmatter field.
 - Do not cover individual products, manufacturers, model numbers, prices, reviews, purchase links, or product images.
 - Type must be sensor / actuator / integration / app.
 - Japanese and English versions must use the same device_id.
-- Integration / App Devices only need GitHub URLs. Multiple URLs are allowed, and the same URL may be listed on other Devices.
+- Integrations and Apps are registered as independent Device records. Add GitHub repository URLs and other links to references.
 - Remove sections that are not relevant.
 -->
