@@ -6,7 +6,7 @@ categories: []
 tags: []
 trigger:
   description: "The condition or event that triggers this case."
-  device_ids: []
+  device_id: ""
 context: []
 action:
   description: "The action performed."
