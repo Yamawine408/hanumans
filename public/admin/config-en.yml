@@ -138,6 +138,7 @@ collections:
         value_field: "device_id"
         display_fields: ["name"]
         multiple: true
+        required: false
         i18n: true
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false, i18n: true }
       - label: "Body"
