@@ -69,13 +69,12 @@ collections:
         fields:
           - { label: "Description", name: "description", widget: "text" }
           - label: "Device"
-            name: "device_ids"
+            name: "device_id"
             widget: "relation"
             collection: "devices"
             search_fields: ["name", "device_id"]
             value_field: "device_id"
             display_fields: ["name"]
-            multiple: true
             required: false
           - { label: "Integration ID", name: "integration_id", widget: "string", required: false }
       - label: "Action"
