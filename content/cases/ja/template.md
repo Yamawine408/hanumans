@@ -4,13 +4,14 @@ language: ja
 title: "事例タイトル"
 categories: []
 tags: []
-related_device_ids: []
 trigger:
   description: "Triggerとなる条件や検知内容"
   categories: []
+  device_ids: []
 context: []
 action:
   description: "実行する動作"
+  device_ids: []
   categories: []
 examples: []
 isTemplate: true
