@@ -24,8 +24,8 @@ const { Content } = await render(entry);
 const labels = copy[lang];
 const allDevices = await getCollection('devices', ({ data }) => !data.isTemplate);
 const devicesFor = (ids) => (ids ?? []).map((id) => allDevices.find((d) => d.data.device_id === id && d.data.language === lang) ?? allDevices.find((d) => d.data.device_id === id)).filter(Boolean);
-const triggerDevices = devicesFor(entry.data.trigger.device_ids);
-const actionDevices = devicesFor(entry.data.action.device_ids);
+const triggerDevices = devicesFor(entry.data.trigger.device_id ? [entry.data.trigger.device_id] : []);
+const actionDevices = devicesFor(entry.data.action.device_id ? [entry.data.action.device_id] : []);
 const contextReferences = (entry.data.context ?? []).map((item) => {
   const referenceIds = [...(item.device_ids ?? []), ...(item.integration_id ? [item.integration_id] : [])];
   const referencedDevices = referenceIds.map((referenceId) => ({
