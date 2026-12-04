@@ -76,7 +76,6 @@ collections:
             value_field: "device_id"
             display_fields: ["name"]
             required: false
-          - { label: "Integration ID", name: "integration_id", widget: "string", required: false }
       - label: "Action"
         name: "action"
         widget: "object"
@@ -123,48 +122,6 @@ collections:
           - { label: "Actuator", value: "actuator" }
           - { label: "Integration (HACS/Marketplace)", value: "integration" }
           - { label: "App (Add-on)", value: "app" }
-      - label: "Class (required)"
-        name: "class"
-        widget: "select"
-        i18n: duplicate
-        required: true
-        options:
-          - { label: "Motion", value: "motion" }
-          - { label: "Occupancy", value: "occupancy" }
-          - { label: "Temperature", value: "temperature" }
-          - { label: "Humidity", value: "humidity" }
-          - { label: "Illuminance", value: "illuminance" }
-          - { label: "Contact", value: "contact" }
-          - { label: "Pressure", value: "pressure" }
-          - { label: "Atmospheric pressure", value: "atmospheric_pressure" }
-          - { label: "Water leak", value: "water_leak" }
-          - { label: "Water level", value: "water_level" }
-          - { label: "Smoke", value: "smoke" }
-          - { label: "Gas", value: "gas" }
-          - { label: "Carbon monoxide (CO)", value: "co" }
-          - { label: "Carbon dioxide (CO₂)", value: "co2" }
-          - { label: "Air quality", value: "air_quality" }
-          - { label: "Particulate matter (PM)", value: "particulate_matter" }
-          - { label: "Vibration", value: "vibration" }
-          - { label: "Sound", value: "sound" }
-          - { label: "Voltage", value: "voltage" }
-          - { label: "Current", value: "current" }
-          - { label: "Power", value: "power" }
-          - { label: "Energy", value: "energy" }
-          - { label: "Lightning", value: "lightning" }
-          - { label: "Microphone", value: "microphone" }
-          - { label: "Camera", value: "camera" }
-          - { label: "Lighting", value: "light" }
-          - { label: "Switch", value: "switch" }
-          - { label: "Curtains / Blinds", value: "curtain_blind" }
-          - { label: "Lock", value: "lock" }
-          - { label: "Air conditioner", value: "air_conditioner" }
-          - { label: "Fan", value: "fan" }
-          - { label: "Valve", value: "valve" }
-          - { label: "Speaker", value: "speaker" }
-          - { label: "TV", value: "tv" }
-          - { label: "IR transmitter", value: "ir_transmitter" }
-          - { label: "Earthquake", value: "earthquake" }
       - { label: "Description", name: "description", widget: "text", i18n: true }
       - label: "GitHub repository URL (Integrations/Apps only)"
         name: "integrations_apps"
