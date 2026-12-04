@@ -123,13 +123,6 @@ collections:
           - { label: "Integration (HACS/Marketplace)", value: "integration" }
           - { label: "App (Add-on)", value: "app" }
       - { label: "Description", name: "description", widget: "text", i18n: true }
-      - label: "GitHub repository URL (Integrations/Apps only)"
-        name: "integrations_apps"
-        widget: "list"
-        i18n: true
-        default: []
-        fields:
-          - { label: "GitHub repository URL (required)", name: "github_url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'], i18n: true }
       - label: "References"
         name: "references"
         widget: "list"
