@@ -1,10 +1,9 @@
 ---
+device_id: D0002
 language: ja
 name: 明るさセンサー
 type: sensor
-class: illuminance
 description: 明るさを検知する。
-integrations_apps: []
 related_device_ids:
   - D0001
 isTemplate: false
