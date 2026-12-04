@@ -47,7 +47,7 @@ const relatedCases = relatedCaseIds.map((id) => cases.find((c) => c.data.case_id
   </div>
   {isFallback && <p class="fallback-notice" role="status">{t.fallbackNotice}</p>}
   <h1>{entry.data.name}</h1><p class="record-id">Device ID: <code>{entry.data.device_id}</code></p><p class="summary">{entry.data.description}</p>
-  <section class="classification"><span><strong>{t.type}:</strong> {typeNames[entry.data.type]?.[lang] ?? entry.data.type}</span>{entry.data.class && <span><strong>{t.class}:</strong> {getClassName(entry.data.type, entry.data.class, lang)}</span>}</section>
+  <div class="classification"><span>{typeNames[entry.data.type]?.[lang] ?? entry.data.type}</span>{entry.data.class && <span>{getClassName(entry.data.type, entry.data.class, lang)}</span>}</div>
   {entry.data.integrations_apps.length > 0 && <section><h2>{t.integrations}</h2><ul>{entry.data.integrations_apps.map((app) => <li><a href={app.github_url} target="_blank" rel="noreferrer">{app.github_url} ↗</a></li>)}</ul></section>}
   <div class="content"><Content /></div>
   {relatedDevices.length > 0 && <section><h2>{t.relatedDevices}</h2><ul>{relatedDevices.map((d) => <li><a href={baseUrl + lang + '/devices/' + d.data.device_id + '/'}>{d.data.name}</a></li>)}</ul></section>}
