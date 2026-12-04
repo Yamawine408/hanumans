@@ -51,7 +51,6 @@ const contextReferences = (entry.data.context ?? []).map((item) => {
   {isFallback && <p class="fallback-notice" role="status">{labels.fallbackNotice}</p>}
   <h1>{entry.data.title}</h1>
   <p class="record-id">Case ID: <code>{entry.data.case_id}</code></p>
-  {relatedDevices.length > 0 && <section><h2>{lang === "ja" ? "関連デバイス" : "Related devices"}</h2><ul>{relatedDevices.map((d) => <li><a href={baseUrl + lang + "/devices/" + d.data.device_id + "/"}>{d.data.name}</a></li>)}</ul></section>}
   {entry.data.categories.length > 0 && <div class="case-categories">{entry.data.categories.map((id) => <span>{caseCategoryLabel(id)}</span>)}</div>}
   {entry.data.tags.length > 0 && <div class="tags">{entry.data.tags.map((tag) => <span>#{tag}</span>)}</div>}
   <section class="trigger"><h2>{labels.trigger}</h2><p>{entry.data.trigger.description}</p>
