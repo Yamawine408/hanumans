@@ -1,5 +1,5 @@
 ---
-device_id: D0001
+device_id: 90534b4f-8da1-4cfd-b183-5797f09e3204
 language: ja
 name: 人感センサー
 type: sensor

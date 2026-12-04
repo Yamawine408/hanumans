@@ -1,12 +1,12 @@
 ---
-device_id: D0002
+device_id: a4884d86-86e4-4149-97b5-5aeb6fcf92fe
 language: en
 name: Illuminance Sensor
 type: sensor
 description: A sensor that detects ambient light levels.
 references: []
 related_device_ids:
-  - D0001
+  - 90534b4f-8da1-4cfd-b183-5797f09e3204
 isTemplate: false
 ---
 ## Overview

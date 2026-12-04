@@ -27,7 +27,7 @@ collections:
     slug: "{{slug}}"
     fields:
 
-      - { label: "Case ID", name: "case_id", widget: "hidden" }
+      - { label: "Case ID", name: "case_id", widget: "uuid", i18n: duplicate }
       - { label: "Language", name: "language", widget: "hidden", default: "ja", i18n: true }
       - { label: "Title", name: "title", widget: "string", i18n: true }
       - label: "Categories"
@@ -110,7 +110,7 @@ collections:
     slug: "{{slug}}"
     fields:
 
-      - { label: "Device ID", name: "device_id", widget: "hidden" }
+      - { label: "Device ID", name: "device_id", widget: "uuid", i18n: duplicate }
       - { label: "Language", name: "language", widget: "hidden", default: "ja", i18n: true }
       - { label: "Name", name: "name", widget: "string", i18n: true }
       - label: "Type"
