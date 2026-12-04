@@ -24,12 +24,21 @@ Home Assistantで実現できること、工夫したこと、発見したこと
 - **ダッシュボード (Dashboards)** — 構成や考え方、代表的な例を簡潔に紹介。Lovelaceの詳細ガイドにはせず、カード・レイアウト等は外部資料を案内する。
 - **トリガー (Triggers)** — 自動化のきっかけになる状態・イベント・条件の解説。
 - **アクション (Actions)** — HAで実行できること、機能や操作の紹介。
-- **デバイス (Devices)** — センサー、スイッチ、コントローラーなどの機器。
+- **デバイス (Devices)** — センサーやスイッチなどの物理機器に加え、Home AssistantのIntegrationやAppなど、機能を提供する要素も含む共通の管理単位。各デバイスは共通のDevice IDで参照する。
 - **ネットワーク・通信 (Network)** — Wi-Fi、Zigbee、Matterなど通信方式や連携技術。
 - **Integration / HACS / Marketplace** — 目的に応じて役立つ連携、カスタムカード、Blueprint、アドオン等の発見を支援。網羅的な一覧ではなく「やりたいこと→役立つツール」の視点で紹介。
 - **基礎知識 (Concepts)** — HAを理解するための基本概念・用語。
 
 分類は暫定。必要に応じて追加・統合・名称変更する。
+
+## デバイスのデータモデル
+
+- Device IDは物理デバイス、Integration、Appで共通のID空間を使う。
+- Typeは `sensor` / `actuator` / `integration` / `app` のいずれか。Typeは役割を示す。
+- Classは設けない。機能の細分類をDeviceの必須属性にしない。
+- Protocolは通信・接続方式を表す独立した概念であり、Typeとは別に扱う。
+- CaseのTrigger、Context（各条件）、Actionは、必要に応じて共通のDevice IDを1つ参照する。デバイスに該当しないHA組み込み機能などは未指定でよい。
+- Deviceページの関連Casesは、CaseのTrigger・Context・Actionに登録されたDevice IDから自動生成する。
 
 ## 事例の分類とタグ
 
