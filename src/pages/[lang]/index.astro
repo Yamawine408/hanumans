@@ -114,6 +114,11 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
         <h1>{copy.title}</h1>
         <p class="hero-copy">{copy.intro}</p>
         <a class="primary-cta" href={baseUrl + lang + '/cases/'}>{copy.exploreCases}<span aria-hidden="true">→</span></a>
+        <nav class="hero-beginner" aria-label={copy.startHere}>
+          <span>{copy.startHere}</span>
+          <a href={baseUrl + 'home-assistant/'}>{copy.beginnerWhat}<span aria-hidden="true">↗</span></a>
+          <a href={baseUrl + 'getting-started/'}>{copy.beginnerStart}<span aria-hidden="true">↗</span></a>
+        </nav>
       </div>
       <div class="hero-orbit orbit-one" aria-hidden="true"></div>
       <div class="hero-orbit orbit-two" aria-hidden="true"></div>
@@ -181,11 +186,6 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
       </div>
     </section>
 
-    <section class="beginner-section section-wrap">
-      <div><p class="eyebrow">{copy.startHere}</p><h2>{copy.beginnerWhat}</h2></div>
-      <a class="beginner-link" href={baseUrl + 'home-assistant/'}>{copy.beginnerWhat}<span aria-hidden="true">↗</span></a>
-      <a class="beginner-link" href={baseUrl + 'getting-started/'}>{copy.beginnerStart}<span aria-hidden="true">↗</span></a>
-    </section>
   </div>
 </BaseLayout>
 
@@ -204,6 +204,11 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
 .primary-cta{display:inline-flex;align-items:center;gap:1.6rem;padding:.85rem 1.15rem;border-radius:999px;background:#f5fbf7;color:#17483d;text-decoration:none;font-weight:750;transition:transform .18s ease,background .18s ease}
 .primary-cta:hover{transform:translateY(-2px);background:#dff1e7}
 .primary-cta span{font-size:1.2rem}
+.hero-beginner{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1.1rem;margin-top:1.5rem;color:#c4e0d2;font-size:.82rem}
+.hero-beginner>span{width:100%;color:#a9cdbb;font-size:.7rem;font-weight:750;letter-spacing:.1em}
+.hero-beginner a{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .8rem;border:1px solid rgba(217,239,227,.28);border-radius:999px;color:#f5fbf7;text-decoration:none;transition:background .18s ease,border-color .18s ease}
+.hero-beginner a:hover{background:rgba(245,251,247,.12);border-color:rgba(217,239,227,.6)}
+.hero-beginner a span{color:#a9d4bd}
 .hero-orbit{position:absolute;z-index:0;border:1px solid rgba(217,239,227,.18);border-radius:50%;pointer-events:none}
 .orbit-one{width:520px;height:520px;right:5%;top:-100px}
 .orbit-two{width:390px;height:390px;right:10%;top:-35px}
@@ -245,11 +250,6 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
 .technology-card h3{margin:0 0 .35rem;font-size:1.1rem}
 .technology-card p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.6}
 .technology-arrow{align-self:start;color:var(--muted)}
-.beginner-section{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;gap:1rem;padding-block:2.5rem 3.5rem}
-.beginner-section .eyebrow{margin-bottom:.5rem}
-.beginner-section h2{font-size:1.15rem}
-.beginner-link{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border,rgba(34,61,53,.15));color:inherit;text-decoration:none;font-size:.92rem;font-weight:650}
-.beginner-link:hover{color:#43856d}
 @media(max-width:760px){
   .home-page .section-wrap{width:min(100% - 2rem,600px)}
   .home-hero{min-height:420px;padding:1.35rem 1.25rem}
@@ -261,7 +261,6 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
   .browse-panel-heading{min-height:unset;margin-bottom:1rem}
   .latest-grid{grid-template-columns:1fr}
   .latest-card{min-height:unset}
-  .beginner-section{grid-template-columns:1fr;gap:.25rem}
 }
 @media(prefers-reduced-motion:reduce){.home-page *{transition:none!important}}
 </style>
