@@ -71,7 +71,17 @@ collections:
         i18n: true
         fields:
           - { label: "Description", name: "description", widget: "text", i18n: true }
-          - { label: "Device", name: "device_id", widget: "relation", collection: "devices", search_fields: ["name", "device_id"], value_field: "device_id", display_fields: ["name"], i18n: true }
+          - label: "Device"
+            name: "device_id"
+            widget: "relation"
+            collection: "devices"
+            search_fields: ["name", "device_id"]
+            value_field: "device_id"
+            display_fields: ["name"]
+            filters:
+              - field: type
+                values: ["actuator"]
+            i18n: true
       - label: "Examples / References"
         name: "examples"
         widget: "list"
