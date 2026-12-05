@@ -61,13 +61,9 @@ collections:
         name: "context"
         widget: "list"
         required: false
-        field:
-          label: "Context item"
-          name: "context_item"
-          widget: "object"
-          fields:
-            - { label: "Description", name: "description", widget: "text" }
-            - { label: "Device", name: "device_id", widget: "relation", collection: "devices", search_fields: ["name", "device_id"], value_field: "device_id", display_fields: ["name"], required: false }
+        fields:
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Device", name: "device_id", widget: "relation", collection: "devices", search_fields: ["name", "device_id"], value_field: "device_id", display_fields: ["name"], required: false }
       - label: "Action"
         name: "action"
         widget: "object"
@@ -86,13 +82,166 @@ collections:
       - label: "Examples / References"
         name: "examples"
         widget: "list"
+        fields:
+          - { label: "Label", name: "label", widget: "string" }
+          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?
+      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: devices
+    label: "Devices"
+    folder: content/devices
+    create: true
+    filter:
+      field: isTemplate
+      value: false
+    # Store each language as an independent file:
+    # content/devices/<language>/<slug>.md
+    slug: "{{language}}/{{slug}}"
+    fields:
+      - label: "Device ID"
+        name: device_id
+        widget: string
+        hint: "UUID shared by translations of the same device."
+        pattern: ['^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', 'Enter a valid UUID. Reuse the same UUID for translations.']
+      - label: "Language"
+        name: language
+        widget: select
+        default: ja
+        options:
+          - { label: "日本語", value: "ja" }
+          - { label: "English", value: "en" }
+      - { label: "Name", name: "name", widget: "string" }
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        options:
+          - { label: "Sensor", value: "sensor" }
+          - { label: "Actuator", value: "actuator" }
+          - { label: "Integration (HACS/Marketplace)", value: "integration" }
+          - { label: "App (Add-on)", value: "app" }
+      - { label: "Description", name: "description", widget: "text" }
+      - label: "References"
+        name: "references"
+        widget: "list"
+        fields:
+          - { label: "Label", name: "label", widget: "string" }
+          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?
+      - label: "Related devices"
+        name: "related_device_ids"
+        widget: "relation"
+        collection: "devices"
+        search_fields: ["name", "device_id"]
+        value_field: "device_id"
+        display_fields: ["name"]
+        multiple: true
+        required: false
+      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+        default: |
+          ## Overview
+          Describe the purpose of this device type and when it is useful.
+
+          ## Home Assistant usage
+          Explain how to use it in Home Assistant.
+
+          ## Variations and considerations
+          Describe alternatives or limitations.
+, 'Please enter a URL starting with http:// or https://'] }
+      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: devices
+    label: "Devices"
+    folder: content/devices
+    create: true
+    filter:
+      field: isTemplate
+      value: false
+    # Store each language as an independent file:
+    # content/devices/<language>/<slug>.md
+    slug: "{{language}}/{{slug}}"
+    fields:
+      - label: "Device ID"
+        name: device_id
+        widget: string
+        hint: "UUID shared by translations of the same device."
+        pattern: ['^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', 'Enter a valid UUID. Reuse the same UUID for translations.']
+      - label: "Language"
+        name: language
+        widget: select
+        default: ja
+        options:
+          - { label: "日本語", value: "ja" }
+          - { label: "English", value: "en" }
+      - { label: "Name", name: "name", widget: "string" }
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        options:
+          - { label: "Sensor", value: "sensor" }
+          - { label: "Actuator", value: "actuator" }
+          - { label: "Integration (HACS/Marketplace)", value: "integration" }
+          - { label: "App (Add-on)", value: "app" }
+      - { label: "Description", name: "description", widget: "text" }
+      - label: "References"
+        name: "references"
+        widget: "list"
         field:
-          label: "Example"
-          name: "example"
+          label: "Reference"
+          name: "reference"
           widget: "object"
           fields:
             - { label: "Label", name: "label", widget: "string" }
             - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'] }
+      - label: "Related devices"
+        name: "related_device_ids"
+        widget: "relation"
+        collection: "devices"
+        search_fields: ["name", "device_id"]
+        value_field: "device_id"
+        display_fields: ["name"]
+        multiple: true
+        required: false
+      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+        default: |
+          ## Overview
+          Describe the purpose of this device type and when it is useful.
+
+          ## Home Assistant usage
+          Explain how to use it in Home Assistant.
+
+          ## Variations and considerations
+          Describe alternatives or limitations.
+, 'Please enter a URL starting with http:// or https://'] }
+      - label: "Related devices"
+        name: "related_device_ids"
+        widget: "relation"
+        collection: "devices"
+        search_fields: ["name", "device_id"]
+        value_field: "device_id"
+        display_fields: ["name"]
+        multiple: true
+        required: false
+      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+        default: |
+          ## Overview
+          Describe the purpose of this device type and when it is useful.
+
+          ## Home Assistant usage
+          Explain how to use it in Home Assistant.
+
+          ## Variations and considerations
+          Describe alternatives or limitations.
+, 'Please enter a URL starting with http:// or https://'] }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
       - { label: "Body", name: "body", widget: "markdown" }
 
