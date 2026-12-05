@@ -2,7 +2,10 @@
   "name": "ha-use-cases",
   "type": "module",
   "scripts": {
+    "generate:cms": "node scripts/generate-cms-config.mjs",
+    "predev": "npm run generate:cms",
     "dev": "astro dev",
+    "prebuild": "npm run generate:cms",
     "build": "astro build",
     "preview": "astro preview"
   },
