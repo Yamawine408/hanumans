@@ -18,9 +18,6 @@ const copy = isJa ? {
   startHere: 'Home Assistantが初めての方へ',
   beginnerWhat: 'Home Assistantとは？',
   beginnerStart: '始め方ガイド',
-  featuredEyebrow: 'FEATURED USE CASE',
-  featuredTitle: 'まずは、こんなことから。',
-  featuredLead: '身近な自動化の事例から、Home Assistantでできることを見つけてみましょう。',
   trigger: 'Trigger',
   context: 'Context',
   action: 'Action',
@@ -45,7 +42,6 @@ const copy = isJa ? {
   noItems: '事例が追加されると、ここから探せるようになります。',
   language: 'English',
   caseCount: '件の事例',
-  viewCase: '事例を読む',
   more: 'もっと見る'
 } : {
   title: 'Make your home smarter\nwith Home Assistant.',
@@ -54,9 +50,6 @@ const copy = isJa ? {
   startHere: 'New to Home Assistant?',
   beginnerWhat: 'What is Home Assistant?',
   beginnerStart: 'Getting started',
-  featuredEyebrow: 'FEATURED USE CASE',
-  featuredTitle: 'A little automation goes a long way.',
-  featuredLead: 'Start with a practical example and discover what Home Assistant can do.',
   trigger: 'Trigger',
   context: 'Context',
   action: 'Action',
@@ -81,7 +74,6 @@ const copy = isJa ? {
   noItems: 'As use cases are added, you will be able to explore them here.',
   language: '日本語',
   caseCount: ' use cases',
-  viewCase: 'Read case',
   more: 'Explore'
 };
 
@@ -95,8 +87,7 @@ const cases = caseIds
   .filter(Boolean)
   .sort((a, b) => new Date(b.data.updated_at ?? b.data.created_at ?? 0).getTime() - new Date(a.data.updated_at ?? a.data.created_at ?? 0).getTime());
 
-const featuredCase = cases[0];
-const latestCases = cases.slice(1, 4);
+const latestCases = cases.slice(0, 3);
 const discoveryItems = (field) => {
   const seen = new Set();
   return cases.flatMap((entry) => {
@@ -130,35 +121,7 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
       <div class="hero-note" aria-hidden="true"><span>TRIGGER</span><i>→</i><span>CONTEXT</span><i>→</i><span>ACTION</span></div>
     </section>
 
-    {featuredCase ? (
-      <section class="featured-section section-wrap">
-        <div class="section-heading">
-          <div><p class="eyebrow">{copy.featuredEyebrow}</p><h2>{copy.featuredTitle}</h2><p class="section-intro">{copy.featuredLead}</p></div>
-          <a class="text-link" href={baseUrl + lang + '/cases/'}>{copy.allCases}<span aria-hidden="true">↗</span></a>
-        </div>
-        <a class="featured-card" href={caseUrl(featuredCase.data.case_id)}>
-          <div class="featured-card-main">
-            <div class="featured-tags">
-              {featuredCase.data.categories.map((id) => <span>{categoryLabel(id)}</span>)}
-              <span class="featured-tag-muted">{copy.viewCase} ↗</span>
-            </div>
-            <h3>{featuredCase.data.title}</h3>
-            <div class="automation-flow">
-              <div><span>{copy.trigger}</span><strong>{featuredCase.data.trigger.description}</strong></div>
-              <i aria-hidden="true">→</i>
-              <div><span>{copy.context}</span><strong>{featuredCase.data.context.map((item) => item.description).join(' / ') || '—'}</strong></div>
-              <i aria-hidden="true">→</i>
-              <div><span>{copy.action}</span><strong>{featuredCase.data.action.description}</strong></div>
-            </div>
-          </div>
-          <div class="featured-card-side"><span class="side-mark" aria-hidden="true">↗</span><span>{copy.viewCase}</span></div>
-        </a>
-      </section>
-    ) : (
-      <section class="featured-section section-wrap empty-cases">
-        <p class="eyebrow">USE CASES</p><h2>{copy.featuredTitle}</h2><p>{copy.noCases}</p>
-      </section>
-    )}
+
 
     <section class="browse-section section-wrap">
       <div class="section-heading">
@@ -184,12 +147,12 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
       </div>
     </section>
 
-    {latestCases.length > 0 && (
-      <section class="latest-section section-wrap">
-        <div class="section-heading">
-          <div><p class="eyebrow">{copy.latestEyebrow}</p><h2>{copy.latestTitle}</h2></div>
-          <a class="text-link" href={baseUrl + lang + '/cases/'}>{copy.allCases}<span aria-hidden="true">↗</span></a>
-        </div>
+    <section class="latest-section section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">{copy.latestEyebrow}</p><h2>{copy.latestTitle}</h2></div>
+        <a class="text-link" href={baseUrl + lang + '/cases/'}>{copy.allCases}<span aria-hidden="true">↗</span></a>
+      </div>
+      {latestCases.length > 0 ? (
         <div class="latest-grid">
           {latestCases.map((entry) => <a class="latest-card" href={caseUrl(entry.data.case_id)}>
             <div class="latest-card-top"><span>{entry.data.categories.map(categoryLabel).join(' · ')}</span><span aria-hidden="true">↗</span></div>
@@ -197,8 +160,10 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
             <p>{entry.data.trigger.description} <span aria-hidden="true">→</span> {entry.data.action.description}</p>
           </a>)}
         </div>
-      </section>
-    )}
+      ) : (
+        <p class="empty-note">{copy.noCases}</p>
+      )}
+    </section>
 
     <section class="technology-section">
       <div class="section-wrap">
@@ -245,27 +210,12 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
 .orbit-three{width:250px;height:250px;right:16%;top:35px;background:radial-gradient(circle at 35% 30%,rgba(185,226,203,.2),rgba(185,226,203,.02) 68%,transparent 70%)}
 .hero-note{position:absolute;z-index:1;right:max(1.5rem,calc((100vw - 1120px)/2));bottom:2.1rem;display:flex;align-items:center;gap:.65rem;color:#c4e0d2;font-size:.65rem;font-weight:750;letter-spacing:.13em}
 .hero-note i{font-style:normal;color:#83bda2}
-.featured-section{padding-block:4rem 3.25rem}
 .section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:1.35rem}
 .eyebrow{margin:0 0 .65rem;color:#43856d}
 .section-heading h2,.beginner-section h2{margin:0;color:var(--text, #182522);font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.25;letter-spacing:-.025em}
 .section-intro{max-width:680px;margin:.65rem 0 0;color:var(--muted);line-height:1.7}
 .text-link{display:inline-flex;align-items:center;gap:.65rem;flex:none;color:var(--text,inherit);font-size:.9rem;font-weight:700;text-decoration:none}
 .text-link:hover{text-decoration:underline;text-underline-offset:4px}
-.featured-card{display:grid;grid-template-columns:1fr 145px;min-height:230px;overflow:hidden;border:1px solid var(--border,rgba(34,61,53,.16));border-radius:22px;background:var(--card,rgba(128,128,128,.035));color:inherit;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
-.featured-card:hover{transform:translateY(-3px);border-color:#65a88a}
-.featured-card-main{padding:1.8rem 2rem}
-.featured-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
-.featured-tags span{padding:.25rem .65rem;border:1px solid var(--border,rgba(34,61,53,.18));border-radius:999px;color:var(--muted);font-size:.75rem}
-.featured-tags .featured-tag-muted{border:0;padding-left:.2rem}
-.featured-card h3{max-width:720px;margin:0 0 1.45rem;font-size:clamp(1.35rem,2.8vw,2rem);line-height:1.35}
-.automation-flow{display:flex;align-items:center;gap:1rem}
-.automation-flow>div{display:flex;flex-direction:column;gap:.3rem;min-width:0}
-.automation-flow>div span{color:var(--muted);font-size:.68rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
-.automation-flow>div strong{font-size:.95rem;font-weight:650;line-height:1.5}
-.automation-flow>i{color:#43856d;font-style:normal;font-size:1.25rem}
-.featured-card-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;background:rgba(67,133,109,.09);color:#36785e;font-size:.85rem;font-weight:700}
-.side-mark{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:rgba(67,133,109,.13);font-size:1.55rem}
 .browse-section{padding-block:1rem 4rem}
 .browse-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .browse-panel{padding:1.5rem;border:1px solid var(--border,rgba(34,61,53,.15));border-radius:20px;background:var(--card,rgba(128,128,128,.025))}
@@ -300,7 +250,6 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
 .beginner-section h2{font-size:1.15rem}
 .beginner-link{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border,rgba(34,61,53,.15));color:inherit;text-decoration:none;font-size:.92rem;font-weight:650}
 .beginner-link:hover{color:#43856d}
-.empty-cases{padding-block:3rem}
 @media(max-width:760px){
   .home-page .section-wrap{width:min(100% - 2rem,600px)}
   .home-hero{min-height:420px;padding:1.35rem 1.25rem}
@@ -308,12 +257,6 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
   .hero-note{right:1.25rem;bottom:1.4rem;font-size:.58rem}
   .orbit-one{right:-270px}.orbit-two{right:-210px}.orbit-three{right:-140px}
   .section-heading{align-items:flex-start;flex-direction:column;gap:.9rem}
-  .featured-card{grid-template-columns:1fr}
-  .featured-card-main{padding:1.4rem}
-  .featured-card-side{flex-direction:row;justify-content:flex-start;padding:.8rem 1.4rem}
-  .side-mark{width:34px;height:34px;font-size:1.1rem}
-  .automation-flow{align-items:flex-start;flex-direction:column;gap:.55rem}
-  .automation-flow>i{transform:rotate(90deg);margin-left:.4rem}
   .browse-grid,.technology-grid{grid-template-columns:1fr}
   .browse-panel-heading{min-height:unset;margin-bottom:1rem}
   .latest-grid{grid-template-columns:1fr}
