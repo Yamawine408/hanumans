@@ -51,7 +51,7 @@ __CATEGORY_OPTIONS__
               - field: language
                 values: [__LANG__]
               - field: type
-                values: [sensor]
+                values: [sensor, integration]
       - label: Context
         name: context
         widget: list
@@ -85,7 +85,7 @@ __CATEGORY_OPTIONS__
               - field: language
                 values: [__LANG__]
               - field: type
-                values: [actuator]
+                values: [actuator, integration]
       - label: Examples / References
         name: examples
         widget: list
