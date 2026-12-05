@@ -105,7 +105,7 @@ __CATEGORY_OPTIONS__
       value: false
     slug: "{{device_id}}"
     fields:
-      - { label: Device ID, name: device_id, widget: string, hint: 'Reuse this UUID for translations.' }
+      - { label: Device ID, name: device_id, widget: uuid, hint: 'Reuse this UUID for translations.' }
       - label: Language
         name: language
         widget: select
