@@ -5,8 +5,8 @@ import caseCategoryData from '../../../data/case-categories.json';
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const lang = Astro.params.lang;
 const copy = {
-  ja: { back: '← 事例一覧へ戻る', switch: 'English', devices: 'Devices（デバイス）', fallbackNotice: '英語版はまだありません。現在、日本語版を表示しています。', examples: 'Examples / References', trigger: 'Trigger（きっかけ）', context: 'Context（考慮する状況）', action: 'Action（動作）', pageInfo: 'ページ情報', created: '作成者', createdAt: '作成日時', updated: '更新者', updatedAt: '更新日時' },
-  en: { back: '← Back to cases', switch: '日本語', devices: 'Devices', fallbackNotice: 'The English version is not available yet. This page is currently displayed in Japanese.', examples: 'Examples / References', trigger: 'Trigger', context: 'Context', action: 'Action', pageInfo: 'Page information', created: 'Created by', createdAt: 'Created at', updated: 'Updated by', updatedAt: 'Updated at' },
+  ja: { back: '← 事例一覧へ戻る', switch: 'English', devices: 'Devices（デバイス）', fallbackNotice: '英語版はまだありません。現在、日本語版を表示しています。', examples: 'Examples / References', trigger: 'Trigger（きっかけ）', context: 'Context（考慮する状況）', action: 'Action（アクション）', pairedTrigger: 'Paired Trigger（対となるTrigger）', pairedContext: 'Paired Context（対となるContext）', pairedAction: 'Paired Action（対となるアクション）', pageInfo: 'ページ情報', created: '作成者', createdAt: '作成日時', updated: '更新者', updatedAt: '更新日時' },
+  en: { back: '← Back to cases', switch: '日本語', devices: 'Devices', fallbackNotice: 'The English version is not available yet. This page is currently displayed in Japanese.', examples: 'Examples / References', trigger: 'Trigger', context: 'Context', action: 'Action', pairedTrigger: 'Paired Trigger', pairedContext: 'Paired Context', pairedAction: 'Paired Action', pageInfo: 'Page information', created: 'Created by', createdAt: 'Created at', updated: 'Updated by', updatedAt: 'Updated at' },
 };
 const caseCategoryLabel = (id) => caseCategoryData.categories.find((item) => item.id === id)?.name?.[lang] ?? id;
 export async function getStaticPaths() {
@@ -26,7 +26,18 @@ const allDevices = await getCollection('devices', ({ data }) => !data.isTemplate
 const devicesFor = (ids) => (ids ?? []).map((id) => allDevices.find((d) => d.data.device_id === id && d.data.language === lang) ?? allDevices.find((d) => d.data.device_id === id)).filter(Boolean);
 const triggerDevices = devicesFor(entry.data.trigger.device_id ? [entry.data.trigger.device_id] : []);
 const actionDevices = devicesFor(entry.data.action.device_id ? [entry.data.action.device_id] : []);
+const pairedTriggerDevices = devicesFor(entry.data.paired_trigger?.device_id ? [entry.data.paired_trigger.device_id] : []);
+const pairedActionDevices = devicesFor(entry.data.paired_action?.device_id ? [entry.data.paired_action.device_id] : []);
 const contextReferences = (entry.data.context ?? []).map((item) => {
+  const referenceIds = item.device_id ? [item.device_id] : [];
+  const referencedDevices = referenceIds.map((referenceId) => ({
+    referenceId,
+    device: allDevices.find((d) => d.data.device_id === referenceId && d.data.language === lang)
+      ?? allDevices.find((d) => d.data.device_id === referenceId),
+  }));
+  return { ...item, referencedDevices };
+});
+const pairedContextReferences = (entry.data.paired_context ?? []).map((item) => {
   const referenceIds = item.device_id ? [item.device_id] : [];
   const referencedDevices = referenceIds.map((referenceId) => ({
     referenceId,
@@ -54,6 +65,9 @@ const contextReferences = (entry.data.context ?? []).map((item) => {
   <section class="action"><h2>{labels.action}</h2><p>{entry.data.action.description}</p>
     {actionDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{actionDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}
   </section>
+  {entry.data.paired_trigger && <section class="trigger"><h2>{labels.pairedTrigger}</h2><p>{entry.data.paired_trigger.description}</p>{pairedTriggerDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{pairedTriggerDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}</section>}
+  {pairedContextReferences.length > 0 && <section class="context"><h2>{labels.pairedContext}</h2>{pairedContextReferences.map((item) => <div class="context-item"><p>{item.description}</p>{item.referencedDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{item.referencedDevices.map(({referenceId, device}) => <li>{device ? <a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a> : referenceId}</li>)}</ul></div>}</div>)}</section>}
+  {entry.data.paired_action && <section class="action"><h2>{labels.pairedAction}</h2><p>{entry.data.paired_action.description}</p>{pairedActionDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{pairedActionDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}</section>}
   <div class="content"><Content /></div>
   {(entry.data.created_by || entry.data.created_at || entry.data.updated_by || entry.data.updated_at) && <section class="page-info"><h2>{labels.pageInfo}</h2>
     {entry.data.created_by && <p>{labels.created}: <a href={"https://github.com/" + entry.data.created_by}>@{entry.data.created_by}</a></p>}
@@ -64,4 +78,3 @@ const contextReferences = (entry.data.context ?? []).map((item) => {
   {entry.data.examples.length > 0 && <section><h2>{labels.examples}</h2><ul>{entry.data.examples.map((r) => <li><a href={r.url} target="_blank" rel="noreferrer">{r.label} ↗</a>{r.updated_at && <span> · {r.updated_at}</span>}{r.author && <span> · GitHub: {r.author}</span>}</li>)}</ul></section>}
 </article>
 </BaseLayout>
-

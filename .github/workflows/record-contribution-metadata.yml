@@ -8,6 +8,7 @@ on:
       - 'content/cases/en/**/*.md'
       - 'content/devices/ja/**/*.md'
       - 'content/devices/en/**/*.md'
+      - '.github/workflows/record-contribution-metadata.yml'
 
 permissions:
   contents: write
@@ -59,11 +60,11 @@ jobs:
 
           def parse_document(raw, path):
               # Accept Unix/Windows line endings and an optional UTF-8 BOM.
-              raw = raw.lstrip('\\ufeff')
-              opening = re.match(r'^---[ \\t]*\\r?\\n', raw)
+              raw = raw.lstrip('\ufeff')
+              opening = re.match(r'^---[ \t]*\r?\n', raw)
               if not opening:
                   raise ValueError(f'{path}: Missing YAML front matter')
-              closing = re.search(r'(?m)^---[ \\t]*\\r?$', raw[opening.end():])
+              closing = re.search(r'(?m)^---[ \t]*\r?$', raw[opening.end():])
               if not closing:
                   raise ValueError(f'{path}: Unterminated YAML front matter')
               front_end = opening.end() + closing.start()

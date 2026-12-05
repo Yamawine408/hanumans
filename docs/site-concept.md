@@ -40,6 +40,28 @@ Home Assistantで実現できること、工夫したこと、発見したこと
 - CaseのTrigger、Context（各条件）、Actionは、必要に応じて共通のDevice IDを1つ参照する。デバイスに該当しないHA組み込み機能などは未指定でよい。
 - Deviceページの関連Casesは、CaseのTrigger・Context・Actionに登録されたDevice IDから自動生成する。
 
+## 事例（Case）のデータモデル
+
+各事例は基本の3要素と、必要に応じて追加する対となる3要素で構成する。
+
+1. **Trigger** — 事例を開始するきっかけ（必須）
+2. **Context** — 判断に使う状況・情報（項目自体は必須。内容は0件以上）
+3. **Action** — 実行する操作（必須）
+4. **Paired Trigger** — 対となるTrigger（任意）
+5. **Paired Context** — 対となるContext（任意）
+6. **Paired Action** — 対となるAction（任意）
+
+Paired Triggerを設定する場合はPaired Actionも必須とする。Paired Contextは単独で設定できる。Paired ActionもPaired Triggerなしで設定できる。ペアは単純な反対動作に限らず、一つの事例内で関連するきっかけ・状況・操作を表す。
+
+例：人を検知したらライトを点ける（Trigger / Action）、人がいなくなったらライトを消す（Paired Trigger / Paired Action）。
+
+### Case IDと翻訳
+
+- Case IDはUUID v4を使用し、連番IDは使用しない。
+- 同一事例の日本語版・英語版は同じCase IDを共有する。
+- Case IDは作成時に一度だけ生成し、編集や翻訳追加で変更・再生成しない。
+- Markdownファイル名はCase IDと一致させる。
+
 ## 事例の分類とタグ
 
 事例では、従来の単一カテゴリに代えて、以下の分類を検討する。

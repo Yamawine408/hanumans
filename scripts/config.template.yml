@@ -20,7 +20,7 @@ collections:
       value: false
     slug: "{{case_id}}"
     fields:
-      - { label: Case ID, name: case_id, widget: uuid, hint: 'Reuse this UUID for translations.' }
+      - { label: Case ID, name: case_id, widget: uuid, hint: 'Reuse this UUID for translations. Never generate a new UUID when editing or translating.' }
       - label: Language
         name: language
         widget: select
@@ -72,6 +72,59 @@ __CATEGORY_OPTIONS__
       - label: Action
         name: action
         widget: object
+        fields:
+          - { label: Description, name: description, widget: text }
+          - label: Actuator device
+            name: device_id
+            widget: relation
+            collection: devices
+            search_fields: [name, device_id]
+            value_field: device_id
+            display_fields: [name]
+            filters:
+              - field: language
+                values: [__LANG__]
+              - field: type
+                values: [actuator, integration]
+      - label: Paired Trigger
+        name: paired_trigger
+        widget: object
+        required: false
+        fields:
+          - { label: Description, name: description, widget: text }
+          - label: Sensor device
+            name: device_id
+            widget: relation
+            collection: devices
+            search_fields: [name, device_id]
+            value_field: device_id
+            display_fields: [name]
+            filters:
+              - field: language
+                values: [__LANG__]
+              - field: type
+                values: [sensor, integration]
+      - label: Paired Context
+        name: paired_context
+        widget: list
+        required: false
+        fields:
+          - { label: Description, name: description, widget: text }
+          - label: Device
+            name: device_id
+            widget: relation
+            collection: devices
+            search_fields: [name, device_id]
+            value_field: device_id
+            display_fields: [name]
+            required: false
+            filters:
+              - field: language
+                values: [__LANG__]
+      - label: Paired Action
+        name: paired_action
+        widget: object
+        required: false
         fields:
           - { label: Description, name: description, widget: text }
           - label: Actuator device

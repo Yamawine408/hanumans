@@ -1,31 +1,25 @@
-name: Validate Posts
-
+name: Validate Cases
 on:
   push:
     branches: [main]
     paths:
-      - 'src/data/posts/**'
+      - 'content/cases/**'
+      - 'src/content.config.ts'
       - 'docs/schema/post.schema.json'
+      - 'scripts/config.template.yml'
       - '.github/workflows/validate-posts.yml'
   workflow_dispatch:
-
 jobs:
   validate:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Validate posts against schema
-        run: |
-          for file in src/data/posts/*.json; do
-            echo "Validating $file"
-            npx --yes -p ajv-cli@5 -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats -s docs/schema/post.schema.json -d "$file"
-          done
-          
+      - name: Install dependencies
+        run: npm install
+      - name: Generate CMS configuration and validate Astro content
+        run: npm run build

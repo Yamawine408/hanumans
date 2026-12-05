@@ -1,149 +1,30 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "HAnumans Post",
-  "description": "Schema for a HAnumans use-case post",
+  "title": "HAnumans Case",
+  "description": "Case front matter. Immutable UUID v4 is shared by all translations and never regenerated.",
   "type": "object",
   "additionalProperties": false,
-
   "properties": {
-    "id": {
-      "type": "integer",
-      "minimum": 1,
-      "description": "Automatically assigned immutable post ID"
-    },
-    "title": {
-      "type": "string",
-      "minLength": 1
-    },
-
-    "status": {
-      "type": "string",
-      "enum": ["published", "archived", "deleted"],
-      "default": "published"
-    },
-    "status_reason": {
-      "type": ["string", "null"],
-      "description": "Reason for status change, for administrative use",
-      "default": null
-    },
-    "status_changed_at": {
-      "type": ["string", "null"],
-      "format": "date-time",
-      "default": null
-    },
-    "status_changed_by": {
-      "type": ["string", "null"],
-      "description": "User who changed the status",
-      "default": null
-    },
-
-    "trigger": {
-      "$ref": "#/$defs/triggerAction"
-    },
-
-    "context": {
-      "type": "array",
-      "description": "Contextual information considered by the use case. Each item may optionally reference one Device, including an Integration or App. This is a HAnumans concept, not Home Assistant automation condition syntax.",
-      "default": [],
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "description": {
-            "type": "string",
-            "minLength": 1,
-            "description": "Contextual factor, such as ambient brightness, time, sun elevation, occupancy, or weather"
-          },
-          "device_id": {
-            "type": "string",
-            "minLength": 1,
-            "description": "ID of the Device that provides this context"
-          }
-        },
-        "required": ["description"]
-      }
-    },
-
-    "action": {
-      "$ref": "#/$defs/triggerAction"
-    },
-
-    "tags": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "uniqueItems": true,
-      "default": []
-    },
-
-    "examples": {
-      "type": "array",
-      "default": [],
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "label": {
-            "type": "string"
-          },
-          "url": {
-            "type": "string",
-            "format": "uri"
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "author": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "github_id": {
-                "type": "integer"
-              },
-              "login": {
-                "type": "string"
-              },
-              "name": {
-                "type": ["string", "null"]
-              },
-              "profile_url": {
-                "type": "string",
-                "format": "uri"
-              }
-            },
-            "required": ["github_id", "login", "profile_url"]
-          }
-        },
-        "required": ["label", "url"]
-      }
-    }
+    "case_id": { "type": "string", "format": "uuid", "description": "Immutable UUID v4 shared by all language versions." },
+    "language": { "type": "string", "enum": ["ja", "en"] },
+    "title": { "type": "string", "minLength": 1 },
+    "categories": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "default": [] },
+    "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "default": [] },
+    "trigger": { "$ref": "#/$defs/triggerAction" },
+    "context": { "type": "array", "items": { "$ref": "#/$defs/contextItem" }, "default": [] },
+    "action": { "$ref": "#/$defs/triggerAction" },
+    "paired_trigger": { "$ref": "#/$defs/triggerAction" },
+    "paired_context": { "type": "array", "items": { "$ref": "#/$defs/contextItem" }, "default": [] },
+    "paired_action": { "$ref": "#/$defs/triggerAction" },
+    "created_by": { "type": "string" }, "created_at": { "type": "string", "format": "date-time" },
+    "updated_by": { "type": "string" }, "updated_at": { "type": "string", "format": "date-time" },
+    "examples": { "type": "array", "default": [], "items": { "type": "object", "additionalProperties": false, "properties": { "label": { "type": "string" }, "url": { "type": "string", "format": "uri" }, "updated_at": { "type": "string", "format": "date-time" }, "author": { "type": "string" } }, "required": ["label", "url"] } },
+    "isTemplate": { "type": "boolean", "default": false }
   },
-
   "$defs": {
-    "triggerAction": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "description": {
-          "type": "string",
-          "minLength": 1
-        },
-        "device_id": {
-          "type": "string",
-          "minLength": 1,
-          "description": "ID of the Device associated with this Trigger or Action"
-        }
-      },
-      "required": ["description"]
-    }
+    "triggerAction": { "type": "object", "additionalProperties": false, "properties": { "description": { "type": "string", "minLength": 1 }, "device_id": { "type": "string", "minLength": 1 } }, "required": ["description"] },
+    "contextItem": { "type": "object", "additionalProperties": false, "properties": { "description": { "type": "string", "minLength": 1 }, "device_id": { "type": "string", "minLength": 1 } }, "required": ["description"] }
   },
-
-  "required": [
-    "id",
-    "title",
-    "trigger",
-    "action"
-  ]
+  "required": ["case_id", "language", "title", "trigger", "action"],
+  "allOf": [{ "if": { "required": ["paired_trigger"] }, "then": { "required": ["paired_action"] } }]
 }
