@@ -58,7 +58,8 @@
       var entry = this.props.entry;
       var title = value(entry, ['title']) || '';
       var categories = array(value(entry, ['categories']));
-      var triggerDescription = value(entry, ['trigger', 'description']) || '';\n      var contextItems = array(value(entry, ['context']));
+      var triggerDescription = value(entry, ['trigger', 'description']) || '';
+      var contextItems = array(value(entry, ['context']));
       var triggerCategories = array(value(entry, ['trigger', 'categories']));
       var actionDescription = value(entry, ['action', 'description']) || '';
       var actionCategories = array(value(entry, ['action', 'categories']));
@@ -70,7 +71,10 @@
           h('p', {}, triggerDescription),
           triggerCategories.length ? list(triggerCategories, categoryName) : null
         )),
-        contextItems.length ? section('Context（コンテキスト）', list(contextItems, function (item) {\n          return item.description || '';\n        })) : null,\n        section('Action（動作）', h('div', {},
+        contextItems.length ? section('Context（コンテキスト）', list(contextItems, function (item) {
+          return item.description || '';
+        })) : null,
+        section('Action（動作）', h('div', {},
           h('p', {}, actionDescription),
           actionCategories.length ? list(actionCategories, categoryName) : null
         )),
