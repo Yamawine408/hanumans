@@ -1,0 +1,150 @@
+locale: __LANG__
+
+backend:
+  name: github
+  repo: Yamawine408/hanumans
+  branch: main
+  base_url: https://hanumans-oauth.yamawine408.workers.dev
+  auth_endpoint: auth
+
+media_folder: public/images/uploads
+public_folder: /hanumans/images/uploads
+
+collections:
+  - name: cases
+    label: Cases
+    folder: content/cases
+    create: true
+    filter:
+      field: isTemplate
+      value: false
+    slug: "{{language}}/{{slug}}"
+    fields:
+      - { label: Case ID, name: case_id, widget: string, hint: 'Reuse this UUID for translations.' }
+      - { label: Language, name: language, widget: hidden, default: __LANG__ }
+      - { label: Title, name: title, widget: string }
+      - label: Categories
+        name: categories
+        widget: select
+        multiple: true
+        options:
+__CATEGORY_OPTIONS__
+      - { label: Tags, name: tags, widget: list, default: [] }
+      - label: Trigger
+        name: trigger
+        widget: object
+        fields:
+          - { label: Description, name: description, widget: text }
+          - label: Sensor device
+            name: device_id
+            widget: relation
+            collection: devices
+            search_fields: [name, device_id]
+            value_field: device_id
+            display_fields: [name]
+            filters:
+              - field: language
+                values: [__LANG__]
+              - field: type
+                values: [sensor]
+      - label: Context
+        name: context
+        widget: list
+        required: false
+        fields:
+          - { label: Description, name: description, widget: text }
+          - label: Device
+            name: device_id
+            widget: relation
+            collection: devices
+            search_fields: [name, device_id]
+            value_field: device_id
+            display_fields: [name]
+            required: false
+            filters:
+              - field: language
+                values: [__LANG__]
+      - label: Action
+        name: action
+        widget: object
+        fields:
+          - { label: Description, name: description, widget: text }
+          - label: Actuator device
+            name: device_id
+            widget: relation
+            collection: devices
+            search_fields: [name, device_id]
+            value_field: device_id
+            display_fields: [name]
+            filters:
+              - field: language
+                values: [__LANG__]
+              - field: type
+                values: [actuator]
+      - label: Examples / References
+        name: examples
+        widget: list
+        required: false
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: URL, name: url, widget: string }
+      - { label: Template, name: isTemplate, widget: hidden, default: false }
+      - { label: Body, name: body, widget: markdown, required: false }
+
+  - name: devices
+    label: Devices
+    folder: content/devices
+    create: true
+    nested:
+      depth: 2
+      summary: "{{name}}"
+    filter:
+      field: isTemplate
+      value: false
+    slug: "{{language}}/{{slug}}"
+    fields:
+      - { label: Device ID, name: device_id, widget: string, hint: 'Reuse this UUID for translations.' }
+      - { label: Language, name: language, widget: hidden, default: __LANG__ }
+      - { label: Name, name: name, widget: string }
+      - label: Type
+        name: type
+        widget: select
+        options:
+          - { label: Sensor, value: sensor }
+          - { label: Actuator, value: actuator }
+          - { label: Integration, value: integration }
+          - { label: App, value: app }
+      - { label: Description, name: description, widget: text }
+      - label: References
+        name: references
+        widget: list
+        required: false
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: URL, name: url, widget: string }
+      - label: Related devices
+        name: related_device_ids
+        widget: relation
+        collection: devices
+        search_fields: [name, device_id]
+        value_field: device_id
+        display_fields: [name]
+        multiple: true
+        required: false
+        filters:
+          - field: language
+            values: [__LANG__]
+      - { label: Template, name: isTemplate, widget: hidden, default: false }
+      - label: Body
+        name: body
+        widget: markdown
+        required: false
+        default: |
+          ## Overview
+          Describe the purpose of this device type and when it is useful.
+
+          ## Home Assistant usage
+          Explain how to use it in Home Assistant.
+
+          ## Variations and considerations
+          Describe alternatives or limitations.
