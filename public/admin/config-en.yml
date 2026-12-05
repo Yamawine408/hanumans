@@ -12,295 +12,141 @@ public_folder: /hanumans/images/uploads
 
 collections:
   - name: cases
-    label: "Cases"
+    label: Cases
     folder: content/cases
     create: true
     filter:
       field: isTemplate
       value: false
-    # Store each language as an independent file:
-    # content/cases/<language>/<slug>.md
     slug: "{{language}}/{{slug}}"
     fields:
-      - label: "Case ID"
-        name: case_id
-        widget: string
-        hint: "UUID shared by translations of the same case."
-        pattern: ['^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', 'Enter a valid UUID. Reuse the same UUID for translations.']
-      - label: "Language"
+      - { label: Case ID, name: case_id, widget: string, hint: 'Reuse this UUID for translations.' }
+      - label: Language
         name: language
         widget: select
         default: ja
         options:
-          - { label: "日本語", value: "ja" }
-          - { label: "English", value: "en" }
-      - { label: "Title", name: "title", widget: "string" }
-      - label: "Categories"
-        name: "categories"
-        widget: "select"
+          - { label: 日本語, value: ja }
+          - { label: English, value: en }
+      - { label: Title, name: title, widget: string }
+      - label: Categories
+        name: categories
+        widget: select
         multiple: true
         options:
-          - { label: "Lighting", value: "lighting" }
-          - { label: "Sustainability", value: "sustainability" }
-          - { label: "Indoor", value: "indoor" }
-          - { label: "Outdoor", value: "outdoor" }
-          - { label: "Curtains / Blinds", value: "curtain_blind" }
-          - { label: "Doors", value: "door" }
-          - { label: "Garden", value: "garden" }
-          - { label: "Air conditioning", value: "air_conditioning" }
-          - { label: "Weather", value: "weather" }
-          - { label: "Disaster", value: "disaster" }
-      - { label: "Tags", name: "tags", widget: "list", default: [] }
-      - label: "Trigger"
-        name: "trigger"
-        widget: "object"
+          - { label: 照明 / Lighting, value: lighting }
+          - { label: 省資源 / Sustainability, value: sustainability }
+          - { label: 屋内 / Indoor, value: indoor }
+          - { label: 屋外 / Outdoor, value: outdoor }
+          - { label: カーテン／ブラインド / Curtains / Blinds, value: curtain_blind }
+          - { label: ドア / Doors, value: door }
+          - { label: ガーデン / Garden, value: garden }
+          - { label: 空調 / Air conditioning, value: air_conditioning }
+          - { label: 気象 / Weather, value: weather }
+          - { label: 災害 / Disaster, value: disaster }
+      - { label: Tags, name: tags, widget: list, default: [] }
+      - label: Trigger
+        name: trigger
+        widget: object
         fields:
-          - { label: "Description", name: "description", widget: "text" }
-          - { label: "Device", name: "device_id", widget: "relation", collection: "devices", search_fields: ["name", "device_id"], value_field: "device_id", display_fields: ["name"] }
-      - label: "Context"
-        name: "context"
-        widget: "list"
-        required: false
-        fields:
-          - { label: "Description", name: "description", widget: "text" }
-          - { label: "Device", name: "device_id", widget: "relation", collection: "devices", search_fields: ["name", "device_id"], value_field: "device_id", display_fields: ["name"], required: false }
-      - label: "Action"
-        name: "action"
-        widget: "object"
-        fields:
-          - { label: "Description", name: "description", widget: "text" }
-          - label: "Device"
-            name: "device_id"
-            widget: "relation"
-            collection: "devices"
-            search_fields: ["name", "device_id"]
-            value_field: "device_id"
-            display_fields: ["name"]
+          - { label: Description, name: description, widget: text }
+          - label: Sensor device
+            name: device_id
+            widget: relation
+            collection: devices
+            search_fields: [name, device_id]
+            value_field: device_id
+            display_fields: [name]
             filters:
               - field: type
-                values: ["actuator"]
-      - label: "Examples / References"
-        name: "examples"
-        widget: "list"
+                values: [sensor]
+      - label: Context
+        name: context
+        widget: list
+        required: false
         fields:
-          - { label: "Label", name: "label", widget: "string" }
-          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?
-      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
-      - { label: "Body", name: "body", widget: "markdown" }
-
-  - name: devices
-    label: "Devices"
-    folder: content/devices
-    create: true
-    filter:
-      field: isTemplate
-      value: false
-    # Store each language as an independent file:
-    # content/devices/<language>/<slug>.md
-    slug: "{{language}}/{{slug}}"
-    fields:
-      - label: "Device ID"
-        name: device_id
-        widget: string
-        hint: "UUID shared by translations of the same device."
-        pattern: ['^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', 'Enter a valid UUID. Reuse the same UUID for translations.']
-      - label: "Language"
-        name: language
-        widget: select
-        default: ja
-        options:
-          - { label: "日本語", value: "ja" }
-          - { label: "English", value: "en" }
-      - { label: "Name", name: "name", widget: "string" }
-      - label: "Type"
-        name: "type"
-        widget: "select"
-        options:
-          - { label: "Sensor", value: "sensor" }
-          - { label: "Actuator", value: "actuator" }
-          - { label: "Integration (HACS/Marketplace)", value: "integration" }
-          - { label: "App (Add-on)", value: "app" }
-      - { label: "Description", name: "description", widget: "text" }
-      - label: "References"
-        name: "references"
-        widget: "list"
+          - { label: Description, name: description, widget: text }
+          - label: Device
+            name: device_id
+            widget: relation
+            collection: devices
+            search_fields: [name, device_id]
+            value_field: device_id
+            display_fields: [name]
+            required: false
+      - label: Action
+        name: action
+        widget: object
         fields:
-          - { label: "Label", name: "label", widget: "string" }
-          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?
-      - label: "Related devices"
-        name: "related_device_ids"
-        widget: "relation"
-        collection: "devices"
-        search_fields: ["name", "device_id"]
-        value_field: "device_id"
-        display_fields: ["name"]
-        multiple: true
+          - { label: Description, name: description, widget: text }
+          - label: Actuator device
+            name: device_id
+            widget: relation
+            collection: devices
+            search_fields: [name, device_id]
+            value_field: device_id
+            display_fields: [name]
+            filters:
+              - field: type
+                values: [actuator]
+      - label: Examples / References
+        name: examples
+        widget: list
         required: false
-      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
-      - label: "Body"
-        name: "body"
-        widget: "markdown"
-        default: |
-          ## Overview
-          Describe the purpose of this device type and when it is useful.
-
-          ## Home Assistant usage
-          Explain how to use it in Home Assistant.
-
-          ## Variations and considerations
-          Describe alternatives or limitations.
-, 'Please enter a URL starting with http:// or https://'] }
-      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
-      - { label: "Body", name: "body", widget: "markdown" }
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: URL, name: url, widget: string }
+      - { label: Template, name: isTemplate, widget: hidden, default: false }
+      - { label: Body, name: body, widget: markdown, required: false }
 
   - name: devices
-    label: "Devices"
+    label: Devices
     folder: content/devices
     create: true
     filter:
       field: isTemplate
       value: false
-    # Store each language as an independent file:
-    # content/devices/<language>/<slug>.md
     slug: "{{language}}/{{slug}}"
     fields:
-      - label: "Device ID"
-        name: device_id
-        widget: string
-        hint: "UUID shared by translations of the same device."
-        pattern: ['^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', 'Enter a valid UUID. Reuse the same UUID for translations.']
-      - label: "Language"
+      - { label: Device ID, name: device_id, widget: string, hint: 'Reuse this UUID for translations.' }
+      - label: Language
         name: language
         widget: select
         default: ja
         options:
-          - { label: "日本語", value: "ja" }
-          - { label: "English", value: "en" }
-      - { label: "Name", name: "name", widget: "string" }
-      - label: "Type"
-        name: "type"
-        widget: "select"
-        options:
-          - { label: "Sensor", value: "sensor" }
-          - { label: "Actuator", value: "actuator" }
-          - { label: "Integration (HACS/Marketplace)", value: "integration" }
-          - { label: "App (Add-on)", value: "app" }
-      - { label: "Description", name: "description", widget: "text" }
-      - label: "References"
-        name: "references"
-        widget: "list"
-        field:
-          label: "Reference"
-          name: "reference"
-          widget: "object"
-          fields:
-            - { label: "Label", name: "label", widget: "string" }
-            - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'] }
-      - label: "Related devices"
-        name: "related_device_ids"
-        widget: "relation"
-        collection: "devices"
-        search_fields: ["name", "device_id"]
-        value_field: "device_id"
-        display_fields: ["name"]
-        multiple: true
-        required: false
-      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
-      - label: "Body"
-        name: "body"
-        widget: "markdown"
-        default: |
-          ## Overview
-          Describe the purpose of this device type and when it is useful.
-
-          ## Home Assistant usage
-          Explain how to use it in Home Assistant.
-
-          ## Variations and considerations
-          Describe alternatives or limitations.
-, 'Please enter a URL starting with http:// or https://'] }
-      - label: "Related devices"
-        name: "related_device_ids"
-        widget: "relation"
-        collection: "devices"
-        search_fields: ["name", "device_id"]
-        value_field: "device_id"
-        display_fields: ["name"]
-        multiple: true
-        required: false
-      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
-      - label: "Body"
-        name: "body"
-        widget: "markdown"
-        default: |
-          ## Overview
-          Describe the purpose of this device type and when it is useful.
-
-          ## Home Assistant usage
-          Explain how to use it in Home Assistant.
-
-          ## Variations and considerations
-          Describe alternatives or limitations.
-, 'Please enter a URL starting with http:// or https://'] }
-      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
-      - { label: "Body", name: "body", widget: "markdown" }
-
-  - name: devices
-    label: "Devices"
-    folder: content/devices
-    create: true
-    filter:
-      field: isTemplate
-      value: false
-    # Store each language as an independent file:
-    # content/devices/<language>/<slug>.md
-    slug: "{{language}}/{{slug}}"
-    fields:
-      - label: "Device ID"
-        name: device_id
-        widget: string
-        hint: "UUID shared by translations of the same device."
-        pattern: ['^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', 'Enter a valid UUID. Reuse the same UUID for translations.']
-      - label: "Language"
-        name: language
+          - { label: 日本語, value: ja }
+          - { label: English, value: en }
+      - { label: Name, name: name, widget: string }
+      - label: Type
+        name: type
         widget: select
-        default: ja
         options:
-          - { label: "日本語", value: "ja" }
-          - { label: "English", value: "en" }
-      - { label: "Name", name: "name", widget: "string" }
-      - label: "Type"
-        name: "type"
-        widget: "select"
-        options:
-          - { label: "Sensor", value: "sensor" }
-          - { label: "Actuator", value: "actuator" }
-          - { label: "Integration (HACS/Marketplace)", value: "integration" }
-          - { label: "App (Add-on)", value: "app" }
-      - { label: "Description", name: "description", widget: "text" }
-      - label: "References"
-        name: "references"
-        widget: "list"
-        field:
-          label: "Reference"
-          name: "reference"
-          widget: "object"
-          fields:
-            - { label: "Label", name: "label", widget: "string" }
-            - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'] }
-      - label: "Related devices"
-        name: "related_device_ids"
-        widget: "relation"
-        collection: "devices"
-        search_fields: ["name", "device_id"]
-        value_field: "device_id"
-        display_fields: ["name"]
+          - { label: Sensor, value: sensor }
+          - { label: Actuator, value: actuator }
+          - { label: Integration, value: integration }
+          - { label: App, value: app }
+      - { label: Description, name: description, widget: text }
+      - label: References
+        name: references
+        widget: list
+        required: false
+        fields:
+          - { label: Label, name: label, widget: string }
+          - { label: URL, name: url, widget: string }
+      - label: Related devices
+        name: related_device_ids
+        widget: relation
+        collection: devices
+        search_fields: [name, device_id]
+        value_field: device_id
+        display_fields: [name]
         multiple: true
         required: false
-      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
-      - label: "Body"
-        name: "body"
-        widget: "markdown"
+      - { label: Template, name: isTemplate, widget: hidden, default: false }
+      - label: Body
+        name: body
+        widget: markdown
+        required: false
         default: |
           ## Overview
           Describe the purpose of this device type and when it is useful.
