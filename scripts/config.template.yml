@@ -20,7 +20,7 @@ collections:
       value: false
     slug: "{{language}}/{{slug}}"
     fields:
-      - { label: Case ID, name: case_id, widget: string, hint: 'Reuse this UUID for translations.' }
+      - { label: Case ID, name: case_id, widget: uuid, hint: 'Reuse this UUID for translations.' }
       - { label: Language, name: language, widget: hidden, default: __LANG__ }
       - { label: Title, name: title, widget: string }
       - label: Categories
