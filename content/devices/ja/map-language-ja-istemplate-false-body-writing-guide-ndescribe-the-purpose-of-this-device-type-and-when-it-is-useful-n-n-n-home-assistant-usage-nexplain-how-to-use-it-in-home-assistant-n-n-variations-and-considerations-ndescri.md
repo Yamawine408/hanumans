@@ -5,8 +5,9 @@ name: ライト
 type: actuator
 description: 照明を点ける／消す
 isTemplate: false
----
-<!-- Writing guide
+created_by: Yamawine408
+created_at: 2026-12-05T02:12:38Z
+---<!-- Writing guide
 Describe the purpose of this device type and when it is useful.
 -->
 

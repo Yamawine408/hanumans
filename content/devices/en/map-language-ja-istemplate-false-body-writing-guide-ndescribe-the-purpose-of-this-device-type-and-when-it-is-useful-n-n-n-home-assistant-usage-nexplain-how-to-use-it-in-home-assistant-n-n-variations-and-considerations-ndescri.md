@@ -1,10 +1,11 @@
 ---
 device_id: 26bfc140-73df-4f55-adc2-8df6937ba194
-language: ja
+language: en
 type: actuator
 isTemplate: false
----
-<!-- Writing guide
+created_by: Yamawine408
+created_at: 2026-12-05T02:12:38Z
+---<!-- Writing guide
 Describe the purpose of this device type and when it is useful.
 -->
 
