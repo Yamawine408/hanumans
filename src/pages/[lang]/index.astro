@@ -130,7 +130,7 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
       <div class="hero-note" aria-hidden="true"><span>TRIGGER</span><i>→</i><span>CONTEXT</span><i>→</i><span>ACTION</span></div>
     </section>
 
-    {#if featuredCase}
+    {featuredCase ? (
       <section class="featured-section section-wrap">
         <div class="section-heading">
           <div><p class="eyebrow">{copy.featuredEyebrow}</p><h2>{copy.featuredTitle}</h2><p class="section-intro">{copy.featuredLead}</p></div>
@@ -154,11 +154,11 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
           <div class="featured-card-side"><span class="side-mark" aria-hidden="true">↗</span><span>{copy.viewCase}</span></div>
         </a>
       </section>
-    {:else}
+    ) : (
       <section class="featured-section section-wrap empty-cases">
         <p class="eyebrow">USE CASES</p><h2>{copy.featuredTitle}</h2><p>{copy.noCases}</p>
       </section>
-    {/if}
+    )}
 
     <section class="browse-section section-wrap">
       <div class="section-heading">
@@ -167,24 +167,24 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
       <div class="browse-grid">
         <div class="browse-panel">
           <div class="browse-panel-heading"><span class="browse-index">01</span><div><h3>{copy.triggers}</h3><p>{copy.triggersDesc}</p></div></div>
-          {#if triggerItems.length > 0}
+          {triggerItems.length > 0 ? (
             <ul class="discovery-list">{triggerItems.map((item) => <li><a href={caseUrl(item.caseId)}>{item.description}<span aria-hidden="true">↗</span></a></li>)}</ul>
-          {:else}
+          ) : (
             <p class="empty-note">{copy.noItems}</p>
-          {/if}
+          )}
         </div>
         <div class="browse-panel">
           <div class="browse-panel-heading"><span class="browse-index">02</span><div><h3>{copy.actions}</h3><p>{copy.actionsDesc}</p></div></div>
-          {#if actionItems.length > 0}
+          {actionItems.length > 0 ? (
             <ul class="discovery-list">{actionItems.map((item) => <li><a href={caseUrl(item.caseId)}>{item.description}<span aria-hidden="true">↗</span></a></li>)}</ul>
-          {:else}
+          ) : (
             <p class="empty-note">{copy.noItems}</p>
-          {/if}
+          )}
         </div>
       </div>
     </section>
 
-    {#if latestCases.length > 0}
+    {latestCases.length > 0 && (
       <section class="latest-section section-wrap">
         <div class="section-heading">
           <div><p class="eyebrow">{copy.latestEyebrow}</p><h2>{copy.latestTitle}</h2></div>
@@ -198,7 +198,7 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
           </a>)}
         </div>
       </section>
-    {/if}
+    )}
 
     <section class="technology-section">
       <div class="section-wrap">
