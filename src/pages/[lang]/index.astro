@@ -146,6 +146,8 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
             <div class="automation-flow">
               <div><span>{copy.trigger}</span><strong>{featuredCase.data.trigger.description}</strong></div>
               <i aria-hidden="true">→</i>
+              <div><span>{copy.context}</span><strong>{featuredCase.data.context.map((item) => item.description).join(' / ') || '—'}</strong></div>
+              <i aria-hidden="true">→</i>
               <div><span>{copy.action}</span><strong>{featuredCase.data.action.description}</strong></div>
             </div>
           </div>
