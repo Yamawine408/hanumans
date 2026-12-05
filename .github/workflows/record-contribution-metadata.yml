@@ -58,14 +58,18 @@ jobs:
           )
 
           def parse_document(raw, path):
-              # Accept Unix or Windows line endings and an optional UTF-8 BOM.
-              raw = raw.lstrip('\ufeff')
-              if not re.match(r'^---[ \t]*(?:\r?\n)', raw):
+              # Accept Unix/Windows line endings and an optional UTF-8 BOM.
+              raw = raw.lstrip('\\ufeff')
+              opening = re.match(r'^---[ \\t]*\\r?\\n', raw)
+              if not opening:
                   raise ValueError(f'{path}: Missing YAML front matter')
-              parts = re.split(r'^---[ \t]*(?:\r?\n)', raw, maxsplit=2, flags=re.MULTILINE)
-              if len(parts) < 3:
+              closing = re.search(r'(?m)^---[ \\t]*\\r?$', raw[opening.end():])
+              if not closing:
                   raise ValueError(f'{path}: Unterminated YAML front matter')
-              front, body = parts[1], parts[2]
+              front_end = opening.end() + closing.start()
+              body_start = opening.end() + closing.end()
+              front = raw[opening.end():front_end]
+              body = raw[body_start:]
               return yaml.load(front, Loader=FrontMatterLoader) or {}, body
 
           all_paths = subprocess.check_output(
