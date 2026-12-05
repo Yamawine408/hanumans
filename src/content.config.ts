@@ -12,7 +12,7 @@ const cases = defineCollection({
   loader: glob({ pattern: 'cases/**/*.md', base: './content' }),
   schema: z.object({
     case_id: z.string(),
-    language: z.enum(['ja', 'en']),
+    language: z.enum(['ja', 'en']).default('ja'),
     title: z.string(),
     categories: z.array(z.enum(['lighting', 'sustainability', 'indoor', 'outdoor', 'curtain_blind', 'door', 'garden', 'air_conditioning', 'weather', 'disaster'])).default([]),
     tags: z.array(z.string()).default([]),
