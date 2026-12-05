@@ -9,7 +9,7 @@ const dateString = z.preprocess(
 );
 
 const cases = defineCollection({
-  loader: glob({ pattern: '**/cases/**/*.md', base: './content' }),
+  loader: glob({ pattern: 'cases/**/*.md', base: './content' }),
   schema: z.object({
     case_id: z.string(),
     language: z.enum(['ja', 'en']),
@@ -37,7 +37,7 @@ const cases = defineCollection({
 });
 
 const devices = defineCollection({
-  loader: glob({ pattern: '**/devices/**/*.md', base: './content' }),
+  loader: glob({ pattern: 'devices/**/*.md', base: './content' }),
   schema: z.object({
     device_id: z.string(),
     translation_of: z.string().optional(),
