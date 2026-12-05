@@ -1,75 +1,322 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import caseCategoryData from '../../data/case-categories.json';
+
 const lang = Astro.params.lang;
 export function getStaticPaths() {
   return ['ja', 'en'].map((lang) => ({ params: { lang } }));
 }
+
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const isJa = lang === 'ja';
+
 const copy = isJa ? {
-  title: 'Home Assistant の「沼」へようこそ！',
-  intro: 'Home Assistant で「こんなことできる？」の答えを見つけましょう。アイデアや活用事例から、日々の暮らしをもっと便利に。',
-  beginner: 'Home Assistant が初めての方へ', what: 'Home Assistant (HA) とは？', start: 'Home Assistant (HA) を始めよう',
-  ideas: 'アイデアを探す', triggers: '何かが起きたら', triggersDesc: '人の検知、温度変化、帰宅、時刻、天気など。きっかけから探す。',
-  actions: 'こうしたい', actionsDesc: '照明を点ける、家電を動かす、通知する。目的から探す。',
-  cases: '事例集', casesDesc: '具体的な活用例を眺めながら、新しいアイデアを見つける。',
-  technology: '技術の解説', devices: 'HAデバイス', devicesDesc: 'センサー、赤外線、エアコン、カーテンなど。デバイスの種類と活用方法を知る。',
-  network: 'ネットワーク・通信・連携技術', networkDesc: 'Wi-Fi、Zigbee、MQTT、ZHAなど、機器をつなぐ技術を知る。',
-  integrations: 'インテグレーション', integrationsDesc: 'HAの機能を拡充するインテグレーションの紹介。',
-  apps: 'Appの紹介', appsDesc: 'HAの機能を拡充するAppの紹介。',
-  tips: 'HA テクニック', tipsDesc: 'HAのちょっとしたテクニック。',
-  troubleshooting: 'トラブルシューティング', troubleshootingDesc: 'トラブル解決のヒント。',
-  language: 'English'
+  title: 'Home Assistantで、\n暮らしの可能性を広げよう。',
+  intro: '「こんなことできる？」から始まる、Home Assistantのアイデアと活用事例。',
+  exploreCases: '活用事例を見る',
+  startHere: 'Home Assistantが初めての方へ',
+  beginnerWhat: 'Home Assistantとは？',
+  beginnerStart: '始め方ガイド',
+  featuredEyebrow: 'FEATURED USE CASE',
+  featuredTitle: 'まずは、こんなことから。',
+  featuredLead: '身近な自動化の事例から、Home Assistantでできることを見つけてみましょう。',
+  trigger: 'Trigger',
+  context: 'Context',
+  action: 'Action',
+  browseEyebrow: 'EXPLORE IDEAS',
+  browseTitle: 'きっかけや、やりたいことから探す',
+  browseIntro: '「何が起きたら？」からも、「何をしたい？」からも、事例を探せます。',
+  triggers: '何かが起きたら',
+  triggersDesc: '人の検知、温度変化、帰宅など。自動化のきっかけから探す。',
+  actions: 'こうしたい',
+  actionsDesc: '照明を点ける、家電を動かす、通知する。実現したいことから探す。',
+  latestEyebrow: 'LATEST CASES',
+  latestTitle: '新着の活用事例',
+  allCases: 'すべての事例を見る',
+  technologyEyebrow: 'MAKE IT HAPPEN',
+  technologyTitle: '実現するための技術を知る',
+  technologyIntro: 'アイデアが見つかったら、必要なデバイスや通信方式を調べてみましょう。',
+  devices: 'デバイス',
+  devicesDesc: 'センサーやライトなど、Home Assistantとつながる機器の種類を知る。',
+  network: 'ネットワーク・通信',
+  networkDesc: 'Wi-Fi、Zigbee、Bluetooth、MQTTなど、機器をつなぐ仕組みを知る。',
+  noCases: '活用事例は準備中です。これから少しずつ追加していきます。',
+  noItems: '事例が追加されると、ここから探せるようになります。',
+  language: 'English',
+  caseCount: '件の事例',
+  viewCase: '事例を読む',
+  more: 'もっと見る'
 } : {
-  title: 'Welcome to HAnumans!',
-  intro: 'Discover what you can do with Home Assistant. Find ideas and practical examples to make everyday life smarter and more convenient.',
-  beginner: 'New to Home Assistant?', what: 'What is Home Assistant?', start: 'Getting started with Home Assistant',
-  ideas: 'Explore ideas', triggers: 'When something happens', triggersDesc: 'Explore ideas by triggers such as motion, temperature changes, arriving home, time, and weather.',
-  actions: 'What you want to do', actionsDesc: 'Turn on lights, control appliances, or send notifications. Explore ideas by desired outcome.',
-  cases: 'Use cases', casesDesc: 'Browse practical examples and discover new possibilities.',
-  technology: 'Technology guides', devices: 'Devices', devicesDesc: 'Learn about device types such as sensors, infrared controllers, air conditioners, and curtains.',
-  network: 'Networking and communication', networkDesc: 'Learn about Wi-Fi, Zigbee, MQTT, ZHA, and other ways to connect devices.',
-  integrations: 'Integrations', integrationsDesc: 'Discover integrations that extend Home Assistant.',
-  apps: 'Apps', appsDesc: 'Discover apps that extend Home Assistant.',
-  tips: 'Tips and techniques', tipsDesc: 'Useful Home Assistant tips and techniques.',
-  troubleshooting: 'Troubleshooting', troubleshootingDesc: 'Hints to help solve common problems.',
-  language: '日本語'
+  title: 'Make your home smarter\nwith Home Assistant.',
+  intro: 'Ideas and practical use cases that answer the question: “What can I do with Home Assistant?”',
+  exploreCases: 'Explore use cases',
+  startHere: 'New to Home Assistant?',
+  beginnerWhat: 'What is Home Assistant?',
+  beginnerStart: 'Getting started',
+  featuredEyebrow: 'FEATURED USE CASE',
+  featuredTitle: 'A little automation goes a long way.',
+  featuredLead: 'Start with a practical example and discover what Home Assistant can do.',
+  trigger: 'Trigger',
+  context: 'Context',
+  action: 'Action',
+  browseEyebrow: 'EXPLORE IDEAS',
+  browseTitle: 'Browse by trigger or desired action',
+  browseIntro: 'Start with what happens, or with what you want to achieve.',
+  triggers: 'When something happens',
+  triggersDesc: 'Explore triggers such as motion, temperature changes, or arriving home.',
+  actions: 'What you want to do',
+  actionsDesc: 'Explore outcomes such as turning on lights, controlling devices, or sending notifications.',
+  latestEyebrow: 'LATEST CASES',
+  latestTitle: 'Recently added use cases',
+  allCases: 'Browse all use cases',
+  technologyEyebrow: 'MAKE IT HAPPEN',
+  technologyTitle: 'Explore the technology',
+  technologyIntro: 'Once you find an idea, learn about the devices and communication technologies that make it possible.',
+  devices: 'Devices',
+  devicesDesc: 'Learn about sensors, lights, and other device types that connect to Home Assistant.',
+  network: 'Networks & communication',
+  networkDesc: 'Understand how devices connect through Wi-Fi, Zigbee, Bluetooth, MQTT, and more.',
+  noCases: 'Use cases are coming soon. New examples will be added here.',
+  noItems: 'As use cases are added, you will be able to explore them here.',
+  language: '日本語',
+  caseCount: ' use cases',
+  viewCase: 'Read case',
+  more: 'Explore'
 };
+
+const categoryLabel = (id) => caseCategoryData.categories.find((item) => item.id === id)?.name?.[lang] ?? id;
+const allEntries = await getCollection('cases', ({ data }) => !data.isTemplate);
+const caseIds = [...new Set(allEntries.map((entry) => entry.data.case_id))];
+const fallbackLang = isJa ? 'en' : 'ja';
+const cases = caseIds
+  .map((id) => allEntries.find((entry) => entry.data.case_id === id && entry.data.language === lang)
+    ?? allEntries.find((entry) => entry.data.case_id === id && entry.data.language === fallbackLang))
+  .filter(Boolean)
+  .sort((a, b) => new Date(b.data.updated_at ?? b.data.created_at ?? 0).getTime() - new Date(a.data.updated_at ?? a.data.created_at ?? 0).getTime());
+
+const featuredCase = cases[0];
+const latestCases = cases.slice(1, 4);
+const discoveryItems = (field) => {
+  const seen = new Set();
+  return cases.flatMap((entry) => {
+    const description = entry.data[field]?.description;
+    if (!description || seen.has(description)) return [];
+    seen.add(description);
+    return [{ description, caseId: entry.data.case_id }];
+  }).slice(0, 4);
+};
+const triggerItems = discoveryItems('trigger');
+const actionItems = discoveryItems('action');
+const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
 ---
+
 <BaseLayout title="HAnumans" description={copy.intro} lang={lang}>
-  <section class="hero">
-    <div class="language-switch"><a href={baseUrl + (isJa ? 'en/' : 'ja/')} lang={isJa ? 'en' : 'ja'}>{copy.language}</a></div>
-    <h1>{copy.title}</h1>
-    <p class="hero-copy">{copy.intro}</p>
-  </section>
-  <section class="intro-links" aria-label={copy.beginner}>
-    <div class="idea-hub-head"><h2>{copy.beginner}</h2></div>
-    <div class="idea-grid">
-      <a class="idea-card" href={baseUrl + 'home-assistant/'}><h3>{copy.what}</h3></a>
-      <a class="idea-card" href={baseUrl + 'getting-started/'}><h3>{copy.start}</h3></a>
-    </div>
-  </section>
-  <section class="idea-hub" aria-label={copy.ideas}>
-    <div class="idea-hub-head"><h2>{copy.ideas}</h2></div>
-    <div class="idea-grid">
-      <a class="idea-card" href={baseUrl + 'triggers/'}><h3>{copy.triggers}</h3><p>{copy.triggersDesc}</p></a>
-      <a class="idea-card" href={baseUrl + 'actions/'}><h3>{copy.actions}</h3><p>{copy.actionsDesc}</p></a>
-      <a class="idea-card" href={baseUrl + lang + '/cases/'}><h3>{copy.cases}</h3><p>{copy.casesDesc}</p></a>
-    </div>
-  </section>
-  <section class="idea-hub">
-    <div class="idea-hub-head"><h2>{copy.technology}</h2></div>
-    <div class="idea-grid">
-      <a class="idea-card" href={baseUrl + lang + '/devices/'}><h3>{copy.devices}</h3><p>{copy.devicesDesc}</p></a>
-      <a class="idea-card" href={baseUrl + 'network/'}><h3>{copy.network}</h3><p>{copy.networkDesc}</p></a>
-      <a class="idea-card" href={baseUrl + 'integrations/'}><h3>{copy.integrations}</h3><p>{copy.integrationsDesc}</p></a>
-      <a class="idea-card" href={baseUrl + 'apps/'}><h3>{copy.apps}</h3><p>{copy.appsDesc}</p></a>
-      <a class="idea-card" href={baseUrl + 'tips/'}><h3>{copy.tips}</h3><p>{copy.tipsDesc}</p></a>
-      <a class="idea-card" href={baseUrl + 'trouble-shooting/'}><h3>{copy.troubleshooting}</h3><p>{copy.troubleshootingDesc}</p></a>
-    </div>
-  </section>
+  <div class="home-page">
+    <section class="home-hero">
+      <div class="hero-topline">
+        <span class="hero-kicker">HOME ASSISTANT IDEAS &amp; USE CASES</span>
+        <div class="language-switch"><a href={baseUrl + (isJa ? 'en/' : 'ja/')} lang={isJa ? 'en' : 'ja'}>{copy.language}</a></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-brand">HAnumans</p>
+        <h1>{copy.title}</h1>
+        <p class="hero-copy">{copy.intro}</p>
+        <a class="primary-cta" href={baseUrl + lang + '/cases/'}>{copy.exploreCases}<span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-three" aria-hidden="true"></div>
+      <div class="hero-note" aria-hidden="true"><span>TRIGGER</span><i>→</i><span>CONTEXT</span><i>→</i><span>ACTION</span></div>
+    </section>
+
+    {#if featuredCase}
+      <section class="featured-section section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">{copy.featuredEyebrow}</p><h2>{copy.featuredTitle}</h2><p class="section-intro">{copy.featuredLead}</p></div>
+          <a class="text-link" href={baseUrl + lang + '/cases/'}>{copy.allCases}<span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="featured-card" href={caseUrl(featuredCase.data.case_id)}>
+          <div class="featured-card-main">
+            <div class="featured-tags">
+              {featuredCase.data.categories.map((id) => <span>{categoryLabel(id)}</span>)}
+              <span class="featured-tag-muted">{copy.viewCase} ↗</span>
+            </div>
+            <h3>{featuredCase.data.title}</h3>
+            <div class="automation-flow">
+              <div><span>{copy.trigger}</span><strong>{featuredCase.data.trigger.description}</strong></div>
+              <i aria-hidden="true">→</i>
+              <div><span>{copy.action}</span><strong>{featuredCase.data.action.description}</strong></div>
+            </div>
+          </div>
+          <div class="featured-card-side"><span class="side-mark" aria-hidden="true">↗</span><span>{copy.viewCase}</span></div>
+        </a>
+      </section>
+    {:else}
+      <section class="featured-section section-wrap empty-cases">
+        <p class="eyebrow">USE CASES</p><h2>{copy.featuredTitle}</h2><p>{copy.noCases}</p>
+      </section>
+    {/if}
+
+    <section class="browse-section section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">{copy.browseEyebrow}</p><h2>{copy.browseTitle}</h2><p class="section-intro">{copy.browseIntro}</p></div>
+      </div>
+      <div class="browse-grid">
+        <div class="browse-panel">
+          <div class="browse-panel-heading"><span class="browse-index">01</span><div><h3>{copy.triggers}</h3><p>{copy.triggersDesc}</p></div></div>
+          {#if triggerItems.length > 0}
+            <ul class="discovery-list">{triggerItems.map((item) => <li><a href={caseUrl(item.caseId)}>{item.description}<span aria-hidden="true">↗</span></a></li>)}</ul>
+          {:else}
+            <p class="empty-note">{copy.noItems}</p>
+          {/if}
+        </div>
+        <div class="browse-panel">
+          <div class="browse-panel-heading"><span class="browse-index">02</span><div><h3>{copy.actions}</h3><p>{copy.actionsDesc}</p></div></div>
+          {#if actionItems.length > 0}
+            <ul class="discovery-list">{actionItems.map((item) => <li><a href={caseUrl(item.caseId)}>{item.description}<span aria-hidden="true">↗</span></a></li>)}</ul>
+          {:else}
+            <p class="empty-note">{copy.noItems}</p>
+          {/if}
+        </div>
+      </div>
+    </section>
+
+    {#if latestCases.length > 0}
+      <section class="latest-section section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">{copy.latestEyebrow}</p><h2>{copy.latestTitle}</h2></div>
+          <a class="text-link" href={baseUrl + lang + '/cases/'}>{copy.allCases}<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="latest-grid">
+          {latestCases.map((entry) => <a class="latest-card" href={caseUrl(entry.data.case_id)}>
+            <div class="latest-card-top"><span>{entry.data.categories.map(categoryLabel).join(' · ')}</span><span aria-hidden="true">↗</span></div>
+            <h3>{entry.data.title}</h3>
+            <p>{entry.data.trigger.description} <span aria-hidden="true">→</span> {entry.data.action.description}</p>
+          </a>)}
+        </div>
+      </section>
+    {/if}
+
+    <section class="technology-section">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">{copy.technologyEyebrow}</p><h2>{copy.technologyTitle}</h2><p class="section-intro">{copy.technologyIntro}</p></div>
+        </div>
+        <div class="technology-grid">
+          <a class="technology-card" href={baseUrl + lang + '/devices/'}>
+            <span class="technology-symbol" aria-hidden="true">⌁</span><div><h3>{copy.devices}</h3><p>{copy.devicesDesc}</p></div><span class="technology-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="technology-card" href={baseUrl + 'network/'}>
+            <span class="technology-symbol network-symbol" aria-hidden="true">◎</span><div><h3>{copy.network}</h3><p>{copy.networkDesc}</p></div><span class="technology-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="beginner-section section-wrap">
+      <div><p class="eyebrow">{copy.startHere}</p><h2>{copy.beginnerWhat}</h2></div>
+      <a class="beginner-link" href={baseUrl + 'home-assistant/'}>{copy.beginnerWhat}<span aria-hidden="true">↗</span></a>
+      <a class="beginner-link" href={baseUrl + 'getting-started/'}>{copy.beginnerStart}<span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
 </BaseLayout>
+
 <style>
-.language-switch{display:flex;justify-content:flex-end;margin-bottom:1rem}.language-switch a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.hero h1{margin:.25rem 0 1rem}.hero-copy{max-width:780px;line-height:1.8;color:var(--muted)}
+.home-page{--home-ink:#182522;--home-muted:#63716d;--home-line:rgba(34,61,53,.14);color:var(--text,inherit)}
+.home-page .section-wrap{width:min(1120px,calc(100% - 3rem));margin-inline:auto}
+.home-hero{position:relative;isolation:isolate;overflow:hidden;min-height:440px;padding:2rem max(1.5rem,calc((100vw - 1120px)/2));background:linear-gradient(120deg,#102b27 0%,#17483d 58%,#226d5a 100%);color:#f5fbf7}
+.hero-topline{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.hero-kicker,.eyebrow{font-size:.72rem;font-weight:750;letter-spacing:.16em}
+.hero-kicker{color:#b7d9ca}
+.language-switch a{color:inherit;text-decoration:underline;text-underline-offset:4px;font-size:.9rem}
+.hero-content{position:relative;z-index:2;max-width:650px;padding:3.5rem 0 3rem}
+.hero-brand{margin:0 0 1rem;color:#b8dfcd;font-size:.9rem;font-weight:750;letter-spacing:.18em}
+.home-hero h1{max-width:660px;margin:0 0 1.15rem;color:#fff;font-size:clamp(2.3rem,5.3vw,4.35rem);line-height:1.12;letter-spacing:-.045em;white-space:pre-line}
+.hero-copy{max-width:560px;margin:0 0 1.8rem;color:#d9e9e1;font-size:1.05rem;line-height:1.8}
+.primary-cta{display:inline-flex;align-items:center;gap:1.6rem;padding:.85rem 1.15rem;border-radius:999px;background:#f5fbf7;color:#17483d;text-decoration:none;font-weight:750;transition:transform .18s ease,background .18s ease}
+.primary-cta:hover{transform:translateY(-2px);background:#dff1e7}
+.primary-cta span{font-size:1.2rem}
+.hero-orbit{position:absolute;z-index:0;border:1px solid rgba(217,239,227,.18);border-radius:50%;pointer-events:none}
+.orbit-one{width:520px;height:520px;right:5%;top:-100px}
+.orbit-two{width:390px;height:390px;right:10%;top:-35px}
+.orbit-three{width:250px;height:250px;right:16%;top:35px;background:radial-gradient(circle at 35% 30%,rgba(185,226,203,.2),rgba(185,226,203,.02) 68%,transparent 70%)}
+.hero-note{position:absolute;z-index:1;right:max(1.5rem,calc((100vw - 1120px)/2));bottom:2.1rem;display:flex;align-items:center;gap:.65rem;color:#c4e0d2;font-size:.65rem;font-weight:750;letter-spacing:.13em}
+.hero-note i{font-style:normal;color:#83bda2}
+.featured-section{padding-block:4rem 3.25rem}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:1.35rem}
+.eyebrow{margin:0 0 .65rem;color:#43856d}
+.section-heading h2,.beginner-section h2{margin:0;color:var(--text, #182522);font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.25;letter-spacing:-.025em}
+.section-intro{max-width:680px;margin:.65rem 0 0;color:var(--muted);line-height:1.7}
+.text-link{display:inline-flex;align-items:center;gap:.65rem;flex:none;color:var(--text,inherit);font-size:.9rem;font-weight:700;text-decoration:none}
+.text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.featured-card{display:grid;grid-template-columns:1fr 145px;min-height:230px;overflow:hidden;border:1px solid var(--border,rgba(34,61,53,.16));border-radius:22px;background:var(--card,rgba(128,128,128,.035));color:inherit;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+.featured-card:hover{transform:translateY(-3px);border-color:#65a88a}
+.featured-card-main{padding:1.8rem 2rem}
+.featured-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+.featured-tags span{padding:.25rem .65rem;border:1px solid var(--border,rgba(34,61,53,.18));border-radius:999px;color:var(--muted);font-size:.75rem}
+.featured-tags .featured-tag-muted{border:0;padding-left:.2rem}
+.featured-card h3{max-width:720px;margin:0 0 1.45rem;font-size:clamp(1.35rem,2.8vw,2rem);line-height:1.35}
+.automation-flow{display:flex;align-items:center;gap:1rem}
+.automation-flow>div{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.automation-flow>div span{color:var(--muted);font-size:.68rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.automation-flow>div strong{font-size:.95rem;font-weight:650;line-height:1.5}
+.automation-flow>i{color:#43856d;font-style:normal;font-size:1.25rem}
+.featured-card-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;background:rgba(67,133,109,.09);color:#36785e;font-size:.85rem;font-weight:700}
+.side-mark{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:rgba(67,133,109,.13);font-size:1.55rem}
+.browse-section{padding-block:1rem 4rem}
+.browse-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.browse-panel{padding:1.5rem;border:1px solid var(--border,rgba(34,61,53,.15));border-radius:20px;background:var(--card,rgba(128,128,128,.025))}
+.browse-panel-heading{display:flex;gap:1rem;align-items:flex-start;min-height:108px}
+.browse-index{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:rgba(67,133,109,.12);color:#36785e;font-size:.78rem;font-weight:800}
+.browse-panel h3{margin:0 0 .4rem;font-size:1.2rem}
+.browse-panel-heading p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.6}
+.discovery-list{list-style:none;padding:0;margin:.5rem 0 0;border-top:1px solid var(--border,rgba(34,61,53,.13))}
+.discovery-list li{border-bottom:1px solid var(--border,rgba(34,61,53,.13))}
+.discovery-list a{display:flex;justify-content:space-between;gap:1rem;padding:.85rem .1rem;color:inherit;text-decoration:none;line-height:1.5}
+.discovery-list a:hover{color:#43856d}
+.discovery-list a span{flex:none}
+.empty-note,.empty-cases>p:last-child{color:var(--muted);line-height:1.7}
+.latest-section{padding-block:0 4rem}
+.latest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.latest-card{display:flex;flex-direction:column;min-height:175px;padding:1.25rem;border:1px solid var(--border,rgba(34,61,53,.15));border-radius:18px;color:inherit;text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+.latest-card:hover{transform:translateY(-2px);border-color:#65a88a}
+.latest-card-top{display:flex;justify-content:space-between;gap:.8rem;color:var(--muted);font-size:.75rem}
+.latest-card h3{margin:1rem 0 .7rem;font-size:1.05rem;line-height:1.5}
+.latest-card p{margin:auto 0 0;color:var(--muted);font-size:.86rem;line-height:1.55}
+.technology-section{padding-block:3.5rem;background:var(--card,rgba(128,128,128,.045))}
+.technology-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.technology-card{display:grid;grid-template-columns:54px 1fr 20px;align-items:center;gap:1rem;padding:1.4rem;border:1px solid var(--border,rgba(34,61,53,.13));border-radius:18px;background:var(--background,transparent);color:inherit;text-decoration:none;transition:border-color .18s ease,transform .18s ease}
+.technology-card:hover{border-color:#65a88a;transform:translateY(-2px)}
+.technology-symbol{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;background:rgba(67,133,109,.12);color:#36785e;font-size:2rem}
+.network-symbol{font-size:1.7rem}
+.technology-card h3{margin:0 0 .35rem;font-size:1.1rem}
+.technology-card p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.6}
+.technology-arrow{align-self:start;color:var(--muted)}
+.beginner-section{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;gap:1rem;padding-block:2.5rem 3.5rem}
+.beginner-section .eyebrow{margin-bottom:.5rem}
+.beginner-section h2{font-size:1.15rem}
+.beginner-link{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border,rgba(34,61,53,.15));color:inherit;text-decoration:none;font-size:.92rem;font-weight:650}
+.beginner-link:hover{color:#43856d}
+.empty-cases{padding-block:3rem}
+@media(max-width:760px){
+  .home-page .section-wrap{width:min(100% - 2rem,600px)}
+  .home-hero{min-height:420px;padding:1.35rem 1.25rem}
+  .hero-content{padding:3.5rem 0 4.5rem}
+  .hero-note{right:1.25rem;bottom:1.4rem;font-size:.58rem}
+  .orbit-one{right:-270px}.orbit-two{right:-210px}.orbit-three{right:-140px}
+  .section-heading{align-items:flex-start;flex-direction:column;gap:.9rem}
+  .featured-card{grid-template-columns:1fr}
+  .featured-card-main{padding:1.4rem}
+  .featured-card-side{flex-direction:row;justify-content:flex-start;padding:.8rem 1.4rem}
+  .side-mark{width:34px;height:34px;font-size:1.1rem}
+  .automation-flow{align-items:flex-start;flex-direction:column;gap:.55rem}
+  .automation-flow>i{transform:rotate(90deg);margin-left:.4rem}
+  .browse-grid,.technology-grid{grid-template-columns:1fr}
+  .browse-panel-heading{min-height:unset;margin-bottom:1rem}
+  .latest-grid{grid-template-columns:1fr}
+  .latest-card{min-height:unset}
+  .beginner-section{grid-template-columns:1fr;gap:.25rem}
+}
+@media(prefers-reduced-motion:reduce){.home-page *{transition:none!important}}
 </style>
