@@ -4,13 +4,12 @@ isTemplate: false
 created_at: 2026-12-05T02:12:38.000Z
 name: ライト
 created_by: Yamawine408
-updated_at: 2026-12-05T05:13:12.000Z
+updated_at: 2026-12-05T05:24:11Z
 language: ja
 type: actuator
 updated_by: Yamawine408
 description: 照明
----
-照明の種類によっては点灯／消灯だけでなく、明るさや色を変えることができます。
+---照明の種類によっては点灯／消灯だけでなく、明るさや色を変えることができます。
 
 照明をHAで操作するためには以下の方法があります。
 
