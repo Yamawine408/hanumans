@@ -10,29 +10,34 @@ backend:
 media_folder: public/images/uploads
 public_folder: /hanumans/images/uploads
 
-i18n:
-  structure: multiple_folders
-  locales: [ja, en]
-  default_locale: ja
-
 collections:
   - name: cases
     label: "Cases"
     folder: content/cases
-    i18n: true
     create: true
     filter:
       field: isTemplate
       value: false
-    slug: "{{slug}}"
+    # Store each language as an independent file:
+    # content/cases/<language>/<slug>.md
+    slug: "{{fields.language}}/{{slug}}"
     fields:
-      - { label: "Case ID", name: "case_id", widget: "uuid", i18n: duplicate }
-      - { label: "Language", name: "language", widget: "hidden", default: "ja", i18n: true }
-      - { label: "Title", name: "title", widget: "string", i18n: true }
+      - label: "Case ID"
+        name: case_id
+        widget: string
+        hint: "UUID shared by translations of the same case."
+        pattern: ['^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', 'Enter a valid UUID. Reuse the same UUID for translations.']
+      - label: "Language"
+        name: language
+        widget: select
+        default: ja
+        options:
+          - { label: "日本語", value: "ja" }
+          - { label: "English", value: "en" }
+      - { label: "Title", name: "title", widget: "string" }
       - label: "Categories"
         name: "categories"
         widget: "select"
-        i18n: duplicate
         multiple: true
         options:
           - { label: "Lighting", value: "lighting" }
@@ -45,32 +50,29 @@ collections:
           - { label: "Air conditioning", value: "air_conditioning" }
           - { label: "Weather", value: "weather" }
           - { label: "Disaster", value: "disaster" }
-      - { label: "Tags", name: "tags", widget: "list", default: [], i18n: true }
+      - { label: "Tags", name: "tags", widget: "list", default: [] }
       - label: "Trigger"
         name: "trigger"
         widget: "object"
-        i18n: true
         fields:
-          - { label: "Description", name: "description", widget: "text", i18n: true }
-          - { label: "Device", name: "device_id", widget: "relation", collection: "devices", search_fields: ["name", "device_id"], value_field: "device_id", display_fields: ["name"], i18n: true }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Device", name: "device_id", widget: "relation", collection: "devices", search_fields: ["name", "device_id"], value_field: "device_id", display_fields: ["name"] }
       - label: "Context"
         name: "context"
         widget: "list"
-        i18n: true
         required: false
         field:
           label: "Context item"
           name: "context_item"
           widget: "object"
           fields:
-            - { label: "Description", name: "description", widget: "text", i18n: none }
-            - { label: "Device", name: "device_id", widget: "relation", collection: "devices", search_fields: ["name", "device_id"], value_field: "device_id", display_fields: ["name"], required: false, i18n: none }
+            - { label: "Description", name: "description", widget: "text" }
+            - { label: "Device", name: "device_id", widget: "relation", collection: "devices", search_fields: ["name", "device_id"], value_field: "device_id", display_fields: ["name"], required: false }
       - label: "Action"
         name: "action"
         widget: "object"
-        i18n: true
         fields:
-          - { label: "Description", name: "description", widget: "text", i18n: true }
+          - { label: "Description", name: "description", widget: "text" }
           - label: "Device"
             name: "device_id"
             widget: "relation"
@@ -81,54 +83,62 @@ collections:
             filters:
               - field: type
                 values: ["actuator"]
-            i18n: true
       - label: "Examples / References"
         name: "examples"
         widget: "list"
-        i18n: true
         field:
           label: "Example"
           name: "example"
           widget: "object"
           fields:
-            - { label: "Label", name: "label", widget: "string", i18n: none }
-            - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'], i18n: none }
+            - { label: "Label", name: "label", widget: "string" }
+            - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'] }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
-      - { label: "Body", name: "body", widget: "markdown", i18n: true }
+      - { label: "Body", name: "body", widget: "markdown" }
+
   - name: devices
     label: "Devices"
     folder: content/devices
-    i18n: true
     create: true
     filter:
       field: isTemplate
       value: false
-    slug: "{{slug}}"
+    # Store each language as an independent file:
+    # content/devices/<language>/<slug>.md
+    slug: "{{fields.language}}/{{slug}}"
     fields:
-      - { label: "Device ID", name: "device_id", widget: "uuid", i18n: duplicate }
-      - { label: "Language", name: "language", widget: "hidden", default: "ja", i18n: true }
-      - { label: "Name", name: "name", widget: "string", i18n: true }
+      - label: "Device ID"
+        name: device_id
+        widget: string
+        hint: "UUID shared by translations of the same device."
+        pattern: ['^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', 'Enter a valid UUID. Reuse the same UUID for translations.']
+      - label: "Language"
+        name: language
+        widget: select
+        default: ja
+        options:
+          - { label: "日本語", value: "ja" }
+          - { label: "English", value: "en" }
+      - { label: "Name", name: "name", widget: "string" }
       - label: "Type"
         name: "type"
         widget: "select"
-        i18n: duplicate
         options:
           - { label: "Sensor", value: "sensor" }
           - { label: "Actuator", value: "actuator" }
           - { label: "Integration (HACS/Marketplace)", value: "integration" }
           - { label: "App (Add-on)", value: "app" }
-      - { label: "Description", name: "description", widget: "text", i18n: true }
+      - { label: "Description", name: "description", widget: "text" }
       - label: "References"
         name: "references"
         widget: "list"
-        i18n: true
         field:
           label: "Reference"
           name: "reference"
           widget: "object"
           fields:
-            - { label: "Label", name: "label", widget: "string", i18n: none }
-            - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'], i18n: none }
+            - { label: "Label", name: "label", widget: "string" }
+            - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'] }
       - label: "Related devices"
         name: "related_device_ids"
         widget: "relation"
@@ -138,19 +148,16 @@ collections:
         display_fields: ["name"]
         multiple: true
         required: false
-        i18n: true
-      - { label: "Template", name: "isTemplate", widget: "hidden", default: false, i18n: true }
+      - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
       - label: "Body"
         name: "body"
         widget: "markdown"
-        i18n: true
         default: |
-          <!-- Writing guide
+          ## Overview
           Describe the purpose of this device type and when it is useful.
-          -->
-      
+
           ## Home Assistant usage
           Explain how to use it in Home Assistant.
-      
+
           ## Variations and considerations
           Describe alternatives or limitations.
