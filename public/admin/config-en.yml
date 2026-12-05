@@ -103,6 +103,9 @@ collections:
     label: Devices
     folder: content/devices
     create: true
+    nested:
+      depth: 2
+      summary: "{{name}}"
     filter:
       field: isTemplate
       value: false
