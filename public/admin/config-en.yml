@@ -26,7 +26,6 @@ collections:
       value: false
     slug: "{{slug}}"
     fields:
-
       - { label: "Case ID", name: "case_id", widget: "uuid", i18n: duplicate }
       - { label: "Language", name: "language", widget: "hidden", default: "ja", i18n: true }
       - { label: "Title", name: "title", widget: "string", i18n: true }
@@ -53,50 +52,37 @@ collections:
         i18n: true
         fields:
           - { label: "Description", name: "description", widget: "text", i18n: true }
-          - label: "Device"
-            name: "device_id"
-            widget: "relation"
-            collection: "devices"
-            search_fields: ["name", "device_id"]
-            value_field: "device_id"
-            display_fields: ["name"]
-            i18n: true
+          - { label: "Device", name: "device_id", widget: "relation", collection: "devices", search_fields: ["name", "device_id"], value_field: "device_id", display_fields: ["name"], i18n: true }
       - label: "Context"
         name: "context"
         widget: "list"
         i18n: true
         required: false
-        fields:
-          - { label: "Description", name: "description", widget: "text" }
-          - label: "Device"
-            name: "device_id"
-            widget: "relation"
-            collection: "devices"
-            search_fields: ["name", "device_id"]
-            value_field: "device_id"
-            display_fields: ["name"]
-            required: false
+        field:
+          label: "Context item"
+          name: "context_item"
+          widget: "object"
+          fields:
+            - { label: "Description", name: "description", widget: "text", i18n: none }
+            - { label: "Device", name: "device_id", widget: "relation", collection: "devices", search_fields: ["name", "device_id"], value_field: "device_id", display_fields: ["name"], required: false, i18n: none }
       - label: "Action"
         name: "action"
         widget: "object"
         i18n: true
         fields:
           - { label: "Description", name: "description", widget: "text", i18n: true }
-          - label: "Device"
-            name: "device_id"
-            widget: "relation"
-            collection: "devices"
-            search_fields: ["name", "device_id"]
-            value_field: "device_id"
-            display_fields: ["name"]
-            i18n: true
+          - { label: "Device", name: "device_id", widget: "relation", collection: "devices", search_fields: ["name", "device_id"], value_field: "device_id", display_fields: ["name"], i18n: true }
       - label: "Examples / References"
         name: "examples"
         widget: "list"
         i18n: true
-        fields:
-          - { label: "Label", name: "label", widget: "string" }
-          - { label: "URL", name: "url", widget: "string",  pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'] }
+        field:
+          label: "Example"
+          name: "example"
+          widget: "object"
+          fields:
+            - { label: "Label", name: "label", widget: "string", i18n: none }
+            - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'], i18n: none }
       - { label: "Template", name: "isTemplate", widget: "hidden", default: false }
       - { label: "Body", name: "body", widget: "markdown", i18n: true }
   - name: devices
@@ -109,7 +95,6 @@ collections:
       value: false
     slug: "{{slug}}"
     fields:
-
       - { label: "Device ID", name: "device_id", widget: "uuid", i18n: duplicate }
       - { label: "Language", name: "language", widget: "hidden", default: "ja", i18n: true }
       - { label: "Name", name: "name", widget: "string", i18n: true }
@@ -127,9 +112,13 @@ collections:
         name: "references"
         widget: "list"
         i18n: true
-        fields:
-          - { label: "Label", name: "label", widget: "string", i18n: true }
-          - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'], i18n: true }
+        field:
+          label: "Reference"
+          name: "reference"
+          widget: "object"
+          fields:
+            - { label: "Label", name: "label", widget: "string", i18n: none }
+            - { label: "URL", name: "url", widget: "string", pattern: ['^https?://[^\\s/]+(?:/[^\\s]*)?$', 'Please enter a URL starting with http:// or https://'], i18n: none }
       - label: "Related devices"
         name: "related_device_ids"
         widget: "relation"
@@ -147,13 +136,11 @@ collections:
         i18n: true
         default: |
           <!-- Writing guide
-          Describe the purpose of this case and when it is useful.
-          Explain the relationship between Trigger, Context, and Action.
+          Describe the purpose of this device type and when it is useful.
           -->
       
-          ## Implementation
-          Explain how to implement it in Home Assistant.
+          ## Home Assistant usage
+          Explain how to use it in Home Assistant.
       
           ## Variations and considerations
           Describe alternatives or limitations.
-
