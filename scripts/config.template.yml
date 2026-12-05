@@ -13,12 +13,12 @@ public_folder: /hanumans/images/uploads
 collections:
   - name: cases
     label: Cases
-    folder: content/cases
+    folder: content/cases/__LANG__
     create: true
     filter:
       field: isTemplate
       value: false
-    slug: "{{language}}/{{slug}}"
+    slug: "{{slug}}"
     fields:
       - { label: Case ID, name: case_id, widget: uuid, hint: 'Reuse this UUID for translations.' }
       - label: Language
@@ -98,18 +98,20 @@ __CATEGORY_OPTIONS__
 
   - name: devices
     label: Devices
-    folder: content/devices
+    folder: content/devices/__LANG__
     create: true
-    nested:
-      depth: 2
-      summary: "{{name}}"
     filter:
       field: isTemplate
       value: false
-    slug: "{{language}}/{{slug}}"
+    slug: "{{slug}}"
     fields:
       - { label: Device ID, name: device_id, widget: string, hint: 'Reuse this UUID for translations.' }
-      - { label: Language, name: language, widget: hidden, default: __LANG__ }
+      - label: Language
+        name: language
+        widget: select
+        default: __LANG__
+        options:
+          - { label: __LANG_LABEL__, value: __LANG__ }
       - { label: Name, name: name, widget: string }
       - label: Type
         name: type
