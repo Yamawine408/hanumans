@@ -18,7 +18,7 @@ collections:
     filter:
       field: isTemplate
       value: false
-    slug: "{{slug}}"
+    slug: "{{case_id}}"
     fields:
       - { label: Case ID, name: case_id, widget: uuid, hint: 'Reuse this UUID for translations.' }
       - label: Language
@@ -103,7 +103,7 @@ __CATEGORY_OPTIONS__
     filter:
       field: isTemplate
       value: false
-    slug: "{{slug}}"
+    slug: "{{device_id}}"
     fields:
       - { label: Device ID, name: device_id, widget: string, hint: 'Reuse this UUID for translations.' }
       - label: Language
