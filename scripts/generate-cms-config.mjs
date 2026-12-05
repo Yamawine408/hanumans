@@ -23,6 +23,7 @@ for (const lang of ['ja', 'en']) {
 
   const config = template
     .replaceAll('__LANG__', lang)
+    .replaceAll('__LANG_LABEL__', lang === 'ja' ? '日本語' : 'English')
     .replace('__CATEGORY_OPTIONS__', options);
 
   await writeFile(resolve(root, `public/admin/config-${lang}.yml`), config);
