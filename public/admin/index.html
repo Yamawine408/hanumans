@@ -5,8 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>HAnumans CMS</title>
     <link href="config-en.yml" type="text/yaml" rel="cms-config-url" />
+    <style>
+      .cms-language-switch { padding: .5rem 1rem; text-align: right; font: 14px system-ui, sans-serif; }
+      .cms-language-switch a { color: inherit; margin: 0 .35rem; }
+    </style>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const lang = params.get('lang') === 'ja' ? 'ja' : 'en';
+      document.documentElement.lang = lang;
+      document.querySelector('link[rel="cms-config-url"]').href = `config-${lang}.yml`;
+    </script>
   </head>
   <body>
+    <nav class="cms-language-switch" aria-label="CMS language">
+      <a href="?lang=ja">日本語</a> |
+      <a href="?lang=en">English</a>
+    </nav>
     <script src="https://unpkg.com/decap-cms@3.15.1/dist/decap-cms.js"></script>
     <script src="/hanumans/admin/preview.js"></script>
   </body>
