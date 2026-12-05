@@ -1,19 +1,28 @@
 ---
 device_id: 26bfc140-73df-4f55-adc2-8df6937ba194
-language: ja
-name: ライト
-type: actuator
-description: 照明を点ける／消す
 isTemplate: false
+created_at: 2026-12-05T02:12:38.000Z
+name: ライト
 created_by: Yamawine408
-created_at: 2026-12-05T02:12:38Z
+language: ja
+type: actuator
+description: 照明
 ---
-
 ## Overview
-照明を点けたり消したりするためのアクチュエーターです。
+
+照明を点けたり消したりします。
 
 ## Home Assistant usage
-Explain how to use it in Home Assistant.
+
+照明の種類によっては点灯／消灯だけでなく、明るさや色を変えることができます。
 
 ## Variations and considerations
-Describe alternatives or limitations.
+
+照明をHAで操作するためには以下の方法があります。
+
+* 普通の（スマートでない）照明のスイッチをスマートスイッチに交換する方式\
+  この時スイッチに中性線がきてる3線の場合でないとスマートスイッチにすることはできません。また照明のオン／オフしかできないので、明るさや色を変えることはできません。
+* 既存のライトをスマートライトに交換する方式\
+  スマートライトの種類によっては明るさだけでなく色も変えることができます。ただし、既存のライトのスイッチがオフになるとスマートライトの電源が切れてしまうために、コントロールができなくなりますので、なんらかの方法で既存のライトのスイッチを常にオンにしておく必要があります。
+* LEDストリップ\
+  WifiやBluetoothで制御できるLEDストリップであればHAからコントロールできます。明るさのコントロールは可能な場合がほとんどですが、LEDストリップの種類によっては白色／昼光色などの色温度を変えることができるもの、RGBで様々な色の照明が可能なのもの、ストリップのLEDの色や明るさなどを場所によってい変えることができる（アドレッサブル）ものもあります。
