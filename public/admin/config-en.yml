@@ -103,6 +103,11 @@ collections:
     label: Devices
     folder: content/devices
     create: true
+    identifier_field: name
+    nested:
+      depth: 2
+      summary: "{{name}}"
+      subfolders: false
     filter:
       field: isTemplate
       value: false
