@@ -55,7 +55,7 @@ __CATEGORY_OPTIONS__
       - label: Context
         name: context
         widget: list
-        required: false
+        required: true
         fields:
           - { label: Description, name: description, widget: text }
           - label: Device
