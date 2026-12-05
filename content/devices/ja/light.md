@@ -4,20 +4,13 @@ isTemplate: false
 created_at: 2026-12-05T02:12:38.000Z
 name: ライト
 created_by: Yamawine408
+updated_at: 2026-12-05T05:13:12.000Z
 language: ja
 type: actuator
-description: 照明
 updated_by: Yamawine408
-updated_at: 2026-12-05T05:13:12Z
----## Overview
-
-照明を点けたり消したりします。
-
-## Home Assistant usage
-
+description: 照明
+---
 照明の種類によっては点灯／消灯だけでなく、明るさや色を変えることができます。
-
-## Variations and considerations
 
 照明をHAで操作するためには以下の方法があります。
 
