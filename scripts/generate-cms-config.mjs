@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const root = process.cwd();
-const templatePath = resolve(root, 'public/admin/config.template.yml');
+const templatePath = resolve(root, 'scripts/config.template.yml');
 const categoriesPath = resolve(root, 'src/data/case-categories.json');
 
 const [template, categoryData] = await Promise.all([
