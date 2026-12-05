@@ -51,6 +51,14 @@ jobs:
 
           before = os.environ['BEFORE_SHA']
           after = os.environ['AFTER_SHA']
+          comparison_base = before
+          if before != '0' * 40 and subprocess.run(
+              ['git', 'cat-file', '-e', f'{before}^{{commit}}'],
+              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+          ).returncode != 0:
+              comparison_base = subprocess.check_output(
+                  ['git', 'rev-parse', f'{after}^'], text=True
+              ).strip()
           actor = os.environ['CONTRIBUTOR']
           now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
           uuid_v4 = re.compile(
@@ -87,7 +95,7 @@ jobs:
 
           changed = subprocess.check_output(
               ['git', 'diff', '--name-only', before, after], text=True
-          ).splitlines() if before != '0' * 40 else all_paths
+          ).splitlines() if comparison_base != '0' * 40 else all_paths
           targets = [name for name in changed if name in docs]
 
           def kind_for(path):
@@ -120,12 +128,12 @@ jobs:
           for name in sorted(targets):
               data, body = docs[name]
               exists_before = before != '0' * 40 and subprocess.run(
-                  ['git', 'cat-file', '-e', f'{before}:{name}'],
+                  ['git', 'cat-file', '-e', f'{comparison_base}:{name}'],
                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
               ).returncode == 0
 
               if exists_before:
-                  old_raw = subprocess.check_output(['git', 'show', f'{before}:{name}'], text=True)
+                  old_raw = subprocess.check_output(['git', 'show', f'{comparison_base}:{name}'], text=True)
                   old_data, _ = parse_document(old_raw, name)
                   data.setdefault('created_by', old_data.get('created_by', actor))
                   data.setdefault('created_at', old_data.get('created_at', now))
