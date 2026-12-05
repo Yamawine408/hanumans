@@ -7,8 +7,9 @@ created_by: Yamawine408
 language: ja
 type: actuator
 description: 照明
----
-## Overview
+updated_by: Yamawine408
+updated_at: 2026-12-05T05:13:12Z
+---## Overview
 
 照明を点けたり消したりします。
 
