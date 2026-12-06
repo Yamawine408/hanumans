@@ -49,7 +49,8 @@ const slugFor = (value) => {
 };
 const items = new Map();
 for (const entry of cases) {
-  for (const description of fields[type](entry.data).filter(Boolean)) {
+  const descriptions = new Set(fields[type](entry.data).filter(Boolean));
+  for (const description of descriptions) {
     if (!items.has(description)) items.set(description, { description, count: 0, slug: slugFor(description) });
     items.get(description).count += 1;
   }
