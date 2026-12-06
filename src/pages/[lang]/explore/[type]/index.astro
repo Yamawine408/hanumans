@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const lang = Astro.params.lang;
+const type = Astro.params.type;
+const labels = {
+  ja: {
+    trigger: { title: '何かが起きたら', intro: '人の検知や温度変化、帰宅など、自動化のきっかけから事例を探せます。', eyebrow: 'TRIGGERS' },
+    context: { title: '状況から探す', intro: '明るさや時刻、在室状況、天候など、判断の際に考慮する状況から事例を探せます。', eyebrow: 'CONTEXTS' },
+    action: { title: 'こうしたい', intro: '照明を点ける、家電を動かす、通知するなど、実現したいことから事例を探せます。', eyebrow: 'ACTIONS' },
+    back: '← トップページへ戻る', count: '件の事例', empty: '該当する項目はまだありません。'
+  },
+  en: {
+    trigger: { title: 'When something happens', intro: 'Find use cases by events such as motion detection, temperature changes, or arriving home.', eyebrow: 'TRIGGERS' },
+    context: { title: 'Browse by context', intro: 'Find use cases by circumstances considered when deciding what to do, such as brightness, time, occupancy, or weather.', eyebrow: 'CONTEXTS' },
+    action: { title: 'What you want to do', intro: 'Find use cases by desired outcomes such as turning on lights, controlling appliances, or sending notifications.', eyebrow: 'ACTIONS' },
+    back: '← Back to home', count: ' use cases', empty: 'There are no items yet.'
+  }
+};
+const typeLabel = labels[lang]?.[type];
+if (!typeLabel) throw new Error('Unknown discovery type');
+
+export async function getStaticPaths() {
+  return ['ja', 'en'].flatMap((language) => ['trigger', 'context', 'action'].map((kind) => ({
+    params: { lang: language, type: kind }
+  })));
+}
+
+const entries = await getCollection('cases', ({ data }) => !data.isTemplate);
+const ids = [...new Set(entries.map((entry) => entry.data.case_id))];
+const fallback = lang === 'ja' ? 'en' : 'ja';
+const cases = ids.map((id) =>
+  entries.find((entry) => entry.data.case_id === id && entry.data.language === lang)
+  ?? entries.find((entry) => entry.data.case_id === id && entry.data.language === fallback)
+).filter(Boolean);
+
+const fields = {
+  trigger: (data) => [data.trigger?.description, data.paired_trigger?.description],
+  context: (data) => [...(data.context ?? []).map((item) => item.description), ...(data.paired_context ?? []).map((item) => item.description)],
+  action: (data) => [data.action?.description, data.paired_action?.description]
+};
+const slugFor = (value) => {
+  let hash = 0;
+  for (const char of value) hash = (hash * 31 + char.codePointAt(0)) >>> 0;
+  const readable = value.normalize('NFKC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 48);
+  return (readable || 'item') + '-' + hash.toString(36);
+};
+const items = new Map();
+for (const entry of cases) {
+  for (const description of fields[type](entry.data).filter(Boolean)) {
+    if (!items.has(description)) items.set(description, { description, count: 0, slug: slugFor(description) });
+    items.get(description).count += 1;
+  }
+}
+const sortedItems = [...items.values()].sort((a, b) => a.description.localeCompare(b.description, lang));
+const title = typeLabel.title;
+---
+<BaseLayout title={title + ' | HAnumans'} description={typeLabel.intro} lang={lang}>
+<section class="discovery-page">
+  <p class="eyebrow">{typeLabel.eyebrow}</p>
+  <h1>{title}</h1>
+  <p class="intro">{typeLabel.intro}</p>
+  {sortedItems.length > 0 ? <ul class="item-list">
+    {sortedItems.map((item) => <li>
+      <a href={baseUrl + lang + '/explore/' + type + '/' + encodeURIComponent(item.slug) + '/'}>
+        <span>{item.description}</span><span class="count">{item.count}{labels[lang].count}</span>
+      </a>
+    </li>)}
+  </ul> : <p class="empty">{labels[lang].empty}</p>}
+  <a class="back" href={baseUrl + lang + '/'}>{labels[lang].back}</a>
+</section>
+</BaseLayout>
+<style>
+.discovery-page{max-width:900px;margin:2rem auto 4rem;padding:0 1rem}.eyebrow{color:var(--muted);letter-spacing:.12em;font-size:.8rem}.intro{color:var(--muted);line-height:1.75;margin-bottom:2rem}.item-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--border,rgba(128,128,128,.25))}.item-list li{border-bottom:1px solid var(--border,rgba(128,128,128,.25))}.item-list a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem .25rem;color:inherit;text-decoration:none;line-height:1.6}.item-list a:hover{text-decoration:underline;text-underline-offset:3px}.count{flex:none;color:var(--muted);font-size:.82rem}.empty{color:var(--muted)}.back{display:inline-block;margin-top:2rem;color:inherit;text-decoration:none;opacity:.8}
+</style>
