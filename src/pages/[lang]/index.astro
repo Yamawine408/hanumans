@@ -145,6 +145,7 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
           ) : (
             <p class="empty-note">{copy.noItems}</p>
           )}
+          <a class="browse-more" href={baseUrl + lang + '/explore/trigger/'}>{copy.more}<span aria-hidden="true">↗</span></a>
         </div>
         <div class="browse-panel">
           <div class="browse-panel-heading"><span class="browse-index">02</span><div><h3>{copy.contexts}</h3><p>{copy.contextsDesc}</p></div></div>
