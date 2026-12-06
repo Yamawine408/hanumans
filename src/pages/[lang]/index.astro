@@ -41,9 +41,7 @@ const copy = isJa ? {
   network: 'ネットワーク・通信',
   networkDesc: 'Wi-Fi、Zigbee、Bluetooth、MQTTなど、機器をつなぐ仕組みを知る。',
   noCases: '活用事例は準備中です。これから少しずつ追加していきます。',
-  noItems: '事例が追加されると、ここから探せるようになります。',
   language: 'English',
-  caseCount: '件の事例',
   more: 'もっと見る'
 } : {
   title: 'Make your home smarter\nwith Home Assistant.',
@@ -75,9 +73,7 @@ const copy = isJa ? {
   network: 'Networks & communication',
   networkDesc: 'Understand how devices connect through Wi-Fi, Zigbee, Bluetooth, MQTT, and more.',
   noCases: 'Use cases are coming soon. New examples will be added here.',
-  noItems: 'As use cases are added, you will be able to explore them here.',
   language: '日本語',
-  caseCount: ' use cases',
   more: 'Explore'
 };
 
@@ -92,18 +88,6 @@ const cases = caseIds
   .sort((a, b) => new Date(b.data.updated_at ?? b.data.created_at ?? 0).getTime() - new Date(a.data.updated_at ?? a.data.created_at ?? 0).getTime());
 
 const latestCases = cases.slice(0, 3);
-const discoveryItems = (field) => {
-  const seen = new Set();
-  return cases.flatMap((entry) => {
-    const description = entry.data[field]?.description;
-    if (!description || seen.has(description)) return [];
-    seen.add(description);
-    return [{ description, caseId: entry.data.case_id }];
-  }).slice(0, 4);
-};
-const triggerItems = discoveryItems('trigger');
-const actionItems = discoveryItems('action');
-const contextItems = [...new Set(cases.flatMap((entry) => [...(entry.data.context ?? []), ...(entry.data.paired_context ?? [])].map((item) => item.description)))].slice(0, 4);
 const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
 ---
 
@@ -140,29 +124,14 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
       <div class="browse-grid">
         <div class="browse-panel">
           <div class="browse-panel-heading"><span class="browse-index">01</span><div><h3>{copy.triggers}</h3><p>{copy.triggersDesc}</p></div></div>
-          {triggerItems.length > 0 ? (
-            <ul class="discovery-list">{triggerItems.map((item) => <li><a href={baseUrl + lang + '/explore/trigger/'}>{item.description}<span aria-hidden="true">↗</span></a></li>)}</ul>
-          ) : (
-            <p class="empty-note">{copy.noItems}</p>
-          )}
           <a class="browse-more" href={baseUrl + lang + '/explore/trigger/'}>{copy.more}<span aria-hidden="true">↗</span></a>
         </div>
         <div class="browse-panel">
           <div class="browse-panel-heading"><span class="browse-index">02</span><div><h3>{copy.contexts}</h3><p>{copy.contextsDesc}</p></div></div>
-          {contextItems.length > 0 ? (
-            <ul class="discovery-list">{contextItems.map((description) => <li><a href={baseUrl + lang + '/explore/context/'}>{description}<span aria-hidden="true">↗</span></a></li>)}</ul>
-          ) : (
-            <p class="empty-note">{copy.noItems}</p>
-          )}
           <a class="browse-more" href={baseUrl + lang + '/explore/context/'}>{copy.more}<span aria-hidden="true">↗</span></a>
         </div>
         <div class="browse-panel">
           <div class="browse-panel-heading"><span class="browse-index">03</span><div><h3>{copy.actions}</h3><p>{copy.actionsDesc}</p></div></div>
-          {actionItems.length > 0 ? (
-            <ul class="discovery-list">{actionItems.map((item) => <li><a href={baseUrl + lang + '/explore/action/'}>{item.description}<span aria-hidden="true">↗</span></a></li>)}</ul>
-          ) : (
-            <p class="empty-note">{copy.noItems}</p>
-          )}
           <a class="browse-more" href={baseUrl + lang + '/explore/action/'}>{copy.more}<span aria-hidden="true">↗</span></a>
         </div>
       </div>
