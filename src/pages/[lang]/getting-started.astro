@@ -1,34 +1,33 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const lang = Astro.params.lang;
-export function getStaticPaths() { return ['ja', 'en'].map((lang) => ({ params: { lang } })); }
+import { Content as JapaneseContent, frontmatter as japaneseFrontmatter } from '../../content/pages/getting-started/ja.md';
+import { Content as EnglishContent, frontmatter as englishFrontmatter } from '../../content/pages/getting-started/en.md';
+
+const lang = Astro.params.lang ?? 'en';
+export function getStaticPaths() {
+  return ['ja', 'en'].map((lang) => ({ params: { lang } }));
+}
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
-const copy = {
-  ja: {
-    title: 'Home Assistantの始め方', description: 'Home Assistantを始めるためのガイドです。',
-    eyebrow: 'GETTING STARTED', heading: 'Home Assistantを始めよう',
-    intro: 'Home Assistantに興味を持った方に向けた、導入ガイドです。',
-    status: 'このガイドは準備中です。内容を順次追加していきます。',
-    official: 'Home Assistant公式の導入ガイドを見る', about: 'Home Assistantとは？', back: 'トップページへ戻る', switch: 'English'
-  },
-  en: {
-    title: 'Getting started with Home Assistant', description: 'A beginner guide to getting started with Home Assistant.',
-    eyebrow: 'GETTING STARTED', heading: 'Get started with Home Assistant',
-    intro: 'A guide for anyone who is interested in setting up Home Assistant.',
-    status: 'This guide is being prepared. More content will be added soon.',
-    official: 'Read the official Home Assistant getting started guide', about: 'What is Home Assistant?', back: 'Back to home', switch: '日本語'
-  }
-};
-const text = copy[lang] ?? copy.en;
+const isJapanese = lang === 'ja';
+const page = isJapanese ? japaneseFrontmatter : englishFrontmatter;
+const Content = isJapanese ? JapaneseContent : EnglishContent;
+const labels = isJapanese
+  ? { eyebrow: 'GETTING STARTED', about: 'Home Assistantとは？', back: 'トップページへ戻る', switch: 'English' }
+  : { eyebrow: 'GETTING STARTED', about: 'What is Home Assistant?', back: 'Back to home', switch: '日本語' };
 ---
-<BaseLayout title={text.title} description={text.description} lang={lang}>
+<BaseLayout title={page.title} description={page.description} lang={lang}>
   <main class="getting-page">
-    <div class="page-top"><p class="eyebrow">{text.eyebrow}</p><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/getting-started/'}>{text.switch}</a></div>
-    <h1>{text.heading}</h1><p class="intro">{text.intro}</p>
-    <section class="guide-note"><p>{text.status}</p><a href="https://www.home-assistant.io/getting-started/" target="_blank" rel="noreferrer">{text.official} ↗</a></section>
-    <nav class="page-nav"><a href={baseUrl + lang + '/home-assistant/'}>{text.about} →</a><a href={baseUrl + lang + '/'}>{text.back}</a></nav>
+    <div class="page-top">
+      <p class="eyebrow">{labels.eyebrow}</p>
+      <a href={baseUrl + (isJapanese ? 'en' : 'ja') + '/getting-started/'}>{labels.switch}</a>
+    </div>
+    <div class="markdown-content"><Content /></div>
+    <nav class="page-nav">
+      <a href={baseUrl + lang + '/home-assistant/'}>{labels.about} →</a>
+      <a href={baseUrl + lang + '/'}>{labels.back}</a>
+    </nav>
   </main>
 </BaseLayout>
 <style>
-.getting-page{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 4rem}.page-top{display:flex;justify-content:space-between;align-items:center}.page-top a{color:inherit;text-underline-offset:4px}.eyebrow{margin:0;color:#43856d;font-size:.75rem;font-weight:750;letter-spacing:.15em}h1{margin:2rem 0 1rem;font-size:clamp(2rem,5vw,3.5rem);line-height:1.2}.intro{max-width:700px;color:var(--muted);font-size:1.1rem;line-height:1.8}.guide-note{margin:3rem 0;padding:2rem;border:1px solid var(--border,rgba(34,61,53,.15));border-radius:20px;background:var(--card,rgba(128,128,128,.035))}.guide-note p{color:var(--muted);line-height:1.7}.guide-note a{display:inline-block;margin-top:.5rem;color:inherit;font-weight:700;text-underline-offset:4px}.page-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border,rgba(34,61,53,.15))}.page-nav a{color:inherit;text-decoration:none;font-weight:700}
+.getting-page{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 4rem}.page-top{display:flex;justify-content:space-between;align-items:center}.page-top a{color:inherit;text-underline-offset:4px}.eyebrow{margin:0;color:#43856d;font-size:.75rem;font-weight:750;letter-spacing:.15em}.markdown-content :global(h1){margin:2rem 0 1rem;font-size:clamp(2rem,5vw,3.5rem);line-height:1.2}.markdown-content :global(p){max-width:700px;color:var(--muted);font-size:1.1rem;line-height:1.8}.markdown-content :global(p + p){margin-top:3rem;padding:2rem;border:1px solid var(--border,rgba(34,61,53,.15));border-radius:20px;background:var(--card,rgba(128,128,128,.035))}.markdown-content :global(a){display:inline-block;color:inherit;font-weight:700;text-underline-offset:4px}.page-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border,rgba(34,61,53,.15))}.page-nav a{color:inherit;text-decoration:none;font-weight:700}
 </style>
