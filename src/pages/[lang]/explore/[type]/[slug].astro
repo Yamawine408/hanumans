@@ -10,7 +10,7 @@ const labels = {
 const slugFor = (value) => {
   let hash = 0;
   for (const char of value) hash = (hash * 31 + char.codePointAt(0)) >>> 0;
-  const readable = value.normalize('NFKC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 48);
+  const readable = value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 48);
   return (readable || 'item') + '-' + hash.toString(36);
 };
 const fields = {
