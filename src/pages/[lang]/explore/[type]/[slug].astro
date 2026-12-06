@@ -19,6 +19,20 @@ const fields = {
   action: (data) => [data.action?.description, data.paired_action?.description]
 };
 export async function getStaticPaths() {
+  // Astro executes getStaticPaths in an isolated build context, so keep
+  // its helper functions inside this function rather than closing over
+  // module-level constants.
+  const slugForPath = (value) => {
+    let hash = 0;
+    for (const char of value) hash = (hash * 31 + char.codePointAt(0)) >>> 0;
+    const readable = value.normalize('NFKC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 48);
+    return (readable || 'item') + '-' + hash.toString(36);
+  };
+  const fieldsForPath = {
+    trigger: (data) => [data.trigger?.description, data.paired_trigger?.description],
+    context: (data) => [...(data.context ?? []).map((item) => item.description), ...(data.paired_context ?? []).map((item) => item.description)],
+    action: (data) => [data.action?.description, data.paired_action?.description]
+  };
   const entries = await getCollection('cases', ({ data }) => !data.isTemplate);
   const ids = [...new Set(entries.map((entry) => entry.data.case_id))];
   return ['ja', 'en'].flatMap((language) => {
@@ -28,9 +42,9 @@ export async function getStaticPaths() {
       ?? entries.find((entry) => entry.data.case_id === id && entry.data.language === fallback)
     ).filter(Boolean);
     return ['trigger', 'context', 'action'].flatMap((kind) => {
-      const descriptions = new Set(cases.flatMap((entry) => fields[kind](entry.data).filter(Boolean)));
+      const descriptions = new Set(cases.flatMap((entry) => fieldsForPath[kind](entry.data).filter(Boolean)));
       return [...descriptions].map((description) => ({
-        params: { lang: language, type: kind, slug: slugFor(description) },
+        params: { lang: language, type: kind, slug: slugForPath(description) },
         props: { description }
       }));
     });
