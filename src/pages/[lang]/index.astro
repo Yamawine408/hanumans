@@ -22,10 +22,12 @@ const copy = isJa ? {
   context: 'Context',
   action: 'Action',
   browseEyebrow: 'EXPLORE IDEAS',
-  browseTitle: 'きっかけや、やりたいことから探す',
-  browseIntro: '「何が起きたら？」からも、「何をしたい？」からも、事例を探せます。',
+  browseTitle: 'きっかけ・状況・やりたいことから探す',
+  browseIntro: 'Trigger・Context・Actionの3つの視点から、活用事例を探せます。',
   triggers: '何かが起きたら',
   triggersDesc: '人の検知、温度変化、帰宅など。自動化のきっかけから探す。',
+  contexts: '状況',
+  contextsDesc: '明るさ、時刻、在室状況、天候など。判断の際に考慮する状況から探す。',
   actions: 'こうしたい',
   actionsDesc: '照明を点ける、家電を動かす、通知する。実現したいことから探す。',
   latestEyebrow: 'LATEST CASES',
@@ -54,12 +56,14 @@ const copy = isJa ? {
   context: 'Context',
   action: 'Action',
   browseEyebrow: 'EXPLORE IDEAS',
-  browseTitle: 'Browse by trigger or desired action',
-  browseIntro: 'Start with what happens, or with what you want to achieve.',
+  browseTitle: 'Browse by trigger, context, or action',
+  browseIntro: 'Explore use cases from three perspectives: what happens, the context, and what you want to do.',
   triggers: 'When something happens',
   triggersDesc: 'Explore triggers such as motion, temperature changes, or arriving home.',
   actions: 'What you want to do',
   actionsDesc: 'Explore outcomes such as turning on lights, controlling devices, or sending notifications.',
+  contexts: 'Context',
+  contextsDesc: 'Explore circumstances such as brightness, time, occupancy, and weather.',
   latestEyebrow: 'LATEST CASES',
   latestTitle: 'Recently added use cases',
   allCases: 'Browse all use cases',
@@ -99,6 +103,7 @@ const discoveryItems = (field) => {
 };
 const triggerItems = discoveryItems('trigger');
 const actionItems = discoveryItems('action');
+const contextItems = [...new Set(cases.flatMap((entry) => [...(entry.data.context ?? []), ...(entry.data.paired_context ?? [])].map((item) => item.description)))].slice(0, 4);
 const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
 ---
 
@@ -136,18 +141,28 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
         <div class="browse-panel">
           <div class="browse-panel-heading"><span class="browse-index">01</span><div><h3>{copy.triggers}</h3><p>{copy.triggersDesc}</p></div></div>
           {triggerItems.length > 0 ? (
-            <ul class="discovery-list">{triggerItems.map((item) => <li><a href={caseUrl(item.caseId)}>{item.description}<span aria-hidden="true">↗</span></a></li>)}</ul>
+            <ul class="discovery-list">{triggerItems.map((item) => <li><a href={baseUrl + lang + '/explore/trigger/'}>{item.description}<span aria-hidden="true">↗</span></a></li>)}</ul>
           ) : (
             <p class="empty-note">{copy.noItems}</p>
           )}
         </div>
         <div class="browse-panel">
-          <div class="browse-panel-heading"><span class="browse-index">02</span><div><h3>{copy.actions}</h3><p>{copy.actionsDesc}</p></div></div>
-          {actionItems.length > 0 ? (
-            <ul class="discovery-list">{actionItems.map((item) => <li><a href={caseUrl(item.caseId)}>{item.description}<span aria-hidden="true">↗</span></a></li>)}</ul>
+          <div class="browse-panel-heading"><span class="browse-index">02</span><div><h3>{copy.contexts}</h3><p>{copy.contextsDesc}</p></div></div>
+          {contextItems.length > 0 ? (
+            <ul class="discovery-list">{contextItems.map((description) => <li><a href={baseUrl + lang + '/explore/context/'}>{description}<span aria-hidden="true">↗</span></a></li>)}</ul>
           ) : (
             <p class="empty-note">{copy.noItems}</p>
           )}
+          <a class="browse-more" href={baseUrl + lang + '/explore/context/'}>{copy.more}<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="browse-panel">
+          <div class="browse-panel-heading"><span class="browse-index">03</span><div><h3>{copy.actions}</h3><p>{copy.actionsDesc}</p></div></div>
+          {actionItems.length > 0 ? (
+            <ul class="discovery-list">{actionItems.map((item) => <li><a href={baseUrl + lang + '/explore/action/'}>{item.description}<span aria-hidden="true">↗</span></a></li>)}</ul>
+          ) : (
+            <p class="empty-note">{copy.noItems}</p>
+          )}
+          <a class="browse-more" href={baseUrl + lang + '/explore/action/'}>{copy.more}<span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -222,7 +237,8 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
 .text-link{display:inline-flex;align-items:center;gap:.65rem;flex:none;color:var(--text,inherit);font-size:.9rem;font-weight:700;text-decoration:none}
 .text-link:hover{text-decoration:underline;text-underline-offset:4px}
 .browse-section{padding-block:1rem 4rem}
-.browse-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.browse-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.browse-more{display:inline-flex;gap:.55rem;margin-top:1rem;color:inherit;font-size:.88rem;font-weight:700;text-decoration:none}.browse-more:hover{text-decoration:underline;text-underline-offset:3px}
 .browse-panel{padding:1.5rem;border:1px solid var(--border,rgba(34,61,53,.15));border-radius:20px;background:var(--card,rgba(128,128,128,.025))}
 .browse-panel-heading{display:flex;gap:1rem;align-items:flex-start;min-height:108px}
 .browse-index{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:rgba(67,133,109,.12);color:#36785e;font-size:.78rem;font-weight:800}
