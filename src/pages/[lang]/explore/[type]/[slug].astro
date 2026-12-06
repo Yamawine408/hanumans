@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const labels = {
+  ja: { trigger: '何かが起きたら', context: '状況', action: 'こうしたい', back: '← 項目一覧へ戻る', cases: '該当する事例', empty: 'この項目を含む事例はありません。' },
+  en: { trigger: 'When something happens', context: 'Context', action: 'What you want to do', back: '← Back to items', cases: 'Matching use cases', empty: 'No use cases include this item.' }
+};
+const typeNames = { trigger: 'trigger', context: 'context', action: 'action' };
+const slugFor = (value) => {
+  let hash = 0;
+  for (const char of value) hash = (hash * 31 + char.codePointAt(0)) >>> 0;
+  const readable = value.normalize('NFKC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 48);
+  return (readable || 'item') + '-' + hash.toString(36);
+};
+const fields = {
+  trigger: (data) => [data.trigger?.description, data.paired_trigger?.description],
+  context: (data) => [...(data.context ?? []).map((item) => item.description), ...(data.paired_context ?? []).map((item) => item.description)],
+  action: (data) => [data.action?.description, data.paired_action?.description]
+};
+export async function getStaticPaths() {
+  const entries = await getCollection('cases', ({ data }) => !data.isTemplate);
+  const ids = [...new Set(entries.map((entry) => entry.data.case_id))];
+  return ['ja', 'en'].flatMap((language) => {
+    const fallback = language === 'ja' ? 'en' : 'ja';
+    const cases = ids.map((id) =>
+      entries.find((entry) => entry.data.case_id === id && entry.data.language === language)
+      ?? entries.find((entry) => entry.data.case_id === id && entry.data.language === fallback)
+    ).filter(Boolean);
+    return ['trigger', 'context', 'action'].flatMap((kind) => {
+      const descriptions = new Set(cases.flatMap((entry) => fields[kind](entry.data).filter(Boolean)));
+      return [...descriptions].map((description) => ({
+        params: { lang: language, type: kind, slug: encodeURIComponent(slugFor(description)) },
+        props: { description }
+      }));
+    });
+  });
+}
+const { lang, type, slug } = Astro.params;
+const { description } = Astro.props;
+const entries = await getCollection('cases', ({ data }) => !data.isTemplate);
+const ids = [...new Set(entries.map((entry) => entry.data.case_id))];
+const fallback = lang === 'ja' ? 'en' : 'ja';
+const cases = ids.map((id) =>
+  entries.find((entry) => entry.data.case_id === id && entry.data.language === lang)
+  ?? entries.find((entry) => entry.data.case_id === id && entry.data.language === fallback)
+).filter((entry) => fields[type](entry.data).includes(description));
+const title = labels[lang][type];
+const listUrl = baseUrl + lang + '/explore/' + type + '/';
+---
+<BaseLayout title={description + ' | HAnumans'} description={description} lang={lang}>
+<section class="discovery-page">
+  <p class="eyebrow">{title}</p>
+  <h1>{description}</h1>
+  <h2>{labels[lang].cases}</h2>
+  {cases.length > 0 ? <ul class="case-list">
+    {cases.map((entry) => <li><a href={baseUrl + lang + '/cases/' + entry.data.case_id + '/'}>{entry.data.title}<span aria-hidden="true">↗</span></a></li>)}
+  </ul> : <p class="empty">{labels[lang].empty}</p>}
+  <a class="back" href={listUrl}>{labels[lang].back}</a>
+</section>
+</BaseLayout>
+<style>
+.discovery-page{max-width:900px;margin:2rem auto 4rem;padding:0 1rem}.eyebrow{color:var(--muted);letter-spacing:.12em;font-size:.8rem}.discovery-page h2{margin-top:2.5rem;font-size:1.2rem}.case-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--border,rgba(128,128,128,.25))}.case-list li{border-bottom:1px solid var(--border,rgba(128,128,128,.25))}.case-list a{display:flex;justify-content:space-between;gap:1rem;padding:1rem .25rem;color:inherit;text-decoration:none;line-height:1.6}.case-list a:hover{text-decoration:underline;text-underline-offset:3px}.empty{color:var(--muted)}.back{display:inline-block;margin-top:2rem;color:inherit;text-decoration:none;opacity:.8}
+</style>
