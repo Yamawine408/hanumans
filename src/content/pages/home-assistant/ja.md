@@ -25,7 +25,7 @@ description: Home Assistantの基本と、スマートホームでできるこ�
 
 ### Largest Home Automation Community
 
-2026年12月現在、世界で25万人以上の人々がHome Assistantを使っています。
+2026年12月現在、世界で75万人以上の人々がHome Assistantを使っています（[Home Assistant Analytics](https://analytics.home-assistant.io)）。
 
 ## 他のホームオートメーションとどう違うの？
 
@@ -42,4 +42,5 @@ description: Home Assistantの基本と、スマートホームでできるこ�
 
 もしすでになんらかのメーカー提供のホームオートメーションを実現していたら、次のステップとして是非Home Assistantの導入を検討してみてください。
 
-[Home Assistant 公式サイト](https://www.home-assistant.io/)
+* [Home Assistant 公式サイト](https://www.home-assistant.io/)
+* [【スマートホームは結局どれ？】有名スマプ4つを徹底比較！](https://www.youtube.com/watch?v=5EF1A2TDeE4)
