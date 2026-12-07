@@ -15,6 +15,7 @@ const copy = isJa ? {
   title: 'Home Assistantで、\n暮らしの可能性を広げよう。',
   intro: '「こんなことできる？」から始まる、Home Assistantのアイデアと活用事例。',
   exploreCases: '活用事例を見る',
+  contribute: '投稿する',
   startHere: 'Home Assistantが初めての方へ',
   beginnerWhat: 'Home Assistantとは？',
   beginnerStart: '始め方ガイド',
@@ -48,6 +49,7 @@ const copy = isJa ? {
   title: 'Make your home smarter\nwith Home Assistant.',
   intro: 'Ideas and practical use cases that answer the question: “What can I do with Home Assistant?”',
   exploreCases: 'Explore use cases',
+  contribute: 'Contribute',
   startHere: 'New to Home Assistant?',
   beginnerWhat: 'What is Home Assistant?',
   beginnerStart: 'Getting started',
@@ -104,7 +106,7 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
         <p class="hero-brand">HAnumans</p>
         <h1>{copy.title}</h1>
         <p class="hero-copy">{copy.intro}</p>
-        <a class="primary-cta" href={baseUrl + lang + '/cases/'}>{copy.exploreCases}<span aria-hidden="true">→</span></a>
+        <a class="primary-cta" href={baseUrl + lang + '/cases/'}>{copy.exploreCases}<span aria-hidden="true">→</span></a><a class="contribute-cta" href={baseUrl + lang + '/contribute/'}>{copy.contribute}<span aria-hidden="true">↗</span></a></div>
         <nav class="hero-beginner" aria-label={copy.startHere}>
           <span>{copy.startHere}</span>
           <a href={baseUrl + lang + '/home-assistant/'}>{copy.beginnerWhat}<span aria-hidden="true">↗</span></a>
@@ -194,6 +196,9 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
 .hero-copy{max-width:560px;margin:0 0 1.8rem;color:#d9e9e1;font-size:1.05rem;line-height:1.8}
 .primary-cta{display:inline-flex;align-items:center;gap:1.6rem;padding:.85rem 1.15rem;border-radius:999px;background:#f5fbf7;color:#17483d;text-decoration:none;font-weight:750;transition:transform .18s ease,background .18s ease}
 .primary-cta:hover{transform:translateY(-2px);background:#dff1e7}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem}
+.contribute-cta{display:inline-flex;align-items:center;gap:.7rem;padding:.82rem 1.1rem;border:1px solid rgba(217,239,227,.5);border-radius:999px;color:#f5fbf7;text-decoration:none;font-weight:700;transition:background .18s ease,border-color .18s ease}
+.contribute-cta:hover{background:rgba(245,251,247,.12);border-color:rgba(217,239,227,.8)}
 .primary-cta span{font-size:1.2rem}
 .hero-beginner{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1.1rem;margin-top:1.5rem;color:#c4e0d2;font-size:.82rem}
 .hero-beginner>span{width:100%;color:#a9cdbb;font-size:.7rem;font-weight:750;letter-spacing:.1em}
