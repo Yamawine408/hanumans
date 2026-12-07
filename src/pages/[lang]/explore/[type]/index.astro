@@ -51,8 +51,9 @@ const items = new Map();
 for (const entry of cases) {
   const descriptions = new Set(fields[type](entry.data).filter(Boolean));
   for (const description of descriptions) {
-    if (!items.has(description)) items.set(description, { description, count: 0, slug: slugFor(description) });
+    if (!items.has(description)) items.set(description, { description, count: 0, slug: slugFor(description), caseIds: [] });
     items.get(description).count += 1;
+    items.get(description).caseIds.push(entry.data.case_id);
   }
 }
 const sortedItems = [...items.values()].sort((a, b) => a.description.localeCompare(b.description, lang));
@@ -65,7 +66,7 @@ const title = typeLabel.title;
   <p class="intro">{typeLabel.intro}</p>
   {sortedItems.length > 0 ? <ul class="item-list">
     {sortedItems.map((item) => <li>
-      <a href={baseUrl + lang + '/explore/' + type + '/' + encodeURIComponent(item.slug) + '/'}>
+      <a href={item.count === 1 ? baseUrl + lang + '/cases/' + item.caseIds[0] + '/' : baseUrl + lang + '/explore/' + type + '/' + encodeURIComponent(item.slug) + '/'}>
         <span>{item.description}</span><span class="count">{item.count}{labels[lang].count}</span>
       </a>
     </li>)}
