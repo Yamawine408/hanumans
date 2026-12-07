@@ -42,7 +42,8 @@ const copy = isJa ? {
   networkDesc: 'Wi-Fi、Zigbee、Bluetooth、MQTTなど、機器をつなぐ仕組みを知る。',
   noCases: '活用事例は準備中です。これから少しずつ追加していきます。',
   language: 'English',
-  more: 'もっと見る'
+  more: 'もっと見る',
+  contributors: '投稿者一覧'
 } : {
   title: 'Make your home smarter\nwith Home Assistant.',
   intro: 'Ideas and practical use cases that answer the question: “What can I do with Home Assistant?”',
@@ -74,7 +75,8 @@ const copy = isJa ? {
   networkDesc: 'Understand how devices connect through Wi-Fi, Zigbee, Bluetooth, MQTT, and more.',
   noCases: 'Use cases are coming soon. New examples will be added here.',
   language: '日本語',
-  more: 'Explore'
+  more: 'Explore',
+  contributors: 'Contributors'
 };
 
 const categoryLabel = (id) => caseCategoryData.categories.find((item) => item.id === id)?.name?.[lang] ?? id;
@@ -169,6 +171,10 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
           </a>
         </div>
       </div>
+    </section>
+
+    <section class="contributors-section section-wrap">
+      <a class="text-link" href={baseUrl + lang + '/contributors/'}>{copy.contributors}<span aria-hidden="true">↗</span></a>
     </section>
 
   </div>
