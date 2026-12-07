@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Content as JapaneseGeneral } from '../../content/pages/contribute/ja.md';
+import { Content as EnglishGeneral } from '../../content/pages/contribute/en.md';
+import { Content as JapaneseDevices } from '../../content/pages/contribute/devices/ja.md';
+import { Content as EnglishDevices } from '../../content/pages/contribute/devices/en.md';
+import { Content as JapaneseCases } from '../../content/pages/contribute/cases/ja.md';
+import { Content as EnglishCases } from '../../content/pages/contribute/cases/en.md';
+
+const lang = Astro.params.lang ?? 'en';
+export function getStaticPaths() {
+  return ['ja', 'en'].map((lang) => ({ params: { lang } }));
+}
+
+const isJapanese = lang === 'ja';
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const cmsBase = baseUrl + 'admin/?lang=' + lang;
+const GeneralContent = isJapanese ? JapaneseGeneral : EnglishGeneral;
+const DevicesContent = isJapanese ? JapaneseDevices : EnglishDevices;
+const CasesContent = isJapanese ? JapaneseCases : EnglishCases;
+const labels = isJapanese ? {
+  eyebrow: 'CONTRIBUTE',
+  switch: 'English',
+  devices: 'Devices — デバイス情報を投稿する',
+  cases: 'Cases — 活用事例を投稿する',
+  devicesCta: 'DevicesをCMSで作成・編集する',
+  casesCta: 'CasesをCMSで作成・編集する',
+  finalTitle: '投稿を始める',
+  finalCopy: '入力する内容に合わせてCMSを開いてください。CMSで日本語・英語の画面を選び、内容を入力・確認して公開します。',
+  cms: 'CMSを開く',
+  back: 'トップページへ戻る',
+  note: 'CMSへのアクセスにはGitHub認証が必要です。'
+} : {
+  eyebrow: 'CONTRIBUTE',
+  switch: '日本語',
+  devices: 'Devices — Contribute device information',
+  cases: 'Cases — Contribute a use case',
+  devicesCta: 'Create or edit a Device in the CMS',
+  casesCta: 'Create or edit a Case in the CMS',
+  finalTitle: 'Start contributing',
+  finalCopy: 'Open the CMS for the type of content you want to add. Choose the matching language, enter and review your content, then publish it.',
+  cms: 'Open the CMS',
+  back: 'Back to home',
+  note: 'GitHub authentication is required to access the CMS.'
+};
+const devicesCmsUrl = cmsBase + '#/collections/devices';
+const casesCmsUrl = cmsBase + '#/collections/cases';
+---
+
+<BaseLayout title={isJapanese ? '投稿ガイド' : 'Contribute'} description={isJapanese ? 'HAnumansへの投稿方法と入力時の注意事項。' : 'Guidelines for contributing to HAnumans.'} lang={lang}>
+  <main class="contribute-page">
+    <div class="contribute-top">
+      <p class="contribute-eyebrow">{labels.eyebrow}</p>
+      <a class="language-link" href={baseUrl + (isJapanese ? 'en' : 'ja') + '/contribute/'} lang={isJapanese ? 'en' : 'ja'}>{labels.switch}</a>
+    </div>
+
+    <section class="guide-section general-section">
+      <GeneralContent />
+    </section>
+
+    <section class="guide-section" id="devices">
+      <div class="guide-section-heading">
+        <span class="guide-number">01</span>
+        <h2>{labels.devices}</h2>
+      </div>
+      <DevicesContent />
+      <div class="guide-action">
+        <a class="guide-cta" href={devicesCmsUrl}>{labels.devicesCta}<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="guide-section" id="cases">
+      <div class="guide-section-heading">
+        <span class="guide-number">02</span>
+        <h2>{labels.cases}</h2>
+      </div>
+      <CasesContent />
+      <div class="guide-action">
+        <a class="guide-cta" href={casesCmsUrl}>{labels.casesCta}<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="guide-section final-section">
+      <h2>{labels.finalTitle}</h2>
+      <p>{labels.finalCopy}</p>
+      <div class="final-actions">
+        <a class="guide-cta" href={cmsBase}>{labels.cms}<span aria-hidden="true">↗</span></a>
+        <a class="back-link" href={baseUrl + lang + '/'}>{labels.back}</a>
+      </div>
+      <p class="auth-note">{labels.note}</p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+.contribute-page{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 4.5rem;color:var(--text,inherit)}
+.contribute-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.75rem}
+.contribute-eyebrow{margin:0;color:#43856d;font-size:.75rem;font-weight:800;letter-spacing:.16em}
+.language-link{color:inherit;text-underline-offset:4px;font-size:.9rem}
+.guide-section{padding:2.25rem 0;border-top:1px solid var(--border,rgba(128,128,128,.2))}
+.general-section{padding-top:0;border-top:0}
+.guide-section :global(h1){margin:0 0 1rem;font-size:clamp(2rem,5vw,3.35rem);line-height:1.15;letter-spacing:-.035em}
+.guide-section :global(h2){margin:2rem 0 .8rem;font-size:1.45rem;line-height:1.3}
+.guide-section :global(h3){margin:1.5rem 0 .55rem;font-size:1.12rem}
+.guide-section :global(p),.guide-section :global(li){line-height:1.8}
+.guide-section :global(p){margin:.65rem 0}
+.guide-section :global(ul){padding-left:1.35rem}
+.guide-section :global(li){padding-left:.15rem;margin:.25rem 0}
+.guide-section :global(hr){margin:2rem 0;border:0;border-top:1px solid var(--border,rgba(128,128,128,.2))}
+.guide-section :global(a){color:inherit;text-underline-offset:3px}
+.guide-section-heading{display:flex;align-items:center;gap:.85rem;margin-bottom:1.25rem}
+.guide-section-heading h2{margin:0!important;font-size:1.65rem!important}
+.guide-number{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:rgba(67,133,109,.12);color:#36785e;font-size:.78rem;font-weight:800}
+.guide-action{margin-top:1.5rem;padding:1.1rem 1.2rem;border:1px solid var(--border,rgba(128,128,128,.2));border-radius:16px;background:var(--card,rgba(128,128,128,.035))}
+.guide-cta{display:inline-flex;align-items:center;gap:1rem;padding:.8rem 1.1rem;border-radius:999px;background:#176b4d;color:#fff!important;text-decoration:none;font-weight:750;transition:transform .18s ease,background .18s ease}
+.guide-cta:hover{transform:translateY(-2px);background:#12563e}
+.final-section{margin-top:1rem;padding:2rem;border:1px solid var(--border,rgba(128,128,128,.2));border-radius:20px;background:var(--card,rgba(128,128,128,.035))}
+.final-section h2{margin:0 0 .7rem!important}
+.final-section>p{color:var(--muted)}
+.final-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem;margin-top:1.25rem}
+.back-link{color:inherit;text-underline-offset:4px;font-weight:650}
+.auth-note{font-size:.82rem!important;color:var(--muted);margin-top:1rem!important}
+@media(max-width:640px){.contribute-page{padding:1.5rem 1rem 3rem}.guide-section{padding:1.75rem 0}.final-section{padding:1.25rem}.guide-section :global(h1){font-size:2.15rem}}
+@media(prefers-reduced-motion:reduce){.contribute-page *{transition:none!important}}
+</style>
