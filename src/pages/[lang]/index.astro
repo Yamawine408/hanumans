@@ -106,7 +106,7 @@ const caseUrl = (id) => baseUrl + lang + '/cases/' + id + '/';
         <p class="hero-brand">HAnumans</p>
         <h1>{copy.title}</h1>
         <p class="hero-copy">{copy.intro}</p>
-        <a class="primary-cta" href={baseUrl + lang + '/cases/'}>{copy.exploreCases}<span aria-hidden="true">→</span></a><a class="contribute-cta" href={baseUrl + lang + '/contribute/'}>{copy.contribute}<span aria-hidden="true">↗</span></a></div>
+        <div class="hero-actions"><a class="primary-cta" href={baseUrl + lang + '/cases/'}>{copy.exploreCases}<span aria-hidden="true">→</span></a><a class="contribute-cta" href={baseUrl + lang + '/contribute/'}>{copy.contribute}<span aria-hidden="true">↗</span></a></div>
         <nav class="hero-beginner" aria-label={copy.startHere}>
           <span>{copy.startHere}</span>
           <a href={baseUrl + lang + '/home-assistant/'}>{copy.beginnerWhat}<span aria-hidden="true">↗</span></a>
