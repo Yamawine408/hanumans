@@ -17,17 +17,27 @@ const cases = await getCollection('cases', ({ data }) => !data.isTemplate);
 const devices = await getCollection('devices', ({ data }) => !data.isTemplate);
 const contributors = new Map();
 
-function addContribution(username, kind, id) {
-  if (!username || !username.trim()) return;
+function ensureContributor(username) {
+  if (!username || !username.trim()) return null;
   const name = username.trim().replace(/^@/, '');
   if (!contributors.has(name)) contributors.set(name, { name, caseIds: new Set(), deviceIds: new Set() });
-  const contributor = contributors.get(name);
-  if (kind === 'case') contributor.caseIds.add(id);
-  else contributor.deviceIds.add(id);
+  return contributors.get(name);
 }
 
-for (const entry of cases) addContribution(entry.data.created_by, 'case', entry.data.case_id);
-for (const entry of devices) addContribution(entry.data.created_by, 'device', entry.data.device_id);
+for (const entry of cases) {
+  const id = entry.data.case_id;
+  for (const username of [entry.data.created_by, entry.data.updated_by]) {
+    const contributor = ensureContributor(username);
+    if (contributor) contributor.caseIds.add(id);
+  }
+}
+for (const entry of devices) {
+  const id = entry.data.device_id;
+  for (const username of [entry.data.created_by, entry.data.updated_by]) {
+    const contributor = ensureContributor(username);
+    if (contributor) contributor.deviceIds.add(id);
+  }
+}
 
 const sortedContributors = [...contributors.values()].sort((a, b) =>
   a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) || a.name.localeCompare(b.name)
