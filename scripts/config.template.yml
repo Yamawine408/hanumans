@@ -18,8 +18,7 @@ collections:
     filter:
       field: isTemplate
       value: false
-    view_groups:
-__CASE_VIEW_GROUPS__
+    __CASE_VIEW_GROUPS__
     slug: "{{case_id}}"
     fields:
       - { label: Case ID, name: case_id, widget: uuid, hint: 'Reuse this UUID for translations. Never generate a new UUID when editing or translating.' }
@@ -160,8 +159,7 @@ __CATEGORY_OPTIONS__
     filter:
       field: isTemplate
       value: false
-    view_groups:
-__DEVICE_VIEW_GROUPS__
+    __DEVICE_VIEW_GROUPS__
     slug: "{{device_id}}"
     fields:
       - { label: Device ID, name: device_id, widget: uuid, hint: 'Reuse this UUID for translations.' }
