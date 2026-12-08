@@ -34,7 +34,6 @@ collections:
         multiple: true
         options:
 __CATEGORY_OPTIONS__
-      - { label: Tags, name: tags, widget: list, default: [] }
       - label: Trigger
         name: trigger
         widget: object
