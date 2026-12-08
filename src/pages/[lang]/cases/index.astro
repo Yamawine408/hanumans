@@ -2,32 +2,119 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import caseCategoryData from '../../../data/case-categories.json';
+
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const lang = Astro.params.lang;
 const copy = {
-  ja: { title: '事例集', intro: 'Home Assistantで実現できることを、活用事例から探してみよう。', back: '← トップページへ戻る', switch: 'English', eyebrow: 'CASES' },
-  en: { title: 'Cases', intro: 'Explore practical examples of what you can do with Home Assistant.', back: '← Back to home', switch: '日本語', eyebrow: 'CASES' },
+  ja: {
+    title: '事例集',
+    intro: 'Home Assistantで実現できることを、活用事例から探してみよう。',
+    back: '← トップページへ戻る',
+    switch: 'English',
+    eyebrow: 'CASES',
+    uncategorized: '未分類',
+  },
+  en: {
+    title: 'Cases',
+    intro: 'Explore practical examples of what you can do with Home Assistant.',
+    back: '← Back to home',
+    switch: '日本語',
+    eyebrow: 'CASES',
+    uncategorized: 'Uncategorized',
+  },
 };
-const categoryLabel = (id) => caseCategoryData.categories.find((item) => item.id === id)?.name?.[lang] ?? id;
-export async function getStaticPaths() { return ['ja','en'].map((lang) => ({ params: { lang } })); }
+
+const categoryLabel = (id) =>
+  caseCategoryData.categories.find((item) => item.id === id)?.name?.[lang] ?? id;
+
+export async function getStaticPaths() {
+  return ['ja', 'en'].map((lang) => ({ params: { lang } }));
+}
+
 const entries = await getCollection('cases', ({ data }) => !data.isTemplate);
-const ids = [...new Set(entries.map((e) => e.data.case_id))];
+const ids = [...new Set(entries.map((entry) => entry.data.case_id))];
 const fallback = lang === 'ja' ? 'en' : 'ja';
-const cases = ids.map((id) => entries.find((e) => e.data.case_id === id && e.data.language === lang) ?? entries.find((e) => e.data.case_id === id && e.data.language === fallback)).filter(Boolean);
+
+const cases = ids
+  .map((id) =>
+    entries.find((entry) => entry.data.case_id === id && entry.data.language === lang) ??
+    entries.find((entry) => entry.data.case_id === id && entry.data.language === fallback),
+  )
+  .filter(Boolean);
+
 const labels = copy[lang];
+const categoryGroups = caseCategoryData.categories
+  .map((category) => ({
+    id: category.id,
+    label: categoryLabel(category.id),
+    cases: cases.filter((entry) => entry.data.categories?.includes(category.id)),
+  }))
+  .filter((group) => group.cases.length > 0);
+
+const uncategorizedCases = cases.filter(
+  (entry) => !entry.data.categories || entry.data.categories.length === 0,
+);
 ---
 <BaseLayout title={labels.title + ' | HAnumans'} description={labels.intro} lang={lang}>
 <section class="cases-page">
-  <p class="eyebrow">{labels.eyebrow}</p><div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/cases/'}>{labels.switch}</a></div>
-  <h1>{labels.title}</h1><p class="intro">{labels.intro}</p>
-  <div class="list">{cases.map((entry) => <article>
-    <h2><a href={baseUrl + lang + '/cases/' + entry.data.case_id + '/'}>{entry.data.title}</a></h2>
-    {entry.data.categories.length > 0 && <div class="categories">{entry.data.categories.map((id) => <span>{categoryLabel(id)}</span>)}</div>}
-  </article>)}</div>
-  {cases.length === 0 && <p>{lang === 'ja' ? '事例はまだ登録されていません。' : 'No cases have been published yet.'}</p>}
+  <p class="eyebrow">{labels.eyebrow}</p>
+  <div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/cases/'}>{labels.switch}</a></div>
+  <h1>{labels.title}</h1>
+  <p class="intro">{labels.intro}</p>
+
+  {categoryGroups.map((group) => (
+    <section class="category-group">
+      <h2>{group.label}</h2>
+      <div class="list">
+        {group.cases.map((entry) => (
+          <article>
+            <h3>
+              <a href={baseUrl + lang + '/cases/' + entry.data.case_id + '/'}>
+                {entry.data.title}
+              </a>
+            </h3>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  {uncategorizedCases.length > 0 && (
+    <section class="category-group">
+      <h2>{labels.uncategorized}</h2>
+      <div class="list">
+        {uncategorizedCases.map((entry) => (
+          <article>
+            <h3>
+              <a href={baseUrl + lang + '/cases/' + entry.data.case_id + '/'}>
+                {entry.data.title}
+              </a>
+            </h3>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {cases.length === 0 && (
+    <p>{lang === 'ja' ? '事例はまだ登録されていません。' : 'No cases have been published yet.'}</p>
+  )}
   <a class="back" href={baseUrl}>{labels.back}</a>
 </section>
 </BaseLayout>
+
 <style>
-.cases-page{max-width:900px;margin:2rem auto 4rem;padding:0 1rem}.eyebrow{color:var(--muted);letter-spacing:.12em;font-size:.8rem}.language-switch{float:right}.language-switch a{color:inherit}.intro{color:var(--muted);line-height:1.75}.list{border-top:1px solid var(--border,rgba(128,128,128,.25))}.list article{padding:1.2rem .25rem;border-bottom:1px solid var(--border,rgba(128,128,128,.25))}.list h2{font-size:1.1rem;margin:0}.list a{color:inherit;text-decoration:none}.list a:hover{text-decoration:underline;text-underline-offset:3px}.categories{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.65rem}.categories span{font-size:.8rem;color:var(--muted);border:1px solid var(--border,rgba(128,128,128,.25));border-radius:999px;padding:.15rem .6rem}.back{display:inline-block;margin-top:2rem;color:inherit;text-decoration:none;opacity:.8}
+.cases-page{max-width:900px;margin:2rem auto 4rem;padding:0 1rem}
+.eyebrow{color:var(--muted);letter-spacing:.12em;font-size:.8rem}
+.language-switch{float:right}
+.language-switch a{color:inherit}
+.intro{color:var(--muted);line-height:1.75;margin-bottom:2rem}
+.category-group{margin-top:2.5rem}
+.category-group h2{font-size:1.35rem;margin:0 0 .8rem;padding-bottom:.55rem;border-bottom:2px solid var(--border,rgba(128,128,128,.3))}
+.list{border-top:1px solid var(--border,rgba(128,128,128,.2))}
+.list article{padding:1rem .25rem;border-bottom:1px solid var(--border,rgba(128,128,128,.2))}
+.list h3{font-size:1.05rem;font-weight:600;margin:0}
+.list a{color:inherit;text-decoration:none}
+.list a:hover{text-decoration:underline;text-underline-offset:3px}
+.back{display:inline-block;margin-top:2rem;color:inherit;text-decoration:none;opacity:.8}
 </style>
