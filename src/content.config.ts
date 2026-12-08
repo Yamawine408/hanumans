@@ -17,7 +17,7 @@ const cases = defineCollection({
     categories: z.array(z.enum(['lighting', 'sustainability', 'indoor', 'outdoor', 'curtain_blind', 'door', 'garden', 'air_conditioning', 'weather', 'disaster'])).default([]),
     tags: z.array(z.string()).default([]),
     trigger: triggerOrAction,
-    context: z.array(contextItem),
+    context: z.array(contextItem).default([]),
     action: triggerOrAction,
     paired_trigger: pairedTriggerOrAction.optional(),
     paired_context: z.array(contextItem).default([]),
