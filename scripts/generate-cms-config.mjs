@@ -29,7 +29,7 @@ for (const lang of ['ja', 'en']) {
     '      - label: ' + JSON.stringify(label),
     '        field: type',
     "        pattern: '^" + value + "$'",
-  ].join('\\n')).join('\\n');
+  ].join('\n')).join('\n');
 
   const caseViewGroups = sorted.map(({ id, name }) => {
     const label = name?.[lang] ?? id;
@@ -37,8 +37,8 @@ for (const lang of ['ja', 'en']) {
       '      - label: ' + JSON.stringify(label),
       '        field: categories',
       '        pattern: ' + JSON.stringify(id),
-    ].join('\\n');
-  }).join('\\n');
+    ].join('\n');
+  }).join('\n');
 
   const config = template
     .replaceAll('__LANG__', lang)
