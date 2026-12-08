@@ -10,6 +10,15 @@
       .cms-language-switch a { color: inherit; margin: 0 .35rem; }
       .cms-home-link { font-weight: 600; text-decoration: none; }
       .cms-home-link:hover { text-decoration: underline; }
+
+      /* The collection list/grid view controls are not useful for text-only
+         Cases and Devices entries, so keep the CMS list view uncluttered. */
+      #nc-root button[aria-label*="List view"],
+      #nc-root button[aria-label*="Grid view"],
+      #nc-root button[aria-label*="リスト"],
+      #nc-root button[aria-label*="グリッド"] {
+        display: none !important;
+      }
     </style>
     <script>
       const params = new URLSearchParams(window.location.search);
