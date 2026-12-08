@@ -25,14 +25,20 @@ for (const lang of ['ja', 'en']) {
     ? { sensor: 'センサー', actuator: 'アクチュエーター', integration: 'インテグレーション', app: 'アプリ' }
     : { sensor: 'Sensors', actuator: 'Actuators', integration: 'Integrations', app: 'Apps' };
 
-  const deviceViewGroups = Object.entries(deviceGroupLabels).map(([value, label]) =>
-    '      - label: ' + JSON.stringify(label) + "\n        field: type\n        pattern: \'^' + value + '$\'',
-  ).join('\n');
+  const deviceViewGroups = Object.entries(deviceGroupLabels).map(([value, label]) => [
+    '      - label: ' + JSON.stringify(label),
+    '        field: type',
+    "        pattern: '^" + value + "$'",
+  ].join('\\n')).join('\\n');
 
   const caseViewGroups = sorted.map(({ id, name }) => {
     const label = name?.[lang] ?? id;
-    return '      - label: ' + JSON.stringify(label) + "\n        field: categories\n        pattern: " + JSON.stringify(id);
-  }).join('\n');
+    return [
+      '      - label: ' + JSON.stringify(label),
+      '        field: categories',
+      '        pattern: ' + JSON.stringify(id),
+    ].join('\\n');
+  }).join('\\n');
 
   const config = template
     .replaceAll('__LANG__', lang)
