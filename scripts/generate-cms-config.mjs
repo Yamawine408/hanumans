@@ -21,10 +21,25 @@ for (const lang of ['ja', 'en']) {
     return `          - { label: ${JSON.stringify(label)}, value: ${JSON.stringify(id)} }`;
   }).join('\n');
 
+  const deviceGroupLabels = lang === 'ja'
+    ? { sensor: 'センサー', actuator: 'アクチュエーター', integration: 'インテグレーション', app: 'アプリ' }
+    : { sensor: 'Sensors', actuator: 'Actuators', integration: 'Integrations', app: 'Apps' };
+
+  const deviceViewGroups = Object.entries(deviceGroupLabels).map(([value, label]) =>
+    '      - label: ' + JSON.stringify(label) + "\\n        field: type\\n        pattern: \'^' + value + '$\'',
+  ).join('\\n');
+
+  const caseViewGroups = sorted.map(({ id, name }) => {
+    const label = name?.[lang] ?? id;
+    return '      - label: ' + JSON.stringify(label) + "\\n        field: categories\\n        pattern: " + JSON.stringify(id);
+  }).join('\\n');
+
   const config = template
     .replaceAll('__LANG__', lang)
     .replaceAll('__LANG_LABEL__', lang === 'ja' ? '日本語' : 'English')
-    .replace('__CATEGORY_OPTIONS__', options);
+    .replace('__CATEGORY_OPTIONS__', options)
+    .replace('__CASE_VIEW_GROUPS__', caseViewGroups)
+    .replace('__DEVICE_VIEW_GROUPS__', deviceViewGroups);
 
   await writeFile(resolve(root, `public/admin/config-${lang}.yml`), config);
   console.log(`Generated public/admin/config-${lang}.yml`);
