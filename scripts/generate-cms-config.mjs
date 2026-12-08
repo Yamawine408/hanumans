@@ -16,6 +16,7 @@ for (const lang of ['ja', 'en']) {
   const sorted = [...categories].sort((a, b) =>
     collator.compare(a.name?.[lang] ?? a.id, b.name?.[lang] ?? b.id),
   );
+
   const options = sorted.map(({ id, name }) => {
     const label = name?.[lang] ?? id;
     return `          - { label: ${JSON.stringify(label)}, value: ${JSON.stringify(id)} }`;
@@ -26,29 +27,17 @@ for (const lang of ['ja', 'en']) {
     : { sensor: 'Sensors', actuator: 'Actuators', integration: 'Integrations', app: 'Apps' };
 
   const deviceViewGroups = Object.entries(deviceGroupLabels).map(([value, label]) => [
-    '        - label: ' + JSON.stringify(label),
-    '          field: type',
-    "          pattern: '^" + value + "
-
-  const config = template
-    .replaceAll('__LANG__', lang)
-    .replaceAll('__LANG_LABEL__', lang === 'ja' ? '日本語' : 'English')
-    .replace('__CATEGORY_OPTIONS__', options)
-    .replace('__CASE_VIEW_GROUPS__', caseViewGroups)
-    .replace('__DEVICE_VIEW_GROUPS__', deviceViewGroups);
-
-  await writeFile(resolve(root, `public/admin/config-${lang}.yml`), config);
-  console.log(`Generated public/admin/config-${lang}.yml`);
-}
-",
+    '      - label: ' + JSON.stringify(label),
+    '        field: type',
+    "        pattern: '^" + value + "$'",
   ].join('\n')).join('\n');
 
   const caseViewGroups = sorted.map(({ id, name }) => {
     const label = name?.[lang] ?? id;
     return [
-      '        - label: ' + JSON.stringify(label),
-      '          field: categories',
-      '          pattern: ' + JSON.stringify(id),
+      '      - label: ' + JSON.stringify(label),
+      '        field: categories',
+      '        pattern: ' + JSON.stringify(id),
     ].join('\n');
   }).join('\n');
 
