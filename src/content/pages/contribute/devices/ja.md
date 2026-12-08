@@ -16,13 +16,13 @@ Devicesは、Home Assistantで利用できる**デバイスの種類や概念を
 1. **NAME（必須）**
    デバイスの名前をつけてください。メーカー名や型番を名前にしないでください。
 1. **TYPE（必須）**
-   デバイスの分類を以下の中から選択してください。
-  - **Sensor**：周囲の状態や変化を検知するもの
-  - **Actuator**：ライトやスイッチなど、何らかの動作を行うもの
-  - **Integration**：Home Assistantと外部機器・サービスなどを接続する仕組み
-  - **App**：Home Assistantに追加して利用するApp（Addon）
-　　もし適切な分類がない場合は[Githubのディスカッションページ](https://github.com/Yamawine408/hanumans/discussions)
-   にて分類の追加を要望してください。
+   デバイスの型を以下の中から選択してください。
+     - **Sensor**：周囲の状態や変化を検知するもの
+     - **Actuator**：ライトやスイッチなど、何らかの動作を行うもの
+     - **Integration**：Home Assistantと外部機器・サービスなどを接続する仕組み
+     - **App**：Home Assistantに追加して利用するApp（Addon）
+　　もし適切な型がない場合は[Githubのディスカッションページ](https://github.com/Yamawine408/hanumans/discussions)
+   に追加を要望してください。
 1. **DESCRIPTION（必須）**
    ごその種類の概要と主な用途を簡潔に説明します。
 1. **REFERNECE**
@@ -34,9 +34,11 @@ Devicesは、Home Assistantで利用できる**デバイスの種類や概念を
 
 ### 分類用語の使い分け
 
-Device TypeはSensor / Actuator / Integration / Appの大きな分類です。一方、Motion（人感）、Temperature（温度）、Illuminance（照度）などは、デバイスが扱う機能・対象を表すDevice Classの考え方です。
+**Device Type**は**Sensor / Actuator / Integration / App**の大きな分類です。
+一方、**Motion（人感）**、**Temperature（温度）**、**Illuminance（明るさ）** などは、デバイスが扱う機能・対象を表すDevice Classの考え方です。
 
-また、Zigbee、Wi-Fi、Bluetoothなどは通信方式・プロトコルであり、Device Typeとは異なります。これらを混同せず、説明文の中で区別してください。
+また、Zigbee、Wi-Fi、Bluetoothなどは通信方式・プロトコルであり、デバイスとしての機能ではありませんし、通信方式や通信プロトコルは個別のデバイスに依存するので、
+HAnumansデバイスとしては扱いません。
 
 ### 入力例
 
