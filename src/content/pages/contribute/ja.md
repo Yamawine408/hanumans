@@ -47,35 +47,4 @@ HAnumansは、Home Assistantで実現できるアイデアや、そのアイデ�
 1. 事例を追加（あるいは追記、修正）します。
 
 その他、こういうページを作りたいなどの要望があれば[Githubのディスカッションページ](https://github.com/Yamawine408/hanumans/discussions)にお願いします。
-   
-## 事例の登録
 
-事例には以下に示す項目を記述します。
-
-1. LANGUAGE（必須）
-   本文を記述する言語（現在は日本語と英語のみ）を選択します。新たな言語サポートを希望する場合は[Githubのディスカッションページ](https://github.com/Yamawine408/hanumans/discussions)にて新たなディスカッションを作ってください。
-1. タイトル（必須）
-   何をする事例なのか、なるべく一般化した内容で記述してください。
-1. CATEGORIES（必須）
-   この事例のカテゴリを選択します。もし新たないカテゴリが必要な場合は[Githubのディスカッションページ](https://github.com/Yamawine408/hanumans/discussions)
-   にて新たなディスカッションを作ってください。
-1. TRIGGER（必須）
-   この事例のトリガーの簡単な説明とそれに必要なデバイスを記述します。ここではこの事例に非町な最も重要なデバイスを一つだけ書きます。例えば、
-   「人を検知したらライトをつける」事例の場合、「暗かったら」という条件に関しては後述するCONTEXTに記述してください。
-1. CONTEXT（オプション）
-   この事例で考えられる条件をそれぞれ記述してください。ここでの記述は、実際のオートメーションでは、TRIGGERであったりCONDITIONであったり、またはACTIONにCASEや
-   TEMPLATEで描かれる類の条件とその結果です。
-1. ACTION（必須）
-   TRIGGERで起動されたオートメーションがとるアクションとそれに必要なデバイスを一つだけ書いてください。
-1. PAIRED TRIGGER（オプション）
-   例えば「ライトをつける」事例では「ライトを消す」ACTIONが同時に必要になります。これを本サイトでは"PAIRED ACTION"と呼んでいます。
-   別な事例とせず、対を一つの事例に書いてください。
-1. PAIRED CONTEXT（オプション）
-   PAIRED TRIGGERに対するCONTEXTです。
-1. PAIRED ACTION（オプション）
-   PAIRED TRIGGERに対するACTIONです。
-1. EXAMPLES/REFERENCES（オプション）
-   この事例の詳細を記述したSNS等へのリンクです。
-1. BODY（オプション）
-   この事例の説明です。
-   
