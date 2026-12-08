@@ -4,6 +4,8 @@ import { glob } from 'astro/loaders';
 const deviceId = z.preprocess((value) => value === '' || value == null ? undefined : value, z.string().min(1).optional());
 const dateString = z.preprocess((value) => value instanceof Date ? value.toISOString() : value, z.string().datetime());
 const triggerOrAction = z.object({ description: z.string().min(1), device_id: deviceId });
+const optionalText = z.preprocess((value) => typeof value === 'string' && value.trim() === '' ? undefined : value, z.string().min(1).optional());
+const pairedTriggerOrAction = z.object({ description: optionalText, device_id: deviceId });
 const contextItem = z.object({ description: z.string().min(1), device_id: deviceId });
 
 const cases = defineCollection({
@@ -17,9 +19,9 @@ const cases = defineCollection({
     trigger: triggerOrAction,
     context: z.array(contextItem),
     action: triggerOrAction,
-    paired_trigger: triggerOrAction.optional(),
+    paired_trigger: pairedTriggerOrAction.optional(),
     paired_context: z.array(contextItem).default([]),
-    paired_action: triggerOrAction.optional(),
+    paired_action: pairedTriggerOrAction.optional(),
     created_by: z.string().optional(),
     created_at: dateString.optional(),
     updated_by: z.string().optional(),
@@ -27,8 +29,28 @@ const cases = defineCollection({
     examples: z.array(z.object({ label: z.string(), url: z.string().url(), updated_at: dateString.optional(), author: z.string().optional() })).default([]),
     isTemplate: z.boolean().default(false),
   }).superRefine((data, ctx) => {
-    if (data.paired_trigger && !data.paired_action) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['paired_action'], message: 'Paired Action is required when Paired Trigger is set.' });
+    const hasPairedTrigger = Boolean(data.paired_trigger?.description || data.paired_trigger?.device_id);
+    const hasPairedAction = Boolean(data.paired_action?.description || data.paired_action?.device_id);
+
+    if (hasPairedTrigger) {
+      if (!data.paired_trigger?.description) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['paired_trigger', 'description'], message: 'Description is required when Paired Trigger is used.' });
+      }
+      if (!data.paired_trigger?.device_id) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['paired_trigger', 'device_id'], message: 'Sensor device is required when Paired Trigger is used.' });
+      }
+      if (!hasPairedAction) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['paired_action'], message: 'Paired Action is required when Paired Trigger is set.' });
+      }
+    }
+
+    if (hasPairedAction) {
+      if (!data.paired_action?.description) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['paired_action', 'description'], message: 'Description is required when Paired Action is used.' });
+      }
+      if (!data.paired_action?.device_id) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['paired_action', 'device_id'], message: 'Actuator device is required when Paired Action is used.' });
+      }
     }
   }),
 });
