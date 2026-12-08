@@ -52,22 +52,5 @@ const devices = defineCollection({
   }),
 });
 
-const networks = defineCollection({
-  loader: glob({ pattern: 'networks/**/*.md', base: './content' }),
-  schema: z.object({
-    network_id: z.string().uuid(),
-    language: z.enum(['ja', 'en']),
-    title: z.string().min(1),
-    category: z.string().default('Networks'),
-    summary: z.string(),
-    tags: z.array(z.string()).default([]),
-    references: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
-    created_by: z.string().optional(),
-    created_at: dateString.optional(),
-    updated_by: z.string().optional(),
-    updated_at: dateString.optional(),
-    isTemplate: z.boolean().default(false),
-  }),
-});
 
-export const collections = { cases, devices, networks };
+export const collections = { cases, devices };
