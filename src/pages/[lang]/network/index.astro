@@ -2,6 +2,9 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const lang = Astro.params.lang;
+export function getStaticPaths() {
+  return ['ja', 'en'].map((lang) => ({ params: { lang } }));
+}
 const copy = {
   ja: {
     title: 'ネットワーク・通信・連携技術',
