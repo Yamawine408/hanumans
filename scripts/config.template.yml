@@ -90,7 +90,7 @@ __CATEGORY_OPTIONS__
         widget: object
         required: false
         fields:
-          - { label: Description, name: description, widget: text }
+          - { label: Description, name: description, widget: text, required: false }
           - label: Sensor device
             name: device_id
             widget: relation
@@ -98,6 +98,7 @@ __CATEGORY_OPTIONS__
             search_fields: [name, device_id]
             value_field: device_id
             display_fields: [name]
+            required: false
             filters:
               - field: language
                 values: [__LANG__]
@@ -125,7 +126,7 @@ __CATEGORY_OPTIONS__
         widget: object
         required: false
         fields:
-          - { label: Description, name: description, widget: text }
+          - { label: Description, name: description, widget: text, required: false }
           - label: Actuator device
             name: device_id
             widget: relation
@@ -133,6 +134,7 @@ __CATEGORY_OPTIONS__
             search_fields: [name, device_id]
             value_field: device_id
             display_fields: [name]
+            required: false
             filters:
               - field: language
                 values: [__LANG__]
