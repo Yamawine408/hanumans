@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const lang = Astro.params.lang;
+const copy = {
+  ja: {
+    title: 'ネットワーク・通信・連携技術',
+    description: 'Home Assistantを支えるネットワーク、無線通信、プロトコル、連携技術を整理する。',
+    lead: 'Home Assistantやスマートホームの機器は、さまざまなネットワークや通信方式を使ってつながっています。ここでは、よく登場する技術を役割ごとに整理し、何が違うのか、どのようにつながるのかを紹介します。',
+    nav: ['ネットワーク基盤','無線通信','通信プロトコル','HAでの連携'],
+    sections: [
+      { id:'network', title:'ネットワーク基盤', intro:'機器同士が通信するための、家のネットワークを支える技術。', cards:[['Wi-Fi','無線LAN。スマートフォンや家電、ESPHome機器などを家庭内ネットワークにつなぐ。'],['Ethernet','LANケーブルによる有線ネットワーク。安定した接続が必要な機器やサーバーで使われる。'],['IPアドレス','ネットワーク上の機器を識別するための住所。固定IPやDHCPによる割り当てがある。'],['DHCP / DNS','DHCPはIPアドレスなどを自動配布し、DNSはホスト名とIPアドレスの対応を調べる仕組み。'],['VLAN','物理的なネットワークを論理的に分ける技術。IoT機器を別のネットワークに分離する用途などに使える。'],['PoE','Ethernetケーブルを通してデータと電力を同時に供給する仕組み。']] },
+      { id:'wireless', title:'無線通信', intro:'Wi-Fi以外にも、用途や消費電力に合わせた無線方式が使われている。', cards:[['Zigbee','低消費電力の無線通信規格。センサーや照明などで使われ、メッシュネットワークを構成できる。'],['Bluetooth LE','低消費電力のBluetooth。近距離のセンサーやビーコン、機器設定などに利用される。'],['Thread','IPベースの低消費電力メッシュネットワーク。Matter対応機器などの通信基盤として使われる。'],['Matter','異なるスマートホーム製品やプラットフォーム間の相互接続を目指す標準規格。Wi-FiやThreadなどを利用する。']] },
+      { id:'protocols', title:'通信プロトコル', intro:'機器やサービス間で、どのようにデータを送受信するかを定める仕組み。', cards:[['MQTT','軽量なメッセージ通信プロトコル。ブローカーを介してセンサーやサービスがデータを送受信する。'],['HTTP / REST API','Webで広く使われる通信方式やAPIの設計スタイル。外部サービスや機器の情報取得・操作に利用される。'],['WebSocket','接続を維持しながら双方向にデータをやり取りする通信方式。リアルタイム更新などに使われる。']] },
+      { id:'ha-connect', title:'Home Assistantでの連携・管理', intro:'通信規格やプロトコルそのものではなく、Home Assistantが機器を扱ったり、異なる仕組みをつないだりするためのソフトウェア・統合機能。', cards:[['ZHA','Home Assistant標準のZigbee管理統合。対応コーディネーターを使ってZigbee機器を接続・管理する。'],['Zigbee2MQTT','Zigbee機器をMQTT経由で扱うためのソフトウェア。ZigbeeネットワークとMQTT環境をつなぐ。'],['ESPHome','ESP32やESP8266などのデバイスを設定・ファームウェア化し、Home Assistantと連携するための仕組み。'],['MQTT Integration','Home AssistantがMQTTブローカーと接続し、MQTTメッセージをセンサーや状態、操作などに利用する統合機能。']] }
+    ],
+    noteTitle:'それぞれの役割は違う',
+    note:'例えば、Zigbeeは無線通信規格、MQTTはメッセージ通信プロトコル、ZHAはHome Assistantの統合機能です。Zigbee2MQTTはZigbee機器とMQTTをつなぐソフトウェア。このように「通信方式」「プロトコル」「管理ソフトウェア・統合機能」を分けて理解すると、構成が把握しやすくなります。',
+    back:'← トップページへ戻る', switch:'English'
+  },
+  en: {
+    title:'Networks, Communication & Integrations',
+    description:'An overview of the networks, wireless technologies, protocols, and integrations that support Home Assistant.',
+    lead:'Home Assistant and smart-home devices connect through a range of networks and communication technologies. This guide groups common technologies by their roles and explains how they differ and work together.',
+    nav:['Network foundations','Wireless communication','Communication protocols','Home Assistant connectivity'],
+    sections:[
+      {id:'network',title:'Network foundations',intro:'The technologies that form the home network and allow devices to communicate.',cards:[['Wi-Fi','Wireless LAN used to connect phones, appliances, and ESPHome devices to the home network.'],['Ethernet','Wired networking over LAN cables, often used for servers and devices that need a stable connection.'],['IP address','An address that identifies a device on an IP network. Addresses can be static or assigned through DHCP.'],['DHCP / DNS','DHCP automatically assigns network settings; DNS resolves hostnames to IP addresses.'],['VLAN','A way to logically segment a physical network, for example to isolate IoT devices.'],['PoE','Power over Ethernet delivers both data and electrical power over an Ethernet cable.']]},
+      {id:'wireless',title:'Wireless communication',intro:'Beyond Wi-Fi, different wireless technologies are designed for different use cases and power requirements.',cards:[['Zigbee','A low-power wireless standard widely used by smart-home sensors and lights. It supports mesh networking.'],['Bluetooth LE','Low-energy Bluetooth used by nearby sensors, beacons, and device setup or connectivity.'],['Thread','An IP-based, low-power mesh network used as a communication foundation for devices such as Matter products.'],['Matter','A smart-home interoperability standard designed to connect products across platforms, using transports such as Wi-Fi and Thread.']]},
+      {id:'protocols',title:'Communication protocols',intro:'Rules that define how devices and services exchange data.',cards:[['MQTT','A lightweight messaging protocol. Sensors and services exchange messages through an MQTT broker.'],['HTTP / REST API','Web communication and API design widely used to retrieve information from and control external services or devices.'],['WebSocket','A communication protocol that keeps a connection open for two-way data exchange, often for real-time updates.']]},
+      {id:'ha-connect',title:'Home Assistant connectivity and management',intro:'Software and integrations that let Home Assistant manage devices and connect different technologies—not communication standards or protocols themselves.',cards:[['ZHA','Home Assistant’s built-in Zigbee integration for connecting and managing Zigbee devices through a supported coordinator.'],['Zigbee2MQTT','Software that exposes Zigbee devices through MQTT, connecting a Zigbee network with an MQTT environment.'],['ESPHome','A framework for configuring and building firmware for ESP32, ESP8266, and similar devices and integrating them with Home Assistant.'],['MQTT Integration','The Home Assistant integration that connects to an MQTT broker and uses MQTT messages for sensors, states, and controls.']]}
+    ],
+    noteTitle:'Different technologies have different roles',
+    note:'For example, Zigbee is a wireless standard, MQTT is a messaging protocol, and ZHA is a Home Assistant integration. Zigbee2MQTT is software that connects Zigbee devices to MQTT. Separating communication technologies, protocols, and management software makes system architectures easier to understand.',
+    back:'← Back to home',switch:'日本語'
+  }
+};
+const t = copy[lang];
+---
+<BaseLayout title={t.title + ' | HAnumans'} description={t.description} lang={lang}>
+<section class="tech-page">
+  <div class="top"><p class="eyebrow">TECHNOLOGY GUIDE</p><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/network/'}>{t.switch}</a></div>
+  <h1>{t.title}</h1><p class="tech-lead">{t.lead}</p>
+  <nav class="tech-nav" aria-label={lang === 'ja' ? 'ページ内ナビゲーション' : 'On this page'}>{t.sections.map((s,i)=><a href={'#'+s.id}>{t.nav[i]}</a>)}</nav>
+  {t.sections.map((s)=><section id={s.id} class="tech-section"><h2>{s.title}</h2><p>{s.intro}</p><div class="tech-grid">{s.cards.map((c)=><article class="tech-card"><h3>{c[0]}</h3><p>{c[1]}</p></article>)}</div></section>)}
+  <aside class="tech-note"><h2>{t.noteTitle}</h2><p>{t.note}</p></aside>
+  <a class="tech-back" href={baseUrl + lang + '/'}>{t.back}</a>
+</section>
+</BaseLayout>
+<style>
+.tech-page{max-width:1000px;margin:2rem auto 4rem;padding:0 1rem}.top{display:flex;justify-content:space-between;align-items:center}.top a{color:inherit}.eyebrow{color:var(--muted);letter-spacing:.12em;font-size:.8rem}.tech-page h1{margin:.25rem 0 1rem}.tech-lead{color:var(--muted);line-height:1.8;margin:0 0 1.5rem}.tech-nav{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 2.5rem}.tech-nav a{padding:.55rem .85rem;border:1px solid var(--border,rgba(128,128,128,.25));border-radius:999px;color:inherit;text-decoration:none;font-size:.9rem}.tech-section{margin:2.5rem 0}.tech-section h2{margin:0 0 .5rem}.tech-section>p{color:var(--muted);margin:0 0 1.1rem;line-height:1.7}.tech-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.tech-card{padding:1.15rem 1.25rem;border:1px solid var(--border,rgba(128,128,128,.22));border-radius:16px;background:var(--card,transparent)}.tech-card h3{margin:0 0 .5rem;font-size:1.05rem}.tech-card p{margin:0;color:var(--muted);line-height:1.65;font-size:.92rem}.tech-note{margin:2.5rem 0;padding:1.25rem 1.5rem;border-left:3px solid var(--accent,#6aa4d8);background:var(--card,rgba(128,128,128,.04));border-radius:0 14px 14px 0}.tech-note h2{margin:0 0 .6rem;font-size:1.15rem}.tech-note p{margin:0;line-height:1.75}.tech-back{display:inline-block;margin-top:1.5rem;color:inherit;text-decoration:none;opacity:.8}.tech-back:hover{opacity:1;text-decoration:underline}@media(max-width:640px){.tech-grid{grid-template-columns:1fr}.tech-page{padding:0 .5rem}}
+</style>
