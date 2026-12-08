@@ -6,20 +6,29 @@
     <title>HAnumans CMS</title>
     <link href="config-en.yml" type="text/yaml" rel="cms-config-url" />
     <style>
-      .cms-language-switch { padding: .5rem 1rem; text-align: right; font: 14px system-ui, sans-serif; }
+      .cms-language-switch { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem 1rem; font: 14px system-ui, sans-serif; }
       .cms-language-switch a { color: inherit; margin: 0 .35rem; }
+      .cms-home-link { font-weight: 600; text-decoration: none; }
+      .cms-home-link:hover { text-decoration: underline; }
     </style>
     <script>
       const params = new URLSearchParams(window.location.search);
       const lang = params.get('lang') === 'ja' ? 'ja' : 'en';
       document.documentElement.lang = lang;
       document.querySelector('link[rel="cms-config-url"]').href = `config-${lang}.yml`;
+      document.addEventListener('DOMContentLoaded', () => {
+        const homeLink = document.getElementById('cms-home-link');
+        if (homeLink) homeLink.textContent = lang === 'ja' ? 'HAnumans トップページ ↗' : 'HAnumans Home ↗';
+      });
     </script>
   </head>
   <body>
-    <nav class="cms-language-switch" aria-label="CMS language">
-      <a href="?lang=ja">日本語</a> |
-      <a href="?lang=en">English</a>
+    <nav class="cms-language-switch" aria-label="CMS navigation">
+      <a id="cms-home-link" class="cms-home-link" href="/hanumans/" target="_blank" rel="noopener">HAnumans Home ↗</a>
+      <span>
+        <a href="?lang=ja">日本語</a> |
+        <a href="?lang=en">English</a>
+      </span>
     </nav>
     <script src="https://unpkg.com/decap-cms@3.15.1/dist/decap-cms.js"></script>
     <script src="/hanumans/admin/preview.js"></script>
