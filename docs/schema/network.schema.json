@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HAnumans Network",
+  "description": "Network technology and configuration entry. The UUID is shared by all language versions.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "network_id": { "type": "string", "format": "uuid", "description": "Immutable UUID shared by all language versions." },
+    "language": { "type": "string", "enum": ["ja", "en"] },
+    "title": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "default": "Networks" },
+    "summary": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "default": [] },
+    "references": { "type": "array", "default": [], "items": { "type": "object", "additionalProperties": false, "properties": { "label": { "type": "string" }, "url": { "type": "string", "format": "uri" } }, "required": ["label", "url"] } },
+    "created_by": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_by": { "type": "string" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "isTemplate": { "type": "boolean", "default": false }
+  },
+  "required": ["network_id", "language", "title", "category", "summary"]
+}
