@@ -149,40 +149,6 @@ __CATEGORY_OPTIONS__
       - { label: Body, name: body, widget: markdown, required: false }
 
 
-  - name: networks
-    label: Networks
-    folder: content/networks/__LANG__
-    create: true
-    filter:
-      field: isTemplate
-      value: false
-    slug: "{{network_id}}"
-    fields:
-      - { label: Network ID, name: network_id, widget: uuid, hint: 'Reuse this UUID for translations. Never generate a new UUID when editing or translating.' }
-      - label: Language
-        name: language
-        widget: select
-        default: __LANG__
-        options:
-          - { label: __LANG_LABEL__, value: __LANG__ }
-      - { label: Title, name: title, widget: string }
-      - { label: Category, name: category, widget: string, default: Networks }
-      - { label: Summary, name: summary, widget: text }
-      - label: Tags
-        name: tags
-        widget: list
-        required: false
-        default: []
-      - label: References
-        name: references
-        widget: list
-        required: false
-        fields:
-          - { label: Label, name: label, widget: string }
-          - { label: URL, name: url, widget: string }
-      - { label: Template, name: isTemplate, widget: hidden, default: false }
-      - { label: Body, name: body, widget: markdown, required: false }
-
   - name: devices
     label: Devices
     folder: content/devices/__LANG__
