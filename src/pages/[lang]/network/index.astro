@@ -43,7 +43,7 @@ const t = copy[lang];
   <nav class="tech-nav" aria-label={lang === 'ja' ? 'ページ内ナビゲーション' : 'On this page'}>{t.sections.map((s,i)=><a href={'#'+s.id}>{t.nav[i]}</a>)}</nav>
   {t.sections.map((s)=><section id={s.id} class="tech-section"><h2>{s.title}</h2><p>{s.intro}</p><div class="tech-grid">{s.cards.map((c)=><article class="tech-card"><h3>{c[0]}</h3><p>{c[1]}</p></article>)}</div></section>)}
   <aside class="tech-note"><h2>{t.noteTitle}</h2><p>{t.note}</p></aside>
-  <a class="tech-back" href={baseUrl + lang + '/'}>{t.back}</a>
+  <a class="tech-back" href={baseUrl + lang + '/networks/'}>{lang === 'ja' ? 'ネットワーク記事一覧へ' : 'Browse network guides'} →</a>\n  <a class="tech-back" href={baseUrl + lang + '/'}>{t.back}</a>
 </section>
 </BaseLayout>
 <style>
