@@ -20,6 +20,7 @@
     checking: false,
     locked: false,
     published: false,
+    noticeActive: false,
     generation: 0,
   };
 
@@ -104,6 +105,7 @@
   }
 
   function showOverlay(title, message, showBack) {
+    state.noticeActive = true;
     var el = ensureOverlay();
     document.getElementById('hanumans-lock-heading').textContent = title;
     document.getElementById('hanumans-lock-message').textContent = message;
@@ -112,6 +114,7 @@
   }
 
   function hideOverlay() {
+    state.noticeActive = false;
     var el = document.getElementById('hanumans-lock-overlay');
     if (el) el.style.display = 'none';
   }
@@ -295,13 +298,13 @@
         : error.message;
 
       showOverlay(
-        'This entry is locked',
-        detail + '\\n\\nYou remain on the collection list.',
+        'この事例は現在編集中です',
+        detail + '\\n\\n別の編集者がこの事例を編集中のため、今は開けません。編集が終わるかロックが解除されるまで、しばらくお待ちください。その後、一覧からもう一度開いてください。',
         false
       );
       var dismiss = document.getElementById('hanumans-lock-back');
       if (dismiss) {
-        dismiss.textContent = 'OK';
+        dismiss.textContent = '閉じる';
         dismiss.style.display = 'inline-block';
         dismiss.onclick = hideOverlay;
       }
@@ -339,7 +342,9 @@
         state.generation += 1;
         await releaseCurrent();
       }
-      hideOverlay();
+      // Keep the lock-conflict notice visible on the collection list
+      // until the user explicitly dismisses it.
+      if (!state.noticeActive) hideOverlay();
       return;
     }
 
