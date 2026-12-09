@@ -293,21 +293,19 @@
       window.location.hash = entry.hash;
     } catch (error) {
       if (generation !== state.generation) return;
-      var detail = error.data && error.data.owner
-        ? 'Currently locked by: ' + error.data.owner
-        : error.message;
+      var lang = new URLSearchParams(window.location.search).get('lang') === 'ja' ? 'ja' : 'en';
+      var owner = error.data && error.data.owner ? error.data.owner : null;
+      var title = lang === 'ja'
+        ? 'この記事は現在編集中です'
+        : 'This entry is currently being edited';
+      var message = lang === 'ja'
+        ? (owner ? '現在ロックしている編集者：' + owner + '\n\n' : '')
+          + '別の編集者がこの記事を編集中のため、今は開けません。編集が終わるかロックが解除されるまで、しばらくお待ちください。その後、一覧からもう一度開いてください。'
+        : (owner ? 'Currently locked by: ' + owner + '\n\n' : '')
+          + 'Another editor is currently editing this entry. Please wait until they finish or the lock expires, then try opening it again from the list.';
 
-      showOverlay(
-        'この事例は現在編集中です',
-        detail + '\\n\\n別の編集者がこの事例を編集中のため、今は開けません。編集が終わるかロックが解除されるまで、しばらくお待ちください。その後、一覧からもう一度開いてください。',
-        false
-      );
-      var dismiss = document.getElementById('hanumans-lock-back');
-      if (dismiss) {
-        dismiss.textContent = '閉じる';
-        dismiss.style.display = 'inline-block';
-        dismiss.onclick = hideOverlay;
-      }
+      showOverlay(title, message, false);
+
     }
   }
 
