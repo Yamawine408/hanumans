@@ -173,11 +173,10 @@
     state.locked = false;
     state.published = false;
 
-    showOverlay(
-      'Acquiring edit lock',
-      'Please wait while HAnumans checks whether this entry is already being edited.',
-      false
-    );
+    // Acquire silently: a transient status dialog is unnecessary on normal entry.
+    // Saving remains fail-closed because preSave requires state.locked and verifies
+    // the lease with the Worker before the GitHub backend can persist anything.
+    hideOverlay();
 
     try {
       var result = await api('/lock/acquire', { resourceId: entry.resourceId }, generation);
@@ -185,7 +184,6 @@
 
       state.token = result.token;
       state.locked = true;
-      hideOverlay();
 
       state.timer = window.setInterval(async function () {
         if (!state.locked || !state.token || generation !== state.generation) return;
