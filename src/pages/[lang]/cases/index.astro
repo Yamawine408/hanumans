@@ -5,116 +5,160 @@ import caseCategoryData from '../../../data/case-categories.json';
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const lang = Astro.params.lang;
+
 const copy = {
   ja: {
     title: '事例集',
     intro: 'Home Assistantで実現できることを、活用事例から探してみよう。',
     back: '← トップページへ戻る',
-    switch: 'English',
     eyebrow: 'CASES',
-    uncategorized: '未分類',
+    name: '名前',
+    category: 'カテゴリー',
+    trigger: 'Trigger',
+    action: 'Action',
+    pairedTrigger: 'Paired Trigger',
+    pairedAction: 'Paired Action',
+    empty: '事例はまだ登録されていません。',
+    noValue: '—',
   },
   en: {
     title: 'Cases',
     intro: 'Explore practical examples of what you can do with Home Assistant.',
     back: '← Back to home',
-    switch: '日本語',
     eyebrow: 'CASES',
-    uncategorized: 'Uncategorized',
+    name: 'Name',
+    category: 'Category',
+    trigger: 'Trigger',
+    action: 'Action',
+    pairedTrigger: 'Paired Trigger',
+    pairedAction: 'Paired Action',
+    empty: 'No cases have been published yet.',
+    noValue: '—',
   },
 };
-
-const categoryLabel = (id) =>
-  caseCategoryData.categories.find((item) => item.id === id)?.name?.[lang] ?? id;
 
 export async function getStaticPaths() {
   return ['ja', 'en'].map((lang) => ({ params: { lang } }));
 }
 
 const entries = await getCollection('cases', ({ data }) => !data.isTemplate);
+const allDevices = await getCollection('devices', ({ data }) => !data.isTemplate);
 const ids = [...new Set(entries.map((entry) => entry.data.case_id))];
-const fallback = lang === 'ja' ? 'en' : 'ja';
+const fallbackLang = lang === 'ja' ? 'en' : 'ja';
 
 const cases = ids
   .map((id) =>
     entries.find((entry) => entry.data.case_id === id && entry.data.language === lang) ??
-    entries.find((entry) => entry.data.case_id === id && entry.data.language === fallback),
+    entries.find((entry) => entry.data.case_id === id && entry.data.language === fallbackLang),
   )
-  .filter(Boolean);
+  .filter(Boolean)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, lang));
 
 const labels = copy[lang];
-const categoryGroups = caseCategoryData.categories
-  .map((category) => ({
-    id: category.id,
-    label: categoryLabel(category.id),
-    cases: cases.filter((entry) => entry.data.categories?.includes(category.id)),
-  }))
-  .filter((group) => group.cases.length > 0);
+const categoryLabel = (id) =>
+  caseCategoryData.categories.find((item) => item.id === id)?.name?.[lang] ?? id;
 
-const uncategorizedCases = cases.filter(
-  (entry) => !entry.data.categories || entry.data.categories.length === 0,
-);
+const deviceFor = (id) =>
+  id
+    ? allDevices.find((device) => device.data.device_id === id && device.data.language === lang) ??
+      allDevices.find((device) => device.data.device_id === id && device.data.language === fallbackLang)
+    : undefined;
+
+const deviceUrl = (device) =>
+  device ? baseUrl + lang + '/devices/' + device.data.device_id + '/' : undefined;
 ---
+
 <BaseLayout title={labels.title + ' | HAnumans'} description={labels.intro} lang={lang}>
-<section class="cases-page">
+<section class="catalog-page">
   <p class="eyebrow">{labels.eyebrow}</p>
-  <div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/cases/'}>{labels.switch}</a></div>
   <h1>{labels.title}</h1>
   <p class="intro">{labels.intro}</p>
+  <div class="list-meta"><span>{cases.length} {lang === 'ja' ? '件' : 'items'}</span></div>
 
-  {categoryGroups.map((group) => (
-    <section class="category-group">
-      <h2>{group.label}</h2>
-      <div class="list">
-        {group.cases.map((entry) => (
-          <article>
-            <h3>
-              <a href={baseUrl + lang + '/cases/' + entry.data.case_id + '/'}>
-                {entry.data.title}
-              </a>
-            </h3>
-          </article>
-        ))}
-      </div>
-    </section>
-  ))}
-
-  {uncategorizedCases.length > 0 && (
-    <section class="category-group">
-      <h2>{labels.uncategorized}</h2>
-      <div class="list">
-        {uncategorizedCases.map((entry) => (
-          <article>
-            <h3>
-              <a href={baseUrl + lang + '/cases/' + entry.data.case_id + '/'}>
-                {entry.data.title}
-              </a>
-            </h3>
-          </article>
-        ))}
-      </div>
-    </section>
+  {cases.length > 0 ? (
+    <div class="table-scroll" role="region" aria-label={labels.title} tabindex="0">
+      <table class="finder-table cases-table">
+        <thead>
+          <tr>
+            <th scope="col" class="name-column">{labels.name}</th>
+            <th scope="col" class="category-column">{labels.category}</th>
+            <th scope="col">{labels.trigger}</th>
+            <th scope="col">{labels.action}</th>
+            <th scope="col">{labels.pairedTrigger}</th>
+            <th scope="col">{labels.pairedAction}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {cases.map((entry) => {
+            const triggerDevice = deviceFor(entry.data.trigger.device_id);
+            const actionDevice = deviceFor(entry.data.action.device_id);
+            const pairedTriggerDevice = deviceFor(entry.data.paired_trigger?.device_id);
+            const pairedActionDevice = deviceFor(entry.data.paired_action?.device_id);
+            return (
+              <tr>
+                <th scope="row" class="case-name">
+                  <a href={baseUrl + lang + '/cases/' + entry.data.case_id + '/'}>
+                    {entry.data.title}
+                  </a>
+                </th>
+                <td class="category-cell">
+                  {entry.data.categories.length > 0
+                    ? entry.data.categories.map(categoryLabel).join(' · ')
+                    : labels.noValue}
+                </td>
+                <td>
+                  <span>{entry.data.trigger.description}</span>
+                  {triggerDevice && <a class="device-reference" href={deviceUrl(triggerDevice)}>{triggerDevice.data.name}</a>}
+                </td>
+                <td>
+                  <span>{entry.data.action.description}</span>
+                  {actionDevice && <a class="device-reference" href={deviceUrl(actionDevice)}>{actionDevice.data.name}</a>}
+                </td>
+                <td>
+                  {entry.data.paired_trigger?.description
+                    ? <><span>{entry.data.paired_trigger.description}</span>{pairedTriggerDevice && <a class="device-reference" href={deviceUrl(pairedTriggerDevice)}>{pairedTriggerDevice.data.name}</a>}</>
+                    : labels.noValue}
+                </td>
+                <td>
+                  {entry.data.paired_action?.description
+                    ? <><span>{entry.data.paired_action.description}</span>{pairedActionDevice && <a class="device-reference" href={deviceUrl(pairedActionDevice)}>{pairedActionDevice.data.name}</a>}</>
+                    : labels.noValue}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  ) : (
+    <p class="empty-state">{labels.empty}</p>
   )}
-
-  {cases.length === 0 && (
-    <p>{lang === 'ja' ? '事例はまだ登録されていません。' : 'No cases have been published yet.'}</p>
-  )}
-  <a class="back" href={baseUrl}>{labels.back}</a>
+  <a class="back-link" href={baseUrl + lang + '/'}>{labels.back}</a>
 </section>
 </BaseLayout>
 
 <style>
-.cases-page{max-width:900px;margin:2rem auto 4rem;padding:0 1rem}
-.eyebrow{color:var(--muted);letter-spacing:.12em;font-size:.8rem}
-.language-switch{float:right}
-.language-switch a{color:inherit}
-.intro{color:var(--muted);line-height:1.75;margin-bottom:2rem}
-.category-group{margin-top:2.5rem}
-.category-group h2{font-size:1.35rem;margin:0 0 .8rem;padding-bottom:.55rem;border-bottom:2px solid var(--border,rgba(128,128,128,.3))}
-.list{border-top:1px solid var(--border,rgba(128,128,128,.2))}
-.list article{padding:1rem .25rem;border-bottom:1px solid var(--border,rgba(128,128,128,.2))}
-.list h3{font-size:1.05rem;font-weight:600;margin:0}
-.list a{color:inherit;text-decoration:none}
-.list a:hover{text-decoration:underline;text-underline-offset:3px}
-.back{display:inline-block;margin-top:2rem;color:inherit;text-decoration:none;opacity:.8}
+.catalog-page{width:min(1400px,calc(100% - 3rem));margin:2rem auto 4rem}
+.eyebrow{color:var(--muted);letter-spacing:.12em;font-size:.8rem;margin:0 0 .5rem}
+.catalog-page h1{margin:.25rem 0 .65rem}
+.intro{color:var(--muted);line-height:1.7;margin:0 0 1.25rem}
+.list-meta{display:flex;justify-content:flex-end;color:var(--muted);font-size:.82rem;margin:0 0 .55rem}
+.table-scroll{width:100%;overflow-x:auto;border:1px solid var(--border,rgba(128,128,128,.22));border-radius:10px}
+.finder-table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:.88rem;line-height:1.5}
+.finder-table th,.finder-table td{padding:.72rem .8rem;border-bottom:1px solid var(--border,rgba(128,128,128,.18));vertical-align:top}
+.finder-table thead th{position:sticky;top:0;background:var(--card,rgba(128,128,128,.08));color:var(--muted);font-size:.78rem;font-weight:700;white-space:nowrap}
+.finder-table tbody tr:last-child th,.finder-table tbody tr:last-child td{border-bottom:0}
+.finder-table tbody tr:hover{background:var(--card,rgba(128,128,128,.045))}
+.finder-table .name-column{min-width:190px}
+.finder-table .category-column{min-width:125px}
+.finder-table tbody th.case-name{font-weight:650;min-width:190px}
+.case-name a{color:inherit;text-decoration:none}
+.case-name a:hover{text-decoration:underline;text-underline-offset:3px}
+.finder-table td{min-width:160px}
+.finder-table .category-cell{min-width:120px;color:var(--muted);font-size:.82rem}
+.device-reference{display:block;width:max-content;max-width:100%;margin-top:.28rem;color:var(--muted);font-size:.78rem;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:2px}
+.empty-state{padding:1.5rem 0;color:var(--muted)}
+.back-link{display:inline-block;margin-top:1.5rem;color:inherit;text-decoration:none;opacity:.8;font-size:.9rem}
+.back-link:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.catalog-page{width:calc(100% - 1.5rem);margin:1.25rem auto 3rem}.finder-table{font-size:.82rem}.finder-table th,.finder-table td{padding:.62rem .7rem}}
 </style>
