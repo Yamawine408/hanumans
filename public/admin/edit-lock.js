@@ -220,6 +220,117 @@
     }
   }
 
+  function entryFromHref(href) {
+    try {
+      var parsed = new URL(href, window.location.href);
+      var match = (parsed.hash || '').match(
+        /^#\\/collections\\/(cases|devices)\\/entries\\/([a-zA-Z0-9_-]+)$/
+      );
+      if (!match) return null;
+      return {
+        collection: match[1],
+        uuid: match[2],
+        resourceId: match[1] + ':' + match[2],
+        routeKey: match[1] + ':' + match[2],
+        hash: parsed.hash,
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function acquireBeforeNavigation(entry) {
+    // If this exact entry is already held in this tab, navigation can proceed.
+    if (state.locked && state.token && state.routeKey === entry.routeKey) {
+      window.location.hash = entry.hash;
+      return;
+    }
+
+    // Release any previous entry lock before requesting the next one.
+    state.generation += 1;
+    var generation = state.generation;
+    await releaseCurrent();
+    state.generation = generation;
+
+    try {
+      var result = await api('/lock/acquire', {
+        resourceId: entry.resourceId,
+      }, generation);
+
+      if (!result || generation !== state.generation) return;
+
+      state.routeKey = entry.routeKey;
+      state.resourceId = entry.resourceId;
+      state.token = result.token;
+      state.locked = true;
+      state.published = false;
+
+      state.timer = window.setInterval(async function () {
+        if (!state.locked || !state.token || generation !== state.generation) return;
+        try {
+          var renewed = await api('/lock/renew', {
+            resourceId: entry.resourceId,
+            token: state.token,
+          }, generation);
+          if (renewed && generation === state.generation) state.locked = true;
+        } catch (error) {
+          if (generation !== state.generation) return;
+          state.locked = false;
+          if (state.timer) window.clearInterval(state.timer);
+          state.timer = null;
+          showOverlay(
+            'Edit lock lost',
+            'This entry can no longer be safely edited or saved. Copy any unsaved text elsewhere, then return to the list.\\n\\n' + error.message,
+            true
+          );
+        }
+      }, RENEW_INTERVAL_MS);
+
+      // Only navigate after the lock is confirmed.
+      window.location.hash = entry.hash;
+    } catch (error) {
+      if (generation !== state.generation) return;
+      var detail = error.data && error.data.owner
+        ? 'Currently locked by: ' + error.data.owner
+        : error.message;
+
+      showOverlay(
+        'This entry is locked',
+        detail + '\\n\\nYou remain on the collection list.',
+        false
+      );
+      var dismiss = document.getElementById('hanumans-lock-back');
+      if (dismiss) {
+        dismiss.textContent = 'OK';
+        dismiss.style.display = 'inline-block';
+        dismiss.onclick = hideOverlay;
+      }
+    }
+  }
+
+  function installEntryClickGuard() {
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      var target = event.target;
+      var anchor = target && target.closest ? target.closest('a[href]') : null;
+      if (!anchor) return;
+
+      var entry = entryFromHref(anchor.href);
+      if (!entry) return;
+
+      // Stop Decap's router before it can render the editor.
+      event.preventDefault();
+      event.stopPropagation();
+      if (typeof event.stopImmediatePropagation === 'function') {
+        event.stopImmediatePropagation();
+      }
+
+      acquireBeforeNavigation(entry);
+    }, true);
+  }
+
   async function syncRoute() {
     var entry = currentEntry();
 
@@ -341,6 +452,7 @@
 
   function start() {
     installEvents();
+    installEntryClickGuard();
     syncRoute();
     window.setInterval(syncRoute, CHECK_INTERVAL_MS);
   }
