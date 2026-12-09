@@ -28,7 +28,7 @@ function validResourceId(value) {
 
 async function authenticate(request) {
   const header = request.headers.get("Authorization") || "";
-  const match = header.match(/^Bearer\\s+(.+)$/i);
+  const match = header.match(/^Bearer\s+(.+)$/i);
   if (!match) return null;
 
   const headers = {
