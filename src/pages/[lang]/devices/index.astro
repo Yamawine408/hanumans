@@ -1,71 +1,118 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const copy = {
-  ja: { title: 'デバイス一覧', intro: 'Home Assistantで使われるデバイスの種類や、できることを知ろう。製品個別の紹介ではなく、仕組みや活用方法を解説します。', empty: 'デバイス解説はまだ登録されていません。', back: '← トップページへ戻る', guide: 'DEVICE GUIDE', switch: 'English' },
-  en: { title: 'Device Guide', intro: 'Explore device types used with Home Assistant. This guide focuses on how devices work and how they can be used—not individual products.', empty: 'No device guides have been published yet.', back: '← Back to home', guide: 'DEVICE GUIDE', switch: '日本語' },
+  ja: {
+    title: 'デバイス一覧',
+    intro: 'Home Assistantで使われるデバイスの種類や、できることを知ろう。製品個別の紹介ではなく、仕組みや活用方法を解説します。',
+    empty: 'デバイス解説はまだ登録されていません。',
+    back: '← トップページへ戻る',
+    eyebrow: 'DEVICE GUIDE',
+    name: '名前',
+    type: 'タイプ',
+    description: '説明',
+    count: '件',
+  },
+  en: {
+    title: 'Device Guide',
+    intro: 'Explore device types used with Home Assistant. This guide focuses on how devices work and how they can be used—not individual products.',
+    empty: 'No device guides have been published yet.',
+    back: '← Back to home',
+    eyebrow: 'DEVICE GUIDE',
+    name: 'Name',
+    type: 'Type',
+    description: 'Description',
+    count: 'items',
+  },
 };
+
+const typeLabels = {
+  ja: { sensor: 'センサー', actuator: 'アクチュエーター', integration: 'インテグレーション', app: 'アプリ' },
+  en: { sensor: 'Sensor', actuator: 'Actuator', integration: 'Integration', app: 'App' },
+};
+
 export async function getStaticPaths() {
-  const supportedLanguages = ['ja', 'en'];
-  return supportedLanguages.map((lang) => ({ params: { lang } }));
+  return ['ja', 'en'].map((lang) => ({ params: { lang } }));
 }
+
 const lang = Astro.params.lang;
 const allDevices = await getCollection('devices', ({ data }) => !data.isTemplate);
 const fallbackLang = lang === 'ja' ? 'en' : 'ja';
-const ids = [...new Set(allDevices.map((d) => d.data.device_id))];
-const devices = ids.map((id) => allDevices.find((d) => d.data.device_id === id && d.data.language === lang) ?? allDevices.find((d) => d.data.device_id === id && d.data.language === fallbackLang)).filter(Boolean);
-const labels = copy[lang];
+const ids = [...new Set(allDevices.map((device) => device.data.device_id))];
 
-const typeLabels = {
-  ja: { sensor: 'センサー', actuator: 'アクチュエーター', integration: 'インテグレーション', app: 'アプリ', unknown: 'その他' },
-  en: { sensor: 'Sensors', actuator: 'Actuators', integration: 'Integrations', app: 'Apps', unknown: 'Other' },
-};
-const typeOrder = ['sensor', 'actuator', 'integration', 'app'];
-const groups = typeOrder
-  .map((type) => ({
-    type,
-    label: typeLabels[lang][type],
-    devices: devices.filter((device) => device.data.type === type),
-  }))
-  .filter((group) => group.devices.length > 0);
-const otherDevices = devices.filter((device) => !typeOrder.includes(device.data.type));
+const devices = ids
+  .map((id) =>
+    allDevices.find((device) => device.data.device_id === id && device.data.language === lang) ??
+    allDevices.find((device) => device.data.device_id === id && device.data.language === fallbackLang),
+  )
+  .filter(Boolean)
+  .sort((a, b) => a.data.name.localeCompare(b.data.name, lang));
+
+const labels = copy[lang];
 ---
+
 <BaseLayout title={labels.title + ' | HAnumans'} description={labels.intro} lang={lang}>
-<section class="devices-page">
-  <p class="eyebrow">{labels.guide}</p><div class="language-switch"><a href={baseUrl + (lang === 'ja' ? 'en' : 'ja') + '/devices/'}>{labels.switch}</a></div><h1>{labels.title}</h1>
+<section class="catalog-page">
+  <p class="eyebrow">{labels.eyebrow}</p>
+  <h1>{labels.title}</h1>
   <p class="intro">{labels.intro}</p>
-  <p class="count">{devices.length}</p>
-  {groups.map((group) => (
-    <section class="type-group">
-      <h2>{group.label}</h2>
-      <div class="list">
-        {group.devices.map((device) => (
-          <article>
-            <h3><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></h3>
-            <p>{device.data.description}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  ))}
-  {otherDevices.length > 0 && (
-    <section class="type-group">
-      <h2>{typeLabels[lang].unknown}</h2>
-      <div class="list">
-        {otherDevices.map((device) => (
-          <article>
-            <h3><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></h3>
-            <p>{device.data.description}</p>
-          </article>
-        ))}
-      </div>
-    </section>
+  <div class="list-meta"><span>{devices.length} {labels.count}</span></div>
+
+  {devices.length > 0 ? (
+    <div class="table-scroll" role="region" aria-label={labels.title} tabindex="0">
+      <table class="finder-table device-table">
+        <thead>
+          <tr>
+            <th scope="col" class="name-column">{labels.name}</th>
+            <th scope="col" class="type-column">{labels.type}</th>
+            <th scope="col">{labels.description}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {devices.map((device) => (
+            <tr>
+              <th scope="row" class="device-name">
+                <a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>
+                  {device.data.name}
+                </a>
+              </th>
+              <td class="type-cell">{typeLabels[lang][device.data.type] ?? device.data.type}</td>
+              <td class="description-cell">{device.data.description}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ) : (
+    <p class="empty-state">{labels.empty}</p>
   )}
-  {devices.length === 0 && <p>{labels.empty}</p>}
-  <a class="back" href={baseUrl}>{labels.back}</a>
+  <a class="back-link" href={baseUrl + lang + '/'}>{labels.back}</a>
 </section>
 </BaseLayout>
+
 <style>
-.devices-page{max-width:900px;margin:2rem auto 4rem;padding:0 1rem}.eyebrow{color:var(--muted);letter-spacing:.12em;font-size:.8rem}.language-switch{float:right}.language-switch a{color:inherit}.intro{color:var(--muted);line-height:1.75}.count{font-size:.9rem;color:var(--muted);margin:1.5rem 0 .75rem}.list{border-top:1px solid var(--border,rgba(128,128,128,.25))}.type-group{margin-top:2.5rem}.type-group>h2{font-size:1.35rem;margin:0 0 .8rem;padding-bottom:.55rem;border-bottom:2px solid var(--border,rgba(128,128,128,.3))}.list article{padding:1.2rem .25rem;border-bottom:1px solid var(--border,rgba(128,128,128,.25))}.list h3{font-size:1.1rem;margin:0 0 .5rem}.list a{color:inherit;text-decoration:none}.list a:hover{text-decoration:underline;text-underline-offset:3px}.list p{color:var(--muted);font-size:.92rem;line-height:1.65;margin:0}.back{display:inline-block;margin-top:2rem;color:inherit;text-decoration:none;opacity:.8}
+.catalog-page{width:min(1200px,calc(100% - 3rem));margin:2rem auto 4rem}
+.eyebrow{color:var(--muted);letter-spacing:.12em;font-size:.8rem;margin:0 0 .5rem}
+.catalog-page h1{margin:.25rem 0 .65rem}
+.intro{color:var(--muted);line-height:1.7;margin:0 0 1.25rem;max-width:850px}
+.list-meta{display:flex;justify-content:flex-end;color:var(--muted);font-size:.82rem;margin:0 0 .55rem}
+.table-scroll{width:100%;overflow-x:auto;border:1px solid var(--border,rgba(128,128,128,.22));border-radius:10px}
+.finder-table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:.9rem;line-height:1.5}
+.finder-table th,.finder-table td{padding:.75rem .85rem;border-bottom:1px solid var(--border,rgba(128,128,128,.18));vertical-align:top}
+.finder-table thead th{position:sticky;top:0;background:var(--card,rgba(128,128,128,.08));color:var(--muted);font-size:.78rem;font-weight:700;white-space:nowrap}
+.finder-table tbody tr:last-child th,.finder-table tbody tr:last-child td{border-bottom:0}
+.finder-table tbody tr:hover{background:var(--card,rgba(128,128,128,.045))}
+.finder-table .name-column{min-width:210px}
+.finder-table .type-column{min-width:150px}
+.finder-table tbody th.device-name{font-weight:650;min-width:210px}
+.device-name a{color:inherit;text-decoration:none}
+.device-name a:hover{text-decoration:underline;text-underline-offset:3px}
+.finder-table .type-cell{white-space:nowrap;color:var(--muted);font-size:.84rem}
+.finder-table .description-cell{min-width:280px}
+.empty-state{padding:1.5rem 0;color:var(--muted)}
+.back-link{display:inline-block;margin-top:1.5rem;color:inherit;text-decoration:none;opacity:.8;font-size:.9rem}
+.back-link:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.catalog-page{width:calc(100% - 1.5rem);margin:1.25rem auto 3rem}.finder-table{font-size:.84rem}.finder-table th,.finder-table td{padding:.65rem .7rem}}
 </style>
