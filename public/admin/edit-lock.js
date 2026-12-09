@@ -333,7 +333,23 @@
   }
 
   async function syncRoute() {
+    var hash = window.location.hash || '';
+    var previousHash = state.lastHash;
     var entry = currentEntry();
+    var isTargetCollectionList = /^#\\/collections\\/(cases|devices)$/.test(hash);
+
+    // Whenever the user enters a Cases or Devices list route, reload the CMS
+    // document so Decap starts with a fresh store and fetches the collection
+    // entries again from GitHub. Release the current entry lock first.
+    if (hash !== previousHash) {
+      state.lastHash = hash;
+      if (isTargetCollectionList) {
+        state.generation += 1;
+        await releaseCurrent();
+        window.location.reload();
+        return;
+      }
+    }
 
     if (!entry) {
       if (state.routeKey || state.resourceId) {
@@ -454,6 +470,8 @@
   }
 
   function start() {
+    // Remember the initial route so the first page load does not reload again.
+    state.lastHash = window.location.hash || '';
     installEvents();
     installEntryClickGuard();
     syncRoute();
