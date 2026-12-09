@@ -336,7 +336,7 @@
     var hash = window.location.hash || '';
     var previousHash = state.lastHash;
     var entry = currentEntry();
-    var isTargetCollectionList = /^#\\/collections\\/(cases|devices)$/.test(hash);
+    var isTargetCollectionList = /^#\/collections\/(cases|devices)$/.test(hash);
 
     // Whenever the user enters a Cases or Devices list route, reload the CMS
     // document so Decap starts with a fresh store and fetches the collection
