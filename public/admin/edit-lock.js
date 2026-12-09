@@ -253,7 +253,11 @@
           if (!state.resourceId || !state.token) return;
           var entry = currentEntry();
           var collection = entry ? entry.collection : 'cases';
+          var publishedRouteKey = entry ? entry.routeKey : state.routeKey;
           releaseCurrent().then(function () {
+            // Keep the current route marked as handled so the route watcher
+            // does not immediately reacquire the lock after postPublish.
+            state.routeKey = publishedRouteKey;
             state.published = true;
             showOverlay(
               'Published successfully',
