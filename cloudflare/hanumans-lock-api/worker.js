@@ -83,7 +83,7 @@ export default {
     if (origin !== CMS_ORIGIN) return json({ error: "Origin not allowed." }, 403);
     if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
 
-    const routes = ["/lock/acquire", "/lock/renew", "/lock/release"];
+    const routes = ["/lock/acquire", "/lock/renew", "/lock/verify", "/lock/release"];
     if (!routes.includes(url.pathname)) return json({ error: "Not found." }, 404);
 
     let body;
@@ -181,6 +181,39 @@ export default {
           ok: true,
           expiresAt: renewed.expires_at,
           maxExpiresAt: renewed.max_expires_at,
+        });
+      }
+
+      if (url.pathname === "/lock/verify") {
+        const token = body?.token;
+        if (typeof token !== "string" || token.length > 100) {
+          return json({ error: "Invalid token." }, 400);
+        }
+
+        // Verify ownership and refresh the short lease immediately before save.
+        // max_expires_at is never extended, so the 30-minute hard limit remains.
+        const verified = await env.DB.prepare(`
+          UPDATE edit_locks
+          SET expires_at = MIN(?, max_expires_at),
+              updated_at = ?
+          WHERE resource_id = ?
+            AND owner_id = ?
+            AND lock_token = ?
+            AND expires_at > ?
+            AND max_expires_at > ?
+          RETURNING expires_at, max_expires_at
+        `).bind(
+          now + LEASE_SECONDS, now, resourceId, user.id, token, now, now
+        ).first();
+
+        if (!verified) {
+          return json({ error: "Lock expired or ownership lost; save blocked." }, 409);
+        }
+
+        return json({
+          ok: true,
+          expiresAt: verified.expires_at,
+          maxExpiresAt: verified.max_expires_at,
         });
       }
 
