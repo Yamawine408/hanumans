@@ -21,9 +21,9 @@ function validResourceId(value) {
     return false;
   }
 
-  // Supports both content/{collection}/{id}.md and
-  // content/{collection}/{language}/{id}.md.
-  return /^content\/(cases|devices)\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)?\.md$/.test(value);
+  // Lock the logical entry, not its language-specific file.
+  // Japanese and English translations with the same UUID share one lock.
+  return /^(cases|devices):[a-zA-Z0-9_-]+$/.test(value);
 }
 
 async function authenticate(request) {
