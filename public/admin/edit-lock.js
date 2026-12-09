@@ -306,6 +306,13 @@
 
       showOverlay(title, message, false);
 
+      // Keep the conflict notice visible until the user explicitly acknowledges it.
+      var okButton = document.getElementById('hanumans-lock-back');
+      if (okButton) {
+        okButton.textContent = lang === 'ja' ? 'OK' : 'OK';
+        okButton.style.display = 'inline-block';
+        okButton.onclick = hideOverlay;
+      }
     }
   }
 
