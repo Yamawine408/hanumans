@@ -13,6 +13,7 @@ const copy = {
     back: '← トップページへ戻る',
     eyebrow: 'CASES',
     name: '名前',
+    sortHint: 'クリックして並べ替え',
     category: 'カテゴリー',
     trigger: 'Trigger',
     action: 'Action',
@@ -27,6 +28,7 @@ const copy = {
     back: '← Back to home',
     eyebrow: 'CASES',
     name: 'Name',
+    sortHint: 'Click to sort',
     category: 'Category',
     trigger: 'Trigger',
     action: 'Action',
@@ -80,12 +82,12 @@ const deviceUrl = (device) =>
       <table class="finder-table cases-table">
         <thead>
           <tr>
-            <th scope="col" class="name-column">{labels.name}</th>
-            <th scope="col" class="category-column">{labels.category}</th>
-            <th scope="col">{labels.trigger}</th>
-            <th scope="col">{labels.action}</th>
-            <th scope="col">{labels.pairedTrigger}</th>
-            <th scope="col">{labels.pairedAction}</th>
+            <th scope="col" class="name-column" aria-sort="ascending"><button class="sort-button" type="button" data-sort-column="0" aria-label={labels.name + ': ' + labels.sortHint}>{labels.name}<span class="sort-indicator" aria-hidden="true">▲</span></button></th>
+            <th scope="col" class="category-column"><button class="sort-button" type="button" data-sort-column="1">{labels.category}<span class="sort-indicator" aria-hidden="true"></span></button></th>
+            <th scope="col"><button class="sort-button" type="button" data-sort-column="2">{labels.trigger}<span class="sort-indicator" aria-hidden="true"></span></button></th>
+            <th scope="col"><button class="sort-button" type="button" data-sort-column="3">{labels.action}<span class="sort-indicator" aria-hidden="true"></span></button></th>
+            <th scope="col"><button class="sort-button" type="button" data-sort-column="4">{labels.pairedTrigger}<span class="sort-indicator" aria-hidden="true"></span></button></th>
+            <th scope="col"><button class="sort-button" type="button" data-sort-column="5">{labels.pairedAction}<span class="sort-indicator" aria-hidden="true"></span></button></th>
           </tr>
         </thead>
         <tbody>
@@ -147,6 +149,10 @@ const deviceUrl = (device) =>
 .finder-table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:.88rem;line-height:1.5}
 .finder-table th,.finder-table td{padding:.72rem .8rem;border-bottom:1px solid var(--border,rgba(128,128,128,.18));vertical-align:top}
 .finder-table thead th{position:sticky;top:0;background:var(--card,rgba(128,128,128,.08));color:var(--muted);font-size:.78rem;font-weight:700;white-space:nowrap}
+.sort-button{display:inline-flex;align-items:center;gap:.4rem;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;white-space:nowrap;cursor:pointer}
+.sort-button:hover{color:var(--text,inherit)}
+.sort-button:focus-visible{outline:2px solid var(--accent,#43856d);outline-offset:3px;border-radius:3px}
+.sort-indicator{min-width:.7em;color:var(--text,inherit);font-size:.72em}
 .finder-table tbody tr:last-child th,.finder-table tbody tr:last-child td{border-bottom:0}
 .finder-table tbody tr:hover{background:var(--card,rgba(128,128,128,.045))}
 .finder-table .name-column{min-width:190px}
@@ -162,3 +168,47 @@ const deviceUrl = (device) =>
 .back-link:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.catalog-page{width:calc(100% - 1.5rem);margin:1.25rem auto 3rem}.finder-table{font-size:.82rem}.finder-table th,.finder-table td{padding:.62rem .7rem}}
 </style>
+
+<script>
+  document.querySelectorAll('.cases-table').forEach((table) => {
+    const body = table.querySelector('tbody');
+    const headers = [...table.querySelectorAll('thead th')];
+    const buttons = [...table.querySelectorAll('[data-sort-column]')];
+    let sortColumn = 0;
+    let sortDirection = 'asc';
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const column = Number(button.dataset.sortColumn);
+        if (sortColumn === column) {
+          sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+          sortColumn = column;
+          sortDirection = 'asc';
+        }
+
+        const rows = [...body.querySelectorAll('tr')];
+        rows.sort((a, b) => {
+          const aText = a.cells[column]?.textContent.trim() ?? '';
+          const bText = b.cells[column]?.textContent.trim() ?? '';
+          return aText.localeCompare(bText, document.documentElement.lang || undefined, {
+            numeric: true,
+            sensitivity: 'base',
+          }) * (sortDirection === 'asc' ? 1 : -1);
+        });
+        rows.forEach((row) => body.appendChild(row));
+
+        headers.forEach((header, index) => {
+          const active = index === sortColumn;
+          header.setAttribute('aria-sort', active
+            ? (sortDirection === 'asc' ? 'ascending' : 'descending')
+            : 'none');
+          const indicator = header.querySelector('.sort-indicator');
+          if (indicator) indicator.textContent = active
+            ? (sortDirection === 'asc' ? '▲' : '▼')
+            : '';
+        });
+      });
+    });
+  });
+</script>
