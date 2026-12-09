@@ -247,6 +247,58 @@
 
   function installEvents() {
     if (window.CMS && typeof window.CMS.registerEventListener === 'function') {
+      // Decap awaits preSave handlers before calling the backend's persistEntry.
+      // Throwing here aborts the save before any GitHub write is attempted.
+      window.CMS.registerEventListener({
+        name: 'preSave',
+        handler: async function (event) {
+          var entry = event && event.entry;
+          if (!entry || typeof entry.get !== 'function') {
+            throw new Error('HAnumans lock: could not identify the entry; save blocked.');
+          }
+
+          if (entry.get('newRecord') === true) return;
+
+          var collection = entry.get('collection');
+          var slug = entry.get('slug');
+          if (typeof collection !== 'string' || !/^(cases|devices)$/.test(collection) ||
+              typeof slug !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(slug)) {
+            throw new Error('HAnumans lock: could not identify this existing entry; save blocked.');
+          }
+
+          var resourceId = collection + ':' + slug;
+          if (!state.locked || !state.token || state.resourceId !== resourceId) {
+            showOverlay(
+              'Edit lock unavailable',
+              'The edit lock is missing or no longer valid. This save has been blocked. Return to the list and reopen the entry to acquire a new lock.',
+              true
+            );
+            throw new Error('HAnumans lock: no valid edit lock; save blocked.');
+          }
+
+          try {
+            var result = await api('/lock/verify', {
+              resourceId: resourceId,
+              token: state.token,
+            }, state.generation);
+
+            if (!result || !result.ok || !state.locked || state.resourceId !== resourceId) {
+              throw new Error('Lock verification did not succeed.');
+            }
+          } catch (error) {
+            state.locked = false;
+            if (state.timer) window.clearInterval(state.timer);
+            state.timer = null;
+            showOverlay(
+              'Edit lock lost',
+              'The lock could not be verified. This save has been blocked. Copy any unsaved text elsewhere, then return to the list.\\n\\n' + error.message,
+              true
+            );
+            throw new Error('HAnumans lock: save blocked because the edit lock is invalid. ' + error.message);
+          }
+        },
+      });
+
       window.CMS.registerEventListener({
         name: 'postPublish',
         handler: function () {
