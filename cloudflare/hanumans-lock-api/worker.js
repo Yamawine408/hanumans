@@ -26,31 +26,37 @@ function validResourceId(value) {
   return /^content\/(cases|devices)\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)?\.md$/.test(value);
 }
 
-async function authenticate(request, env) {
+async function authenticate(request) {
   const header = request.headers.get("Authorization") || "";
-  const match = header.match(/^Bearer\s+(.+)$/i);
+  const match = header.match(/^Bearer\\s+(.+)$/i);
   if (!match) return null;
 
-  const response = await fetch("https://api.github.com/user", {
-    headers: {
-      Authorization: `Bearer ${match[1]}`,
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "HAnumans-Lock-API",
-    },
-  });
+  const headers = {
+    Authorization: `Bearer ${match[1]}`,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "HAnumans-Lock-API",
+  };
 
-  if (!response.ok) return null;
+  // Resolve the identity from GitHub, never from browser-supplied fields.
+  const userResponse = await fetch("https://api.github.com/user", { headers });
+  if (!userResponse.ok) return null;
 
-  const user = await response.json();
+  const user = await userResponse.json();
   if (!user || !Number.isInteger(user.id) || !user.login) return null;
 
-  const allowed = (env.ALLOWED_GITHUB_USERS || "")
-    .split(",")
-    .map((name) => name.trim().toLowerCase())
-    .filter(Boolean);
+  // Check the authenticated user's effective permissions on the HAnumans repo.
+  const repoResponse = await fetch(
+    "https://api.github.com/repos/Yamawine408/hanumans",
+    { headers }
+  );
+  if (!repoResponse.ok) return null;
 
-  if (!allowed.includes(user.login.toLowerCase())) return null;
+  const repo = await repoResponse.json();
+  const permissions = repo?.permissions;
+
+  // Decap CMS needs push access to publish changes.
+  if (!permissions || permissions.push !== true) return null;
 
   return { id: String(user.id), login: user.login };
 }
