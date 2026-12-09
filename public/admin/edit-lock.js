@@ -224,7 +224,7 @@
     try {
       var parsed = new URL(href, window.location.href);
       var match = (parsed.hash || '').match(
-        /^#\\/collections\\/(cases|devices)\\/entries\\/([a-zA-Z0-9_-]+)$/
+        /^#\/collections\/(cases|devices)\/entries\/([a-zA-Z0-9_-]+)$/
       );
       if (!match) return null;
       return {
