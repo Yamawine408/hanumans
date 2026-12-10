@@ -19,6 +19,15 @@
       #nc-root button[aria-label*="グリッド"] {
         display: none !important;
       }
+
+      /* Scroll synchronization is unnecessary now that translations are edited
+         in separate browser windows. Keep the preview visibility control. */
+      #nc-root button[aria-label*="scroll" i],
+      #nc-root button[title*="scroll" i],
+      #nc-root button[aria-label*="スクロール"],
+      #nc-root button[title*="スクロール"] {
+        display: none !important;
+      }
     </style>
     <script>
       const params = new URLSearchParams(window.location.search);
