@@ -62,7 +62,6 @@ for (const lang of ['ja', 'en']) {
 
   const config = template
     .replaceAll('__LANG__', lang)
-    .replaceAll('__LANG_LABEL__', lang === 'ja' ? '日本語' : 'English')
     .replace('__CATEGORY_OPTIONS__', options)
     .replace('__CASE_SUMMARY__', JSON.stringify(caseSummary))
     .replace('__DEVICE_SUMMARY__', JSON.stringify(deviceSummary))
