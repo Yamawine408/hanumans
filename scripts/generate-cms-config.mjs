@@ -33,7 +33,7 @@ for (const lang of ['ja', 'en']) {
     : "{{name}} · {{type}} · {{created_by}} · Updated {{updated_at | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
 
   const caseSortableFields = [
-    { field: 'title', label: lang === 'ja' ? '名前' : 'Name', default_sort: 'asc' },
+    { field: 'title', label: lang === 'ja' ? '名前' : 'Name' },
     { field: 'categories', label: lang === 'ja' ? 'カテゴリー' : 'Category' },
     { field: 'created_by', label: lang === 'ja' ? '作成者' : 'Created by' },
     { field: 'updated_at', label: lang === 'ja' ? '更新日時' : 'Updated date', default_sort: 'desc' },
@@ -41,7 +41,7 @@ for (const lang of ['ja', 'en']) {
   ];
 
   const deviceSortableFields = [
-    { field: 'name', label: lang === 'ja' ? '名前' : 'Name', default_sort: 'asc' },
+    { field: 'name', label: lang === 'ja' ? '名前' : 'Name' },
     { field: 'type', label: lang === 'ja' ? '種別' : 'Type' },
     { field: 'created_by', label: lang === 'ja' ? '作成者' : 'Created by' },
     { field: 'updated_at', label: lang === 'ja' ? '更新日時' : 'Updated date', default_sort: 'desc' },
