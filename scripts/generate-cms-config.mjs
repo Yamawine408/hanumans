@@ -26,17 +26,17 @@ for (const lang of ['ja', 'en']) {
     ? { sensor: 'センサー', actuator: 'アクチュエーター', integration: 'インテグレーション', app: 'アプリ' }
     : { sensor: 'Sensors', actuator: 'Actuators', integration: 'Integrations', app: 'Apps' };
   const caseSummary = lang === 'ja'
-    ? "{{title}} · {{categories}} · {{created_by}} · 更新 {{updated_at | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
-    : "{{title}} · {{categories}} · {{created_by}} · Updated {{updated_at | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
+    ? "{{title}} · {{categories}} · {{created_by}} · 更新 {{commit_date | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
+    : "{{title}} · {{categories}} · {{created_by}} · Updated {{commit_date | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
   const deviceSummary = lang === 'ja'
-    ? "{{name}} · 種別 {{type}} · {{created_by}} · 更新 {{updated_at | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
-    : "{{name}} · {{type}} · {{created_by}} · Updated {{updated_at | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
+    ? "{{name}} · 種別 {{type}} · {{created_by}} · 更新 {{commit_date | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
+    : "{{name}} · {{type}} · {{created_by}} · Updated {{commit_date | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
 
   const caseSortableFields = [
     { field: 'title', label: lang === 'ja' ? '名前' : 'Name' },
     { field: 'categories', label: lang === 'ja' ? 'カテゴリー' : 'Category' },
     { field: 'created_by', label: lang === 'ja' ? '作成者' : 'Created by' },
-    { field: 'updated_at', label: lang === 'ja' ? '更新日時' : 'Updated date', default_sort: 'desc' },
+    { field: 'commit_date', label: lang === 'ja' ? '更新日時' : 'Updated date', default_sort: 'desc' },
     { field: 'created_at', label: lang === 'ja' ? '作成日時' : 'Created date' },
   ];
 
@@ -44,7 +44,7 @@ for (const lang of ['ja', 'en']) {
     { field: 'name', label: lang === 'ja' ? '名前' : 'Name' },
     { field: 'type', label: lang === 'ja' ? '種別' : 'Type' },
     { field: 'created_by', label: lang === 'ja' ? '作成者' : 'Created by' },
-    { field: 'updated_at', label: lang === 'ja' ? '更新日時' : 'Updated date', default_sort: 'desc' },
+    { field: 'commit_date', label: lang === 'ja' ? '更新日時' : 'Updated date', default_sort: 'desc' },
     { field: 'created_at', label: lang === 'ja' ? '作成日時' : 'Created date' },
   ];
 
