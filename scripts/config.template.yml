@@ -30,6 +30,7 @@ collections:
       - label: Categories
         name: categories
         widget: select
+        multiple: true
         options:
 __CATEGORY_OPTIONS__
       - label: Trigger
