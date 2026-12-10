@@ -109,21 +109,23 @@ const deviceUrl = (device) =>
                     : labels.noValue}
                 </td>
                 <td>
-                  <span>{entry.data.trigger.description}</span>
-                  {triggerDevice && <a class="device-reference" href={deviceUrl(triggerDevice)}>{triggerDevice.data.name}</a>}
-                </td>
-                <td>
-                  <span>{entry.data.action.description}</span>
-                  {actionDevice && <a class="device-reference" href={deviceUrl(actionDevice)}>{actionDevice.data.name}</a>}
-                </td>
-                <td>
-                  {entry.data.paired_trigger?.description
-                    ? <><span>{entry.data.paired_trigger.description}</span>{pairedTriggerDevice && <a class="device-reference" href={deviceUrl(pairedTriggerDevice)}>{pairedTriggerDevice.data.name}</a>}</>
+                  {triggerDevice
+                    ? <a class="device-reference" href={deviceUrl(triggerDevice)}>{triggerDevice.data.name}</a>
                     : labels.noValue}
                 </td>
                 <td>
-                  {entry.data.paired_action?.description
-                    ? <><span>{entry.data.paired_action.description}</span>{pairedActionDevice && <a class="device-reference" href={deviceUrl(pairedActionDevice)}>{pairedActionDevice.data.name}</a>}</>
+                  {actionDevice
+                    ? <a class="device-reference" href={deviceUrl(actionDevice)}>{actionDevice.data.name}</a>
+                    : labels.noValue}
+                </td>
+                <td>
+                  {pairedTriggerDevice
+                    ? <a class="device-reference" href={deviceUrl(pairedTriggerDevice)}>{pairedTriggerDevice.data.name}</a>
+                    : labels.noValue}
+                </td>
+                <td>
+                  {pairedActionDevice
+                    ? <a class="device-reference" href={deviceUrl(pairedActionDevice)}>{pairedActionDevice.data.name}</a>
                     : labels.noValue}
                 </td>
               </tr>
