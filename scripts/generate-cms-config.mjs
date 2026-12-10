@@ -22,16 +22,39 @@ for (const lang of ['ja', 'en']) {
     return `          - { label: ${JSON.stringify(label)}, value: ${JSON.stringify(id)} }`;
   }).join('\n');
 
-  const caseViewGroups = sorted.map(({ id, name }) => ({
+  const deviceLabels = lang === 'ja'
+    ? { sensor: 'センサー', actuator: 'アクチュエーター', integration: 'インテグレーション', app: 'アプリ' }
+    : { sensor: 'Sensors', actuator: 'Actuators', integration: 'Integrations', app: 'Apps' };
+  const caseSummary = lang === 'ja'
+    ? "{{title}} · {{categories}} · {{created_by}} · 更新 {{updated_at | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
+    : "{{title}} · {{categories}} · {{created_by}} · Updated {{updated_at | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
+  const deviceSummary = lang === 'ja'
+    ? "{{name}} · 種別 {{type}} · {{created_by}} · 更新 {{updated_at | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
+    : "{{name}} · {{type}} · {{created_by}} · Updated {{updated_at | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
+
+  const caseSortableFields = [
+    { field: 'title', label: lang === 'ja' ? '名前' : 'Name', default_sort: 'asc' },
+    { field: 'categories', label: lang === 'ja' ? 'カテゴリー' : 'Category' },
+    { field: 'created_by', label: lang === 'ja' ? '作成者' : 'Created by' },
+    { field: 'updated_at', label: lang === 'ja' ? '更新日時' : 'Updated date', default_sort: 'desc' },
+    { field: 'created_at', label: lang === 'ja' ? '作成日時' : 'Created date' },
+  ];
+
+  const deviceSortableFields = [
+    { field: 'name', label: lang === 'ja' ? '名前' : 'Name', default_sort: 'asc' },
+    { field: 'type', label: lang === 'ja' ? '種別' : 'Type' },
+    { field: 'created_by', label: lang === 'ja' ? '作成者' : 'Created by' },
+    { field: 'updated_at', label: lang === 'ja' ? '更新日時' : 'Updated date', default_sort: 'desc' },
+    { field: 'created_at', label: lang === 'ja' ? '作成日時' : 'Created date' },
+  ];
+
+  const caseViewFilters = sorted.map(({ id, name }) => ({
     label: name?.[lang] ?? id,
     field: 'categories',
     pattern: id,
   }));
 
-  const deviceLabels = lang === 'ja'
-    ? { sensor: 'センサー', actuator: 'アクチュエーター', integration: 'インテグレーション', app: 'アプリ' }
-    : { sensor: 'Sensors', actuator: 'Actuators', integration: 'Integrations', app: 'Apps' };
-  const deviceViewGroups = Object.entries(deviceLabels).map(([type, label]) => ({
+  const deviceViewFilters = Object.entries(deviceLabels).map(([type, label]) => ({
     label,
     field: 'type',
     pattern: type,
@@ -41,8 +64,12 @@ for (const lang of ['ja', 'en']) {
     .replaceAll('__LANG__', lang)
     .replaceAll('__LANG_LABEL__', lang === 'ja' ? '日本語' : 'English')
     .replace('__CATEGORY_OPTIONS__', options)
-    .replace('__CASE_VIEW_GROUPS__', JSON.stringify(caseViewGroups))
-    .replace('__DEVICE_VIEW_GROUPS__', JSON.stringify(deviceViewGroups));
+    .replace('__CASE_SUMMARY__', JSON.stringify(caseSummary))
+    .replace('__DEVICE_SUMMARY__', JSON.stringify(deviceSummary))
+    .replace('__CASE_SORTABLE_FIELDS__', JSON.stringify(caseSortableFields))
+    .replace('__DEVICE_SORTABLE_FIELDS__', JSON.stringify(deviceSortableFields))
+    .replace('__CASE_VIEW_FILTERS__', JSON.stringify(caseViewFilters))
+    .replace('__DEVICE_VIEW_FILTERS__', JSON.stringify(deviceViewFilters));
 
   await writeFile(resolve(root, `public/admin/config-${lang}.yml`), config);
   console.log(`Generated public/admin/config-${lang}.yml`);
