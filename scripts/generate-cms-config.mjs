@@ -49,9 +49,6 @@ for (const lang of ['ja', 'en']) {
     { field: 'created_at', label: lang === 'ja' ? '作成日時' : 'Created date' },
   ];
 
-  // Categories are multi-valued, so omit the collection-level category filter.
-  const caseViewFilters = [];
-
   const deviceViewFilters = Object.entries(deviceLabels).map(([type, label]) => ({
     label,
     field: 'type',
@@ -65,7 +62,6 @@ for (const lang of ['ja', 'en']) {
     .replace('__DEVICE_SUMMARY__', JSON.stringify(deviceSummary))
     .replace('__CASE_SORTABLE_FIELDS__', JSON.stringify(caseSortableFields))
     .replace('__DEVICE_SORTABLE_FIELDS__', JSON.stringify(deviceSortableFields))
-    .replace('__CASE_VIEW_FILTERS__', JSON.stringify(caseViewFilters))
     .replace('__DEVICE_VIEW_FILTERS__', JSON.stringify(deviceViewFilters));
 
   await writeFile(resolve(root, `public/admin/config-${lang}.yml`), config);
