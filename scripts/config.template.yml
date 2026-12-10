@@ -21,7 +21,6 @@ collections:
     slug: "{{case_id}}"
     summary: __CASE_SUMMARY__
     sortable_fields: __CASE_SORTABLE_FIELDS__
-    view_filters: __CASE_VIEW_FILTERS__
     fields:
       - { label: Case ID, name: case_id, widget: uuid, hint: 'Reuse this UUID for translations. Never generate a new UUID when editing or translating.' }
       # Keep language in frontmatter, but do not expose it as an editable field.
