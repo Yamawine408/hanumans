@@ -25,18 +25,9 @@ for (const lang of ['ja', 'en']) {
   const deviceLabels = lang === 'ja'
     ? { sensor: 'センサー', actuator: 'アクチュエーター', integration: 'インテグレーション', app: 'アプリ' }
     : { sensor: 'Sensors', actuator: 'Actuators', integration: 'Integrations', app: 'Apps' };
-  // Convert the selected category IDs into localized labels for the CMS list.
-  const categorySummary = sorted.reduce(
-    (template, { id, name }) => {
-      const label = name?.[lang] ?? id;
-      return template + ` | replace('${id}', '${label.replaceAll("'", "\\'")}')`;
-    },
-    "{{categories | join(' / ')",
-  ) + "}}";
-
   const caseSummary = lang === 'ja'
-    ? "{{title}} · " + categorySummary + " · {{created_by}} · 更新 {{commit_date | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
-    : "{{title}} · " + categorySummary + " · {{created_by}} · Updated {{commit_date | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
+    ? "{{title}} · {{categories}} · {{created_by}} · 更新 {{commit_date | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
+    : "{{title}} · {{categories}} · {{created_by}} · Updated {{commit_date | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
 
   const deviceSummary = lang === 'ja'
     ? "{{name}} · 種別 {{type}} · {{created_by}} · 更新 {{commit_date | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
