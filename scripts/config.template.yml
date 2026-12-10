@@ -24,12 +24,8 @@ collections:
     view_filters: __CASE_VIEW_FILTERS__
     fields:
       - { label: Case ID, name: case_id, widget: uuid, hint: 'Reuse this UUID for translations. Never generate a new UUID when editing or translating.' }
-      - label: Language
-        name: language
-        widget: select
-        default: __LANG__
-        options:
-          - { label: __LANG_LABEL__, value: __LANG__ }
+      # Keep language in frontmatter, but do not expose it as an editable field.
+      - { label: Language, name: language, widget: hidden, default: __LANG__ }
       - { label: Title, name: title, widget: string }
       - label: Categories
         name: categories
@@ -167,12 +163,8 @@ __CATEGORY_OPTIONS__
     view_filters: __DEVICE_VIEW_FILTERS__
     fields:
       - { label: Device ID, name: device_id, widget: uuid, hint: 'Reuse this UUID for translations.' }
-      - label: Language
-        name: language
-        widget: select
-        default: __LANG__
-        options:
-          - { label: __LANG_LABEL__, value: __LANG__ }
+      # Keep language in frontmatter, but do not expose it as an editable field.
+      - { label: Language, name: language, widget: hidden, default: __LANG__ }
       - { label: Name, name: name, widget: string }
       - label: Type
         name: type
