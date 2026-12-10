@@ -49,11 +49,8 @@ for (const lang of ['ja', 'en']) {
     { field: 'created_at', label: lang === 'ja' ? '作成日時' : 'Created date' },
   ];
 
-  const caseViewFilters = sorted.map(({ id, name }) => ({
-    label: name?.[lang] ?? id,
-    field: 'categories',
-    pattern: id,
-  }));
+  // Categories are multi-valued, so omit the collection-level category filter.
+  const caseViewFilters = [];
 
   const deviceViewFilters = Object.entries(deviceLabels).map(([type, label]) => ({
     label,
