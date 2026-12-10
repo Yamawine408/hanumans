@@ -58,23 +58,82 @@ const pairedContextReferences = (entry.data.paired_context ?? []).map((item) => 
   <p class="record-id">Case ID: <code>{entry.data.case_id}</code></p>
   {entry.data.categories.length > 0 && <div class="case-categories">{entry.data.categories.map((id) => <span>{caseCategoryLabel(id)}</span>)}</div>}
   {entry.data.tags.length > 0 && <div class="tags">{entry.data.tags.map((tag) => <span>#{tag}</span>)}</div>}
-  <section class="trigger"><h2>{labels.trigger}</h2><p>{entry.data.trigger.description}</p>
-    {triggerDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{triggerDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}
-  </section>
-  {contextReferences.length > 0 && <section class="context"><h2>{labels.context}</h2>{contextReferences.map((item) => <div class="context-item"><p>{item.description}</p>{item.referencedDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{item.referencedDevices.map(({referenceId, device}) => <li>{device ? <a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a> : referenceId}</li>)}</ul></div>}</div>)}</section>}
-  <section class="action"><h2>{labels.action}</h2><p>{entry.data.action.description}</p>
-    {actionDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{actionDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}
-  </section>
-  {entry.data.paired_trigger && <section class="trigger"><h2>{labels.pairedTrigger}</h2><p>{entry.data.paired_trigger.description}</p>{pairedTriggerDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{pairedTriggerDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}</section>}
-  {pairedContextReferences.length > 0 && <section class="context"><h2>{labels.pairedContext}</h2>{pairedContextReferences.map((item) => <div class="context-item"><p>{item.description}</p>{item.referencedDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{item.referencedDevices.map(({referenceId, device}) => <li>{device ? <a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a> : referenceId}</li>)}</ul></div>}</div>)}</section>}
-  {entry.data.paired_action && <section class="action"><h2>{labels.pairedAction}</h2><p>{entry.data.paired_action.description}</p>{pairedActionDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{pairedActionDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}</section>}
+  <div class="flow-section">
+    <div class="flow-heading"><span class="section-kicker">01</span><h2>{lang === 'ja' ? '基本の流れ' : 'Main flow'}</h2></div>
+    <div class="flow-grid">
+      <section class="flow-card trigger"><span class="step-label">01 · TRIGGER</span><h2>{labels.trigger}</h2><p>{entry.data.trigger.description}</p>
+        {triggerDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{triggerDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}
+      </section>
+      {contextReferences.length > 0 && <section class="flow-card context"><span class="step-label">02 · CONTEXT</span><h2>{labels.context}</h2>{contextReferences.map((item) => <div class="context-item"><p>{item.description}</p>{item.referencedDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{item.referencedDevices.map(({referenceId, device}) => <li>{device ? <a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a> : referenceId}</li>)}</ul></div>}</div>)}</section>}
+      <section class="flow-card action"><span class="step-label">03 · ACTION</span><h2>{labels.action}</h2><p>{entry.data.action.description}</p>
+        {actionDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{actionDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}
+      </section>
+    </div>
+  </div>
+  {(entry.data.paired_trigger || pairedContextReferences.length > 0 || entry.data.paired_action) && <div class="paired-section">
+    <div class="flow-heading"><span class="section-kicker">02</span><h2>{lang === 'ja' ? '対となる動作' : 'Paired flow'}</h2></div>
+    <div class="flow-grid paired-grid">
+      {entry.data.paired_trigger && <section class="flow-card trigger"><span class="step-label">01 · PAIRED TRIGGER</span><h2>{labels.pairedTrigger}</h2><p>{entry.data.paired_trigger.description}</p>{pairedTriggerDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{pairedTriggerDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}</section>}
+      {pairedContextReferences.length > 0 && <section class="flow-card context"><span class="step-label">02 · PAIRED CONTEXT</span><h2>{labels.pairedContext}</h2>{pairedContextReferences.map((item) => <div class="context-item"><p>{item.description}</p>{item.referencedDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{item.referencedDevices.map(({referenceId, device}) => <li>{device ? <a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a> : referenceId}</li>)}</ul></div>}</div>)}</section>}
+      {entry.data.paired_action && <section class="flow-card action"><span class="step-label">03 · PAIRED ACTION</span><h2>{labels.pairedAction}</h2><p>{entry.data.paired_action.description}</p>{pairedActionDevices.length > 0 && <div class="device-links"><h3>{labels.devices}</h3><ul>{pairedActionDevices.map((device) => <li><a href={baseUrl + lang + '/devices/' + device.data.device_id + '/'}>{device.data.name}</a></li>)}</ul></div>}</section>}
+    </div>
+  </div>}
   <div class="content"><Content /></div>
-  {(entry.data.created_by || entry.data.created_at || entry.data.updated_by || entry.data.updated_at) && <section class="page-info"><h2>{labels.pageInfo}</h2>
+  {entry.data.examples.length > 0 && <section class="examples-section"><h2>{labels.examples}</h2><ul>{entry.data.examples.map((r) => <li><a href={r.url} target="_blank" rel="noreferrer">{r.label} ↗</a>{r.updated_at && <span> · {r.updated_at}</span>}{r.author && <span> · GitHub: {r.author}</span>}</li>)}</ul></section>}
+  {(entry.data.created_by || entry.data.created_at || entry.data.updated_by || entry.data.updated_at) && <details class="page-info"><summary>{labels.pageInfo}</summary>
     {entry.data.created_by && <p>{labels.created}: <a href={"https://github.com/" + entry.data.created_by}>@{entry.data.created_by}</a></p>}
     {entry.data.created_at && <p>{labels.createdAt}: {entry.data.created_at}</p>}
     {entry.data.updated_by && <p>{labels.updated}: <a href={"https://github.com/" + entry.data.updated_by}>@{entry.data.updated_by}</a></p>}
     {entry.data.updated_at && <p>{labels.updatedAt}: {entry.data.updated_at}</p>}
-  </section>}
-  {entry.data.examples.length > 0 && <section><h2>{labels.examples}</h2><ul>{entry.data.examples.map((r) => <li><a href={r.url} target="_blank" rel="noreferrer">{r.label} ↗</a>{r.updated_at && <span> · {r.updated_at}</span>}{r.author && <span> · GitHub: {r.author}</span>}</li>)}</ul></section>}
+  </details>}
 </article>
+<style>
+.detail{width:min(1040px,calc(100% - 3rem));margin:2rem auto 4rem}
+.detail-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.back,.language-switch a{color:inherit;text-decoration:none;font-size:.9rem}
+.back:hover,.language-switch a:hover{text-decoration:underline;text-underline-offset:3px}
+.fallback-notice{padding:.75rem 1rem;border-radius:10px;background:var(--card,rgba(128,128,128,.08));color:var(--muted);font-size:.9rem}
+.detail>h1{max-width:850px;margin:.6rem 0 1rem;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.2;letter-spacing:-.035em}
+.record-id{margin:0 0 1rem;color:var(--muted);font-size:.75rem}
+.case-categories,.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
+.case-categories span{padding:.35rem .7rem;border-radius:999px;background:var(--card,rgba(128,128,128,.1));font-size:.78rem;font-weight:650}
+.tags span{color:var(--muted);font-size:.78rem}
+.flow-section,.paired-section{margin:2.4rem 0}
+.flow-heading{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.flow-heading h2{margin:0;font-size:1.25rem;letter-spacing:-.015em}
+.section-kicker{display:grid;place-items:center;width:2rem;height:2rem;border-radius:9px;background:var(--accent, #43856d);color:white;font-size:.75rem;font-weight:800}
+.flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.flow-card{min-width:0;padding:1.25rem 1.2rem 1.35rem;border:1px solid var(--border,rgba(128,128,128,.22));border-top:4px solid var(--accent,#43856d);border-radius:14px;background:var(--card,rgba(128,128,128,.035))}
+.flow-card.trigger{border-top-color:#4385a8}
+.flow-card.context{border-top-color:#a88745}
+.flow-card.action{border-top-color:#43856d}
+.step-label{display:block;margin:0 0 .55rem;color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.1em}
+.flow-card h2{margin:0 0 .75rem;font-size:1.05rem;line-height:1.4}
+.flow-card>p,.context-item>p{margin:0 0 .9rem;line-height:1.8;font-size:.96rem}
+.context-item+.context-item{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border,rgba(128,128,128,.16))}
+.device-links{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border,rgba(128,128,128,.16))}
+.device-links h3{margin:0 0 .45rem;color:var(--muted);font-size:.7rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.device-links ul{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.device-links li a{display:inline-block;padding:.35rem .65rem;border:1px solid var(--border,rgba(128,128,128,.25));border-radius:7px;color:inherit;text-decoration:none;font-size:.8rem;line-height:1.4}
+.device-links li a:hover{border-color:var(--accent,#43856d);background:var(--card,rgba(128,128,128,.08))}
+.paired-section{padding:1.4rem;border:1px solid var(--border,rgba(128,128,128,.2));border-radius:18px;background:var(--card,rgba(128,128,128,.025))}
+.paired-section .section-kicker{background:#8b789f}
+.paired-grid .flow-card{background:var(--background,transparent)}
+.content{max-width:820px;margin:3rem auto;padding-top:2rem;border-top:1px solid var(--border,rgba(128,128,128,.2));line-height:1.85}
+.content h2{margin:2.2rem 0 .8rem;font-size:1.45rem;line-height:1.4}
+.content h3{margin:1.8rem 0 .6rem;font-size:1.15rem}
+.content p,.content li{line-height:1.9}
+.content img{max-width:100%;height:auto;border-radius:12px}
+.content a,.examples-section a{color:var(--accent,#43856d);text-underline-offset:3px}
+.examples-section{max-width:820px;margin:2.5rem auto;padding:1.25rem 1.4rem;border:1px solid var(--border,rgba(128,128,128,.2));border-radius:14px}
+.examples-section h2{margin:0 0 .8rem;font-size:1.1rem}
+.examples-section ul{margin:0;padding-left:1.2rem}
+.examples-section li{margin:.45rem 0;line-height:1.7}
+.examples-section li span{color:var(--muted);font-size:.82rem}
+.page-info{max-width:820px;margin:2rem auto;color:var(--muted);font-size:.8rem}
+.page-info summary{cursor:pointer;font-weight:650}
+.page-info p{margin:.5rem 0}
+.page-info a{color:inherit}
+@media(max-width:760px){.flow-grid{grid-template-columns:1fr}.detail{width:calc(100% - 1.5rem);margin:1.25rem auto 3rem}.flow-card{padding:1.05rem}.paired-section{padding:1rem}.detail>h1{font-size:2rem}}
+</style>
 </BaseLayout>
