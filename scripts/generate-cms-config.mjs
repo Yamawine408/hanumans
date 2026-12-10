@@ -26,8 +26,8 @@ for (const lang of ['ja', 'en']) {
     ? { sensor: 'センサー', actuator: 'アクチュエーター', integration: 'インテグレーション', app: 'アプリ' }
     : { sensor: 'Sensors', actuator: 'Actuators', integration: 'Integrations', app: 'Apps' };
   const caseSummary = lang === 'ja'
-    ? "{{title}} · {{categories}} · {{created_by}} · 更新 {{commit_date | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
-    : "{{title}} · {{categories}} · {{created_by}} · Updated {{commit_date | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
+    ? "{{title}} · {{created_by}} · 更新 {{commit_date | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
+    : "{{title}} · {{created_by}} · Updated {{commit_date | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
   const deviceSummary = lang === 'ja'
     ? "{{name}} · 種別 {{type}} · {{created_by}} · 更新 {{commit_date | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
     : "{{name}} · {{type}} · {{created_by}} · Updated {{commit_date | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
