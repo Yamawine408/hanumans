@@ -4,8 +4,6 @@ import { Content as JapaneseGeneral } from '../../content/pages/contribute/ja.md
 import { Content as EnglishGeneral } from '../../content/pages/contribute/en.md';
 import { Content as JapaneseDevices } from '../../content/pages/contribute/devices/ja.md';
 import { Content as EnglishDevices } from '../../content/pages/contribute/devices/en.md';
-import { Content as JapaneseNetworks } from '../../content/pages/contribute/networks/ja.md';
-import { Content as EnglishNetworks } from '../../content/pages/contribute/networks/en.md';
 import { Content as JapaneseCases } from '../../content/pages/contribute/cases/ja.md';
 import { Content as EnglishCases } from '../../content/pages/contribute/cases/en.md';
 
@@ -19,15 +17,12 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_UR
 const cmsBase = baseUrl + 'admin/?lang=' + lang;
 const GeneralContent = isJapanese ? JapaneseGeneral : EnglishGeneral;
 const DevicesContent = isJapanese ? JapaneseDevices : EnglishDevices;
-const NetworksContent = isJapanese ? JapaneseNetworks : EnglishNetworks;
 const CasesContent = isJapanese ? JapaneseCases : EnglishCases;
 const labels = isJapanese ? {
   eyebrow: 'CONTRIBUTE',
   switch: 'English',
   devices: 'Devices — デバイス情報を投稿する',
   cases: 'Cases — 活用事例を投稿する',
-  networks: 'Networks — ネットワーク・通信技術を投稿する',
-  networksCta: 'NetworksをCMSで作成・編集する',
   devicesCta: 'DevicesをCMSで作成・編集する',
   casesCta: 'CasesをCMSで作成・編集する',
   finalTitle: '投稿を始める',
@@ -40,8 +35,6 @@ const labels = isJapanese ? {
   switch: '日本語',
   devices: 'Devices — Contribute device information',
   cases: 'Cases — Contribute a use case',
-  networks: 'Networks — Contribute network and communication guides',
-  networksCta: 'Create or edit a Network in the CMS',
   devicesCta: 'Create or edit a Device in the CMS',
   casesCta: 'Create or edit a Case in the CMS',
   finalTitle: 'Start contributing',
@@ -52,7 +45,6 @@ const labels = isJapanese ? {
 };
 const devicesCmsUrl = cmsBase + '#/collections/devices';
 const casesCmsUrl = cmsBase + '#/collections/cases';
-const networksCmsUrl = cmsBase + '#/collections/networks';
 ---
 
 <BaseLayout title={isJapanese ? '投稿ガイド' : 'Contribute'} description={isJapanese ? 'HAnumansへの投稿方法と入力時の注意事項。' : 'Guidelines for contributing to HAnumans.'} lang={lang}>
@@ -88,7 +80,7 @@ const networksCmsUrl = cmsBase + '#/collections/networks';
       </div>
     </section>
 
-    <section class="guide-section" id="networks">\n      <div class="guide-section-heading">\n        <span class="guide-number">03</span>\n        <h2>{labels.networks}</h2>\n      </div>\n      <NetworksContent />\n      <div class="guide-action">\n        <a class="guide-cta" href={networksCmsUrl}>{labels.networksCta}<span aria-hidden="true">↗</span></a>\n      </div>\n    </section>\n\n    <section class="guide-section final-section">
+    <section class="guide-section final-section">
       <h2>{labels.finalTitle}</h2>
       <p>{labels.finalCopy}</p>
       <div class="final-actions">
