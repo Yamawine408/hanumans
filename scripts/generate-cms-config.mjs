@@ -25,17 +25,19 @@ for (const lang of ['ja', 'en']) {
   const deviceLabels = lang === 'ja'
     ? { sensor: 'センサー', actuator: 'アクチュエーター', integration: 'インテグレーション', app: 'アプリ' }
     : { sensor: 'Sensors', actuator: 'Actuators', integration: 'Integrations', app: 'Apps' };
-  // Render category IDs as localized labels in the CMS collection list.
-  // Decap's summary template receives the multi-select value as an array;
-  // joining it avoids the raw Immutable List representation.
-  const categorySummary = sorted.reduce((template, { id, name }) => {
-    const label = name?.[lang] ?? id;
-    return template.replaceAll(id, label);
-  }, "{{categories | join(' / ')}}");
+  // Convert the selected category IDs into localized labels for the CMS list.
+  const categorySummary = sorted.reduce(
+    (template, { id, name }) => {
+      const label = name?.[lang] ?? id;
+      return template + ` | replace('${id}', '${label.replaceAll("'", "\\'")}')`;
+    },
+    "{{categories | join(' / ')",
+  ) + "}}";
 
   const caseSummary = lang === 'ja'
     ? "{{title}} · " + categorySummary + " · {{created_by}} · 更新 {{commit_date | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
     : "{{title}} · " + categorySummary + " · {{created_by}} · Updated {{commit_date | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
+
   const deviceSummary = lang === 'ja'
     ? "{{name}} · 種別 {{type}} · {{created_by}} · 更新 {{commit_date | date('YYYY-MM-DD')}} · 作成 {{created_at | date('YYYY-MM-DD')}}"
     : "{{name}} · {{type}} · {{created_by}} · Updated {{commit_date | date('YYYY-MM-DD')}} · Created {{created_at | date('YYYY-MM-DD')}}";
