@@ -37,7 +37,7 @@ __CATEGORY_OPTIONS__
         widget: object
         fields:
           - { label: Description, name: description, widget: text }
-          - label: Sensor device
+          - label: Device
             name: device_id
             widget: relation
             collection: devices
@@ -48,7 +48,7 @@ __CATEGORY_OPTIONS__
               - field: language
                 values: [__LANG__]
               - field: type
-                values: [sensor, integration]
+                values: [sensor, integration, ha_builtin]
       - label: Context
         name: context
         widget: list
@@ -89,7 +89,7 @@ __CATEGORY_OPTIONS__
         required: false
         fields:
           - { label: Description, name: description, widget: text, required: false }
-          - label: Sensor device
+          - label: Device
             name: device_id
             widget: relation
             collection: devices
@@ -101,7 +101,7 @@ __CATEGORY_OPTIONS__
               - field: language
                 values: [__LANG__]
               - field: type
-                values: [sensor, integration]
+                values: [sensor, integration, ha_builtin]
       - label: Paired Context
         name: paired_context
         widget: list
@@ -173,6 +173,7 @@ __CATEGORY_OPTIONS__
           - { label: Actuator, value: actuator }
           - { label: Integration, value: integration }
           - { label: App, value: app }
+          - { label: HA Builtin, value: ha_builtin }
       - { label: Description, name: description, widget: text }
       - label: References
         name: references
