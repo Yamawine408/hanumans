@@ -37,7 +37,7 @@ const cases = defineCollection({
         ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['paired_trigger', 'description'], message: 'Description is required when Paired Trigger is used.' });
       }
       if (!data.paired_trigger?.device_id) {
-        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['paired_trigger', 'device_id'], message: 'Sensor device is required when Paired Trigger is used.' });
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['paired_trigger', 'device_id'], message: 'Device is required when Paired Trigger is used.' });
       }
       if (!hasPairedAction) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['paired_action'], message: 'Paired Action is required when Paired Trigger is set.' });
@@ -62,7 +62,7 @@ const devices = defineCollection({
     translation_of: z.string().optional(),
     language: z.enum(['ja', 'en']),
     name: z.string(),
-    type: z.enum(['sensor', 'actuator', 'integration', 'app']),
+    type: z.enum(['sensor', 'actuator', 'integration', 'app', 'ha_builtin']),
     description: z.string(),
     references: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
     related_device_ids: z.array(z.string()).default([]),

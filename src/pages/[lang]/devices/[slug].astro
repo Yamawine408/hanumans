@@ -11,6 +11,7 @@ const typeNames = {
   actuator: { ja: 'アクチュエーター', en: 'Actuator' },
   integration: { ja: 'インテグレーション (HACS/Marketplace)', en: 'Integration (HACS/Marketplace)' },
   app: { ja: 'アプリ (Addon)', en: 'App (Addon)' },
+  ha_builtin: { ja: 'HA Builtin', en: 'HA Builtin' },
 };
 export async function getStaticPaths() {
   const supportedLanguages = ['ja', 'en'];
@@ -58,4 +59,3 @@ const relatedCases = relatedCaseIds.map((id) => cases.find((c) => c.data.case_id
   {(entry.data.created_by || entry.data.updated_by) && <section class="contribution"><h2>{t.contribution}</h2>{entry.data.created_by && <p>{t.created}: <a href={"https://github.com/" + entry.data.created_by} target="_blank" rel="noreferrer">@{entry.data.created_by}</a>{entry.data.created_at ? ' · ' + entry.data.created_at : ''}</p>}{entry.data.updated_by && <p>{t.updated}: <a href={"https://github.com/" + entry.data.updated_by} target="_blank" rel="noreferrer">@{entry.data.updated_by}</a>{entry.data.updated_at ? ' · ' + entry.data.updated_at : ''}</p>}</section>}
 </article>
 </BaseLayout>
-
